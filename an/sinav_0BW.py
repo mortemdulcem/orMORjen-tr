@@ -18,6 +18,10 @@ for d in sys.argv[1:]:
     if disk_mb() < 1200:
         print('DUR: disk az'); break
     R = dict(denek=d)
+    _ali = json.load(open('/home/claude/an/out/ali/%s.json' % d))
+    if not _ali.get('kapi_gecti'):      # on kayit §1.6: kapi gecmezse F uygulanmaz, A sonucu kullanilir
+        R['durum'] = 'KAPI_A'; json.dump(R, open(f, 'w'), ensure_ascii=False, indent=1)
+        print('SONUC', d, 'KAPI_A', flush=True); continue
     try:
         os.environ['ORBITA_HIZALA'] = '/home/claude/an/out/ali/%s.json' % d
         se = ac(d)

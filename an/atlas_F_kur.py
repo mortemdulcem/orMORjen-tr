@@ -53,7 +53,9 @@ def frankfort_R(ali):
     z = np.cross(po_l - po_r, orm - po_r); z /= np.linalg.norm(z)
     if z[2] < 0:
         z = -z
-    x = po_l - po_r; x = x - (x @ z) * z; x /= np.linalg.norm(x)
+    # RAS'ta +x hastanin SAGI: x = Po-R - Po-L. (2026-11-28 22:5x duzeltme: Po-L - Po-R kafayi z etrafinda
+    # 180 derece ceviriyordu -> R ~ diag(-1,-1,1); denek15'te MSP 9,8 mm ve NICP 49 mm oynama ile yakalandi.)
+    x = po_r - po_l; x = x - (x @ z) * z; x /= np.linalg.norm(x)
     y = np.cross(z, x)
     return np.vstack([x, y, z])
 

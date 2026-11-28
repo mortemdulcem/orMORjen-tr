@@ -100,8 +100,12 @@ def atlas_yukle(disla=None):
     _RA_AD = ("out/rimatlas_anatomik.json"
               if os.environ.get("ORBITA_CERCEVE", "dunya_z") == "anatomik"
               else "out/rimatlas.json")
+    # 0BW: ORBITA_ATLAS_EK="_F" -> Frankfort cercevesinde arastirmaci duzeltmelerinden kurulan atlas
+    _ek = os.environ.get("ORBITA_ATLAS_EK", "")
+    if _ek:
+        _RA_AD = "out/rimatlas%s.json" % _ek
     RA = json.load(open(os.path.join(AN, _RA_AD), encoding="utf-8"))
-    AA = json.load(open(os.path.join(AN, "out/apeks_atlas.json"), encoding="utf-8"))
+    AA = json.load(open(os.path.join(AN, "out/apeks_atlas%s.json" % _ek), encoding="utf-8"))
     sek, kullanilan = [], []
     for ad, F in ATLAS_OLGU:
         if disla and ad == disla:
@@ -240,6 +244,32 @@ def medial_iyilestir(ct, rows, org, lm, disla=None, ds=4, ayrinti=False):
                             for k in MD.HEDEF_NOKTA}}
 
 
+def hizala(ct, rows, org, ali_ras):
+    """0BW §1.3: BT'yi Frankfort cercevesine KATI donusumle yeniden ornekle (ozgun aralik, dogrusal, -1024).
+    Dunya (RAS) -> RAS' = R (RAS - c) + c. Doner: yeni ct, yeni org (LPS'), R, c."""
+    from scipy import ndimage as _ndi
+    import atlas_F_kur as _F
+    R = _F.frankfort_R(ali_ras)
+    sp = np.diag(rows).astype(float)
+    shp = np.array(ct.shape)
+    ijk_k = np.array([[i, j, k] for i in (0, shp[0] - 1) for j in (0, shp[1] - 1) for k in (0, shp[2] - 1)], float)
+    ras_k = (org + ijk_k * sp) * [-1, -1, 1]
+    c = ras_k.mean(0)
+    ras2 = (ras_k - c) @ R.T + c
+    lps2 = ras2 * [-1, -1, 1]
+    org2 = lps2.min(0)
+    shp2 = np.ceil((lps2.max(0) - org2) / sp).astype(int) + 1
+    out = np.empty(tuple(shp2), dtype=np.int16)
+    ii, jj = np.meshgrid(np.arange(shp2[0]), np.arange(shp2[1]), indexing="ij")
+    for k in range(shp2[2]):                       # dilim dilim: bellek
+        L2 = org2 + np.stack([ii, jj, np.full_like(ii, k)], -1) * sp
+        RAS = ((L2 * [-1, -1, 1]) - c) @ R + c     # R ortogonal: R.T ters donusum -> (x-c) @ R
+        ijk = ((RAS * [-1, -1, 1]) - org) / sp
+        out[:, :, k] = _ndi.map_coordinates(ct, [ijk[..., 0], ijk[..., 1], ijk[..., 2]], order=1,
+                                            cval=-1024, mode="constant").astype(np.int16)
+    return out, org2, R, c
+
+
 def calistir(kaynak, kimlik, disla=None, kok=KOK, cikti_mrk=True, medial="nicp"):
     t0 = datetime.datetime.now()
     rapor = {"kimlik": kimlik, "kaynak": kaynak, "disla": disla,
@@ -264,6 +294,20 @@ def calistir(kaynak, kimlik, disla=None, kok=KOK, cikti_mrk=True, medial="nicp")
                              "HU_gecerli": hu_ok})
     if not hu_ok:
         raise SystemExit("DURDU: HU gecerlilik kapisi")
+
+    # --- 1b) 0BW HIZALAMA (F kolu): ORBITA_HIZALA = out/ali/<d>.json; kapi gecmezse A
+    _hz = os.environ.get("ORBITA_HIZALA")
+    if _hz:
+        _ali = json.load(open(_hz))
+        if _ali.get("kapi_gecti"):
+            ct, org, R_h, c_h = hizala(ct, rows, org, _ali["ras"])
+            rapor["hizalama"] = dict(R=R_h.tolist(), merkez=c_h.tolist(),
+                                     biporion=_ali["biporion"], aci=_ali["frankfort_aci"])
+            _log("1b HIZALA", "Frankfort · aci %.1f · biporion %.1f · yeni boyut %s"
+                 % (_ali["frankfort_aci"], _ali["biporion"], ct.shape))
+        else:
+            rapor["hizalama"] = "YOK (porion kapisi)"
+            _log("1b HIZALA", "YOK (porion kapisi) -> A")
 
     # --- 2) KIMLIK
     pi = parmak_izi(ct, org, rows, bilgi)

@@ -28,42 +28,47 @@ def sil(d):
         f.write('%s %s boyut=%dB (gecici; ozgun RAR yerinde). Onay: %s\n' % (time.strftime('%F %T'), d, s, ONAY))
 
 
-os.makedirs(CIK, exist_ok=True)
-for d in sys.argv[1:]:
-    if os.path.exists('%s/%s.json' % (CIK, d)):
-        print('[atla]', d); continue
-    if disk_mb() < 900:
-        print('DUR: disk az (%.0f MB)' % disk_mb()); break
-    t0 = time.time()
-    try:
-        se = ac(d)
-        tek = '%s/ali_%s' % (SP, d); os.makedirs(tek, exist_ok=True)
-        subprocess.run([sys.executable, '-I', '-c',
-                        'import SimpleITK as s,sys; r=s.ImageSeriesReader(); r.SetFileNames(r.GetGDCMSeriesFileNames(sys.argv[1])); s.WriteImage(r.Execute(), sys.argv[2])',
-                        se, '%s/%s_CT.nrrd' % (tek, d)], check=True)
-        subprocess.run([sys.executable, 'predict_landmarks.py', '--dir_scans', tek, '--dir_models', MOD,
-                        '-lm', 'RPo', 'LPo', 'ROr', 'LOr', '--dir_temp', tek + '/t'],
-                       cwd=AG, env=dict(os.environ, PYTHONPATH=AG), capture_output=True, timeout=1500)
-        P = {}
-        for f in glob.glob(tek + '/*Pred*.mrk.json'):
-            J = json.load(open(f))
-            assert J['markups'][0].get('coordinateSystem', 'LPS') == 'LPS'
-            for cp in J['markups'][0]['controlPoints']:
-                P[cp['label']] = [float(x) for x in np.array(cp['position']) * [-1, -1, 1]]   # LPS -> RAS
-        R = dict(denek=d, ras=P, sure_sn=round(time.time() - t0))
-        if all(k in P for k in ('RPo', 'LPo', 'ROr', 'LOr')):
-            bip = float(np.linalg.norm(np.array(P['RPo']) - P['LPo']))
-            Rm = F.frankfort_R(P)
-            aci = float(np.degrees(np.arccos(abs(Rm[2, 2]))))
-            R.update(biporion=round(bip, 2), frankfort_aci=round(aci, 2),
-                     kapi_gecti=bool(97.3 <= bip <= 114.4 and aci <= 30.0))
-        else:
-            R.update(kapi_gecti=False, eksik=True)
-        json.dump(R, open('%s/%s.json' % (CIK, d), 'w'), indent=1)
-        print(d, R.get('biporion'), R.get('frankfort_aci'), R.get('kapi_gecti'), R['sure_sn'], 'sn', flush=True)
-    except Exception as e:
-        print(d, 'HATA', repr(e), flush=True)
-    if os.environ.get('GECICI_SIL') == '1':
-        for x in ('%s/ali_%s' % (SP, d), '%s/x_%s' % (SP, d), '%s/r_%s' % (SP, d)):
-            sil(x)
-print('BITTI')
+def main():
+    os.makedirs(CIK, exist_ok=True)
+    for d in sys.argv[1:]:
+        if os.path.exists('%s/%s.json' % (CIK, d)):
+            print('[atla]', d); continue
+        if disk_mb() < 2000:   # ALI gecici dosyasi tek olguda 1,4 GB olabiliyor (denek3, 2026-11-28)
+            print('DUR: disk az (%.0f MB)' % disk_mb()); break
+        t0 = time.time()
+        try:
+            se = ac(d)
+            tek = '%s/ali_%s' % (SP, d); os.makedirs(tek, exist_ok=True)
+            subprocess.run([sys.executable, '-I', '-c',
+                            'import SimpleITK as s,sys; r=s.ImageSeriesReader(); r.SetFileNames(r.GetGDCMSeriesFileNames(sys.argv[1])); s.WriteImage(r.Execute(), sys.argv[2])',
+                            se, '%s/%s_CT.nrrd' % (tek, d)], check=True)
+            subprocess.run([sys.executable, 'predict_landmarks.py', '--dir_scans', tek, '--dir_models', MOD,
+                            '-lm', 'RPo', 'LPo', 'ROr', 'LOr', '--dir_temp', tek + '/t'],
+                           cwd=AG, env=dict(os.environ, PYTHONPATH=AG), capture_output=True, timeout=1500)
+            P = {}
+            for f in glob.glob(tek + '/*Pred*.mrk.json'):
+                J = json.load(open(f))
+                assert J['markups'][0].get('coordinateSystem', 'LPS') == 'LPS'
+                for cp in J['markups'][0]['controlPoints']:
+                    P[cp['label']] = [float(x) for x in np.array(cp['position']) * [-1, -1, 1]]   # LPS -> RAS
+            R = dict(denek=d, ras=P, sure_sn=round(time.time() - t0))
+            if all(k in P for k in ('RPo', 'LPo', 'ROr', 'LOr')):
+                bip = float(np.linalg.norm(np.array(P['RPo']) - P['LPo']))
+                Rm = F.frankfort_R(P)
+                aci = float(np.degrees(np.arccos(abs(Rm[2, 2]))))
+                R.update(biporion=round(bip, 2), frankfort_aci=round(aci, 2),
+                         kapi_gecti=bool(97.3 <= bip <= 114.4 and aci <= 30.0))
+            else:
+                R.update(kapi_gecti=False, eksik=True)
+            json.dump(R, open('%s/%s.json' % (CIK, d), 'w'), indent=1)
+            print(d, R.get('biporion'), R.get('frankfort_aci'), R.get('kapi_gecti'), R['sure_sn'], 'sn', flush=True)
+        except Exception as e:
+            print(d, 'HATA', repr(e), flush=True)
+        if os.environ.get('GECICI_SIL') == '1':
+            for x in ('%s/ali_%s' % (SP, d), '%s/x_%s' % (SP, d), '%s/r_%s' % (SP, d)):
+                sil(x)
+    print('BITTI')
+
+
+if __name__ == '__main__':
+    main()

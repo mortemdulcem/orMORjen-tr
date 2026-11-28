@@ -1,0 +1,9 @@
+denek248 — otomatik hat (A) olcemedi
+2026-11-28: arastirmaci yeniden yukledi ("denek248 tekrar olc"). Yukleme 2026-11-11 yuklemesiyle birebir ayni
+(md5 part1 880df3d04ee0, part2 b65c0621c52b). Bugunku donmus hatla yeniden kosuldu; sonuc 0BK-SONUC §4 ile ayni:
+  [1 ALIM] 153 kesit GECERLI
+  [4 LANDMARK] 14 nokta, MSP ort 0.26 maks 0.79 mm (iyi)
+  [4b MEDIAL] oynama 2.2-5.3 mm (normal)
+  [5 RIM] DURDU: rim egrisi uretilemedi (denek204 ile ayni kapi, 0BG: isinlarin yarisindan azi rim buluyor)
+Esik tek olgu icin degistirilmez. Olgu dislanmaz.
+Yol: arastirmaci landmark + rim egrileri koyar -> elle_olc.py (denek88/204/211/241 yolu).

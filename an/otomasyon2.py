@@ -95,7 +95,12 @@ def kimlik_denetimi(pi, kimlik):
 
 
 def atlas_yukle(disla=None):
-    RA = json.load(open(os.path.join(AN, "out/rimatlas.json"), encoding="utf-8"))
+    # `0BH`: cerceve anatomikse atlas acilari da ANATOMIK cercevede turetilmis
+    # dosyadan okunur; ikisi ayrilirsa her nokta cerceve donmesi kadar kayar.
+    _RA_AD = ("out/rimatlas_anatomik.json"
+              if os.environ.get("ORBITA_CERCEVE", "dunya_z") == "anatomik"
+              else "out/rimatlas.json")
+    RA = json.load(open(os.path.join(AN, _RA_AD), encoding="utf-8"))
     AA = json.load(open(os.path.join(AN, "out/apeks_atlas.json"), encoding="utf-8"))
     sek, kullanilan = [], []
     for ad, F in ATLAS_OLGU:
@@ -347,9 +352,19 @@ def calistir(kaynak, kimlik, disla=None, kok=KOK, cikti_mrk=True, medial="nicp")
     for S in ("sag", "sol"):
         e = bil.get("egri", {}).get(S)
         E[S] = np.asarray(e, float) if isinstance(e, (list, np.ndarray)) else None
+    # 0BV: rim yedek kurali. RIM_KADEME ortam degiskeni: A (varsayilan, donmus) = (-4,)
+    # B = (-4, -8, -12) yalniz basarisizlikta gevsetir · Z8 = (-8,) zorla (K3 guvenlik sinavi)
+    _kad = {"A": (-4.0,), "B": (-4.0, -8.0, -12.0), "Z8": (-8.0,)}[os.environ.get("RIM_KADEME", "A")]
+    rapor["rim_kademe"] = {}
     for s, S in (("r", "sag"), ("l", "sol")):
         if E[S] is None:
-            a, _ = rimcurve.auto_rim(ct, rows, org, lm, s, win=0.75, n_out=20)
+            for _smf in _kad:
+                a, _ = rimcurve.auto_rim(ct, rows, org, lm, s, win=0.75, n_out=20, s_min_front=_smf)
+                if a is not None:
+                    rapor["rim_kademe"][S] = _smf
+                    if _smf != -4.0:
+                        _log("5/8 RIM", "YEDEK KADEME %s: s_min_front=%.0f mm (0BV)" % (S, _smf))
+                    break
             E[S] = np.asarray(a, float) if a is not None else None
     if E["sag"] is None or E["sol"] is None:
         raise SystemExit("DURDU: rim egrisi uretilemedi")

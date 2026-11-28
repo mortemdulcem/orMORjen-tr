@@ -267,6 +267,15 @@ def hizala(ct, rows, org, ali_ras):
         ijk = ((RAS * [-1, -1, 1]) - org) / sp
         out[:, :, k] = _ndi.map_coordinates(ct, [ijk[..., 0], ijk[..., 1], ijk[..., 2]], order=1,
                                             cval=-1024, mode="constant").astype(np.int16)
+    # Bellek (2026-11-28, denek15 6 GB OOM): donmus kutunun koseleri dolgu havasidir. Doku (> -500 HU)
+    # sinir kutusu + 10 voksel pay disi kirpilir; org buna gore kaydirilir (mesafe/hacim degismez).
+    _m = out > -500
+    if _m.any():
+        lo = [max(0, int(np.flatnonzero(_m.any(axis=tuple(a for a in range(3) if a != b))).min()) - 10) for b in range(3)]
+        hi = [min(shp2[b], int(np.flatnonzero(_m.any(axis=tuple(a for a in range(3) if a != b))).max()) + 11) for b in range(3)]
+        del _m
+        out = np.ascontiguousarray(out[lo[0]:hi[0], lo[1]:hi[1], lo[2]:hi[2]])
+        org2 = org2 + np.array(lo, float) * sp
     return out, org2, R, c
 
 

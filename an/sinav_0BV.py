@@ -36,6 +36,8 @@ def ac(denek):
         p2 = sorted(os.path.basename(f) for f in glob.glob(ATT + '/*-denek%sd_com.part2.rar' % n))
         tek = sorted(os.path.basename(f) for f in glob.glob(ATT + '/*-denek%sd_com.rar' % n))
         setler = [list(x) for x in itertools.product(p1, p2)] + [[t] for t in tek]
+        if not setler:   # 2026-11-29: 23 kohort denegi yalniz uploads'ta (denekNd\u0131com.rar); ekler kaliba uymuyor
+            setler = [[f] for f in sorted(glob.glob('/mnt/user-data/uploads/denek%sd\u0131com.rar' % n))]
     for st in setler:
         r = SP + '/r_' + denek
         for f in glob.glob(r + '/*'):

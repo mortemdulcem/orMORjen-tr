@@ -9,7 +9,7 @@ import otomasyon2 as O
 from sinav_0BV import ac, SP
 from ali_kos import sil, disk_mb
 
-CIK = '/home/claude/an/out/0BW/F'
+CIK = os.environ.get('F_CIK', '/home/claude/an/out/0BW/F')   # kohort kosusu: F_CIK=out/kohortF (A sonuclari ayri yerde, silinmez)
 os.makedirs(CIK, exist_ok=True)
 for d in sys.argv[1:]:
     f = '%s/%s.json' % (CIK, d)
@@ -18,6 +18,8 @@ for d in sys.argv[1:]:
     if disk_mb() < 1200:
         print('DUR: disk az'); break
     R = dict(denek=d)
+    if not os.path.exists('/home/claude/an/out/ali/%s.json' % d):
+        print('SONUC', d, 'ALI_YOK', flush=True); continue
     _ali = json.load(open('/home/claude/an/out/ali/%s.json' % d))
     if not _ali.get('kapi_gecti'):      # on kayit §1.6: kapi gecmezse F uygulanmaz, A sonucu kullanilir
         R['durum'] = 'KAPI_A'; json.dump(R, open(f, 'w'), ensure_ascii=False, indent=1)

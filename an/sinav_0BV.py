@@ -16,7 +16,9 @@ SP = '/tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad
 EG = '/home/claude/egitim'; REPO = '/home/claude/ormorjen-tr/kohort'
 PTS = ['d', 'mf', 'mso', 'fmo', 'ek', 'o', 'apex']
 SABIT = {'denek10': ['78073eb1-denek10d_com.part1.rar', '110c482c-denek10d_com.part2.rar'],
-         'denek78': ['225d1738-denek78d_com.part1.rar', 'd38f0202-denek78d_com.part2.rar']}
+         'denek78': ['225d1738-denek78d_com.part1.rar', 'd38f0202-denek78d_com.part2.rar'],
+         # denek255: ekler kalibinda arsiv yok; iki yukleme (14.11 ve 28.11) SHA-256 ile birebir ayni (edf78122...), 155 kayit
+         'denek255': ['/mnt/user-data/uploads/denek255d\u0131com.rar']}
 
 
 def ac(denek):
@@ -39,10 +41,10 @@ def ac(denek):
         for f in glob.glob(r + '/*'):
             os.remove(f)
         if len(st) == 1:
-            os.symlink(ATT + '/' + st[0], r + '/a.rar'); ilk = r + '/a.rar'
+            os.symlink(st[0] if st[0].startswith('/') else ATT + '/' + st[0], r + '/a.rar'); ilk = r + '/a.rar'
         else:
             for i, f in enumerate(st):
-                os.symlink(ATT + '/' + f, r + '/a.part%d.rar' % (i + 1))
+                os.symlink(f if f.startswith('/') else ATT + '/' + f, r + '/a.part%d.rar' % (i + 1))
             ilk = r + '/a.part1.rar'
         if subprocess.run(['unrar', 't', '-idq', ilk], capture_output=True).returncode != 0:
             continue

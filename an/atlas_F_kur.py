@@ -46,8 +46,18 @@ def apeks_giris(lm, E, s):                  # apeksatlas16.giris birebir
     return dict(t=round(float(-(d @ n)), 3), dik=round(float(d @ u), 3), yan=round(float(sgn * (d @ v)), 3))
 
 
-def frankfort_R(ali):
-    """ali: RAS noktalar. Doner R (satirlar = yeni eksenler x,y,z) ve merkez."""
+def frankfort_R(ali, eksen='po'):
+    """ali: RAS noktalar. Doner R (satirlar = yeni eksenler x,y,z).
+    eksen='po' (varsayilan, 0BW): x porion ciftinden. eksen='or' (0BY): x orbitale ciftinden,
+    z (ROr, LOr, Po-orta) duzleminin normali -- porionlardan biri dikey olarak yanlissa cerceve yuvarlanmasin diye."""
+    if eksen == 'or':
+        or_r, or_l = np.asarray(ali['ROr'], float), np.asarray(ali['LOr'], float)
+        pom = (np.asarray(ali['RPo'], float) + np.asarray(ali['LPo'], float)) / 2
+        z = np.cross(or_l - or_r, pom - or_r); z /= np.linalg.norm(z)
+        if z[2] < 0:
+            z = -z
+        x = or_r - or_l; x = x - (x @ z) * z; x /= np.linalg.norm(x)
+        return np.vstack([x, np.cross(z, x), z])
     po_r, po_l = np.asarray(ali['RPo']), np.asarray(ali['LPo'])
     orm = (np.asarray(ali['ROr']) + np.asarray(ali['LOr'])) / 2
     z = np.cross(po_l - po_r, orm - po_r); z /= np.linalg.norm(z)

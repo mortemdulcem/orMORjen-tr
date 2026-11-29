@@ -249,7 +249,7 @@ def hizala(ct, rows, org, ali_ras):
     Dunya (RAS) -> RAS' = R (RAS - c) + c. Doner: yeni ct, yeni org (LPS'), R, c."""
     from scipy import ndimage as _ndi
     import atlas_F_kur as _F
-    R = _F.frankfort_R(ali_ras)
+    R = _F.frankfort_R(ali_ras, os.environ.get('ORBITA_EKSEN', 'po'))   # 0BY: 'or' secenegi
     sp = np.diag(rows).astype(float)
     shp = np.array(ct.shape)
     ijk_k = np.array([[i, j, k] for i in (0, shp[0] - 1) for j in (0, shp[1] - 1) for k in (0, shp[2] - 1)], float)

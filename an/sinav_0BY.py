@@ -42,6 +42,8 @@ def kos(d, kol):
         rap = O.calistir(ac(d), mrk_kimlik(d, kol))
         R = dict(denek=d, kol=kol, durum='BITTI', hizalama=rap.get('hizalama'), olcum=rap['olcum'], mrk=rap.get('mrk_klasoru'),
                  red=[u['kapi'] + ':' + str(u.get('taraf')) for u in rap['denetim'].get('uyari', []) if u.get('sonuc') == 'RED'])
+    except SystemExit as e:          # hat 'DURDU' ile cikar (or. orbita bulunamadi)
+        R = dict(denek=d, kol=kol, durum='DURDU ' + str(e))
     except Exception as e:
         R = dict(denek=d, kol=kol, durum='HATA ' + repr(e))
     json.dump(R, open(f, 'w'), ensure_ascii=False, indent=1, default=float)
@@ -112,7 +114,8 @@ def degerlendir():
     S = {}
     for d in KUME:
         Jp, Jo = json.load(open(kol_yol(d, 'po'))), json.load(open(kol_yol(d, 'or')))
-        rp, ro = rim_roll(Jp['mrk']), rim_roll(Jo['mrk'])
+        rp = rim_roll(Jp['mrk']) if Jp.get('durum', 'BITTI') == 'BITTI' else float('inf')
+        ro = rim_roll(Jo['mrk']) if Jo.get('durum') == 'BITTI' else float('inf')   # olcemeyen kol secilemez
         th = theta_or(d)
         if abs(th) <= 5:
             sec = 'po'

@@ -113,7 +113,17 @@ tablo_fark = {S: round(e.get('hacim_' + S, float('nan')) - v, 3) for S, v in tab
 red = [u['kapi'] for u in d['denetim']['uyari'] if u['sonuc'] == 'RED']
 print('MUKERRER' if d['mukerrer_tarama'] else 'TAMAM', denek, d['mukerrer_tarama'], 'Table.tsv farki', tablo_fark, d['kume'], d.get('maske_kaynak', '')[:30], 'RED', red,
       ' '.join('%s=%s' % (p, satir['fark_' + p]) for p in ('OW_sag', 'OW_sol', 'OH_sag', 'hacim_sag', 'hacim_sol', 'IOD_d')))
-if os.environ.get('GECICI_SIL') == '1':   # 0BU
+if os.environ.get('GECICI_SIL') == '1':   # 0BU: silinen klasor boyut + SHA ile kayda yazilir
+    _fs = sorted(f for f in glob.glob(SP + '/**', recursive=True) if os.path.isfile(f) and not os.path.islink(f))
+    _h = hashlib.sha256(); _n = 0
+    for _f in _fs:
+        _h.update(_f.encode()); _n += os.path.getsize(_f)
+        with open(_f, 'rb') as _fh:
+            for _b in iter(lambda: _fh.read(1 << 20), b''):
+                _h.update(_b)
     shutil.rmtree(SP, ignore_errors=True)
+    with open(REPO + '/silme_kaydi/2026-11-29_gecici_duzeltme_teslim.txt', 'a') as _lg:
+        _lg.write('%s %s dosya=%d boyut=%dB sha256=%s | Onay: %s\n' % (time.strftime('%F %T'), SP, len(_fs), _n, _h.hexdigest(),
+                  os.environ.get('SILME_ONAY', 'YOK')))
 else:
     print('GECICI KLASOR DURUYOR (onay bekliyor):', SP)

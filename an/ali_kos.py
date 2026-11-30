@@ -13,6 +13,9 @@ MOD = '/home/claude/ali/models'
 CIK = '/home/claude/an/out/ali'
 LOG = '/home/claude/ormorjen-tr/kohort/silme_kaydi/0BW_gecici_silme.log'
 ONAY = os.environ.get('SILME_ONAY', '')
+# 0AV (arastirmaci onayi 2026-11-10): biporion bandi 89,91-121,79 mm (Howells + ASO +-15). 0Z'nin 97,3-114,4 bandi IPTAL.
+# 2026-11-30 duzeltme: 0BW'den beri kod yanlislikla iptal edilmis 0Z bandini kullaniyordu.
+BANT = (89.91, 121.79)
 
 
 def disk_mb():
@@ -57,7 +60,7 @@ def main():
                 Rm = F.frankfort_R(P)
                 aci = float(np.degrees(np.arccos(abs(Rm[2, 2]))))
                 R.update(biporion=round(bip, 2), frankfort_aci=round(aci, 2),
-                         kapi_gecti=bool(97.3 <= bip <= 114.4 and aci <= 30.0))
+                         kapi_gecti=bool(BANT[0] <= bip <= BANT[1] and aci <= 30.0))
             else:
                 R.update(kapi_gecti=False, eksik=True)
             json.dump(R, open('%s/%s.json' % (CIK, d), 'w'), indent=1)

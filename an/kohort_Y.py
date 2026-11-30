@@ -51,7 +51,9 @@ for d in sys.argv[1:]:
         Y.update(secim='A', durum='KAPI_A')
     else:
         fp = '%s/%s.json' % (D_PO, d)
-        Jp = json.load(open(fp)) if os.path.exists(fp) else kos(d, 'po', fp, '%s_0BW_F' % d)
+        Jp = json.load(open(fp)) if os.path.exists(fp) else None
+        if Jp is None or Jp.get('durum') == 'KAPI_A':   # 2026-11-30: eski bantla yazilmis KAPI_A dosyasi olcum degildir
+            Jp = kos(d, 'po', fp, '%s_0BW_F' % d)
         v = F.frankfort_R(ali['ras']) @ (np.array(ali['ras']['ROr']) - ali['ras']['LOr'])
         th = float(np.degrees(np.arctan2(v[2], v[0])))
         rp = rim_roll(Jp['mrk']) if Jp.get('durum') == 'BITTI' else float('inf')

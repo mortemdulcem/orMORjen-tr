@@ -6,12 +6,13 @@ d=$1; AN=/home/claude/an; SPAD=/tmp/claude-0/-home-claude/9f46a888-8a38-562b-887
 cd $AN
 python3 - "$d" <<'E'
 import json,glob,os,sys,numpy as np
-d=sys.argv[1]; Y=json.load(open('/home/claude/an/out/kohortY/%s.json'%d)); assert Y['secim'] in ('po','or'), 'kapi gecmedi: A sonucu'
-R=np.array(Y['hizalama']['R']); c=np.array(Y['hizalama']['merkez'])
+d=sys.argv[1]; Y=json.load(open('/home/claude/an/out/kohortY/%s.json'%d)); assert Y['secim'] in ('po','or') or (Y['secim']=='A' and Y.get('durum')=='BITTI'), 'olcum yok'
+A=Y['secim']=='A'   # A: hizalamasiz hat, noktalar zaten ozgun cercevede
+if not A: R=np.array(Y['hizalama']['R']); c=np.array(Y['hizalama']['merkez'])
 D='/home/claude/veri_disk/otomatik_landmark/%s_Y_OZGUN_CERCEVE'%d; os.makedirs(D,exist_ok=True)
 for f in sorted(glob.glob(Y['mrk']+'/*.mrk.json')):
     M=json.load(open(f)); m=M['markups'][0]; assert m.get('coordinateSystem','LPS')=='LPS'
-    for cp in m['controlPoints']:
+    for cp in ([] if A else m['controlPoints']):
         ras=np.array(cp['position'])*[-1,-1,1]; cp['position']=list(((ras-c)@R+c)*[-1,-1,1])
     json.dump(M,open(D+'/'+os.path.basename(f),'w'),indent=1)
 E
@@ -31,8 +32,12 @@ s=s.replace('references="storage:vtkMRMLTableStorageNode1;"','references=""'); s
 s=s.replace('4 1.25MM BONE','%s_BT'%d).replace('denek262',d); assert 'Table.tsv' not in s
 open('%s/%s_Sahne.mrml'%(P,d),'w').write(s); mx.parse('%s/%s_Sahne.mrml'%(P,d))
 Y=json.load(open('/home/claude/an/out/kohortY/%s.json'%d)); o=Y['olcum']; h=json.load(open('/home/claude/an/out/kohortY/%s_ozgun_seg.json'%d))
-rho=Y['rho_or'] if Y['secim']=='or' else Y['rho_po']
-L=['%s — TAM OTOMATIK OLCUM (yontem F + kural Y; secilen eksen %s, theta_or %.2f, rim yuvarlanmasi %.2f derece)'%(d,{'po':'kulak deligi','or':'orbita alt kenari'}[Y['secim']],Y['theta_or'],rho),
+if Y['secim']=='A':
+    bas='%s — TAM OTOMATIK OLCUM (yontem A, HIZALAMASIZ: ALI kulak/orbita noktalari kabul sinirinin disinda). DIKKAT: noktalari ozellikle kontrol et.'%d
+else:
+    rho=Y['rho_or'] if Y['secim']=='or' else Y['rho_po']
+    bas='%s — TAM OTOMATIK OLCUM (yontem F + kural Y; secilen eksen %s, theta_or %.2f, rim yuvarlanmasi %.2f derece)'%(d,{'po':'kulak deligi','or':'orbita alt kenari'}[Y['secim']],Y['theta_or'],rho)
+L=[bas,
    'Denetim RED: %s. Arastirmaci olcumu DEGILDIR.'%(', '.join(Y.get('red') or []) or 'yok'),'',
    'Segmentasyon hacmi (ozgun BT cercevesinde maske voksel sayimi): sag %.3f  sol %.3f cm3'%(h['hacim_sag'],h['hacim_sol']),
    'Hat hacmi (hizalanmis cercevede): sag %.3f  sol %.3f cm3'%(o['hacim_sag'],o['hacim_sol']),'','Tum olcumler:']

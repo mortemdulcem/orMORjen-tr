@@ -1,0 +1,156 @@
+{
+ "@schema": "https://raw.githubusercontent.com/slicer/slicer/master/Modules/Loadable/Markups/Resources/Schema/markups-schema-v1.0.3.json#",
+ "markups": [
+  {
+   "type": "Fiducial",
+   "coordinateSystem": "LPS",
+   "coordinateUnits": "mm",
+   "locked": false,
+   "fixedNumberOfControlPoints": false,
+   "labelFormat": "%N-%d",
+   "lastUsedControlPointNumber": 1,
+   "controlPoints": [
+    {
+     "id": "1",
+     "label": "RPo",
+     "description": "OTOMATIK \u2014 denetlenmeli",
+     "associatedNodeID": "",
+     "position": [
+      -53.05529019687239,
+      -8.117943559165614,
+      -143.7182290243713
+     ],
+     "orientation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "selected": true,
+     "locked": false,
+     "visibility": true,
+     "positionStatus": "defined"
+    },
+    {
+     "id": "2",
+     "label": "LPo",
+     "description": "OTOMATIK \u2014 denetlenmeli",
+     "associatedNodeID": "",
+     "position": [
+      64.3,
+      -19.57,
+      -128.11
+     ],
+     "orientation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "selected": true,
+     "locked": false,
+     "visibility": true,
+     "positionStatus": "defined"
+    },
+    {
+     "id": "3",
+     "label": "ROr",
+     "description": "OTOMATIK \u2014 denetlenmeli",
+     "associatedNodeID": "",
+     "position": [
+      -39.8012981715869,
+      -86.42187492991758,
+      -146.7507242474898
+     ],
+     "orientation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "selected": true,
+     "locked": false,
+     "visibility": true,
+     "positionStatus": "defined"
+    },
+    {
+     "id": "4",
+     "label": "LOr",
+     "description": "OTOMATIK \u2014 denetlenmeli",
+     "associatedNodeID": "",
+     "position": [
+      35.006186096554906,
+      -95.0338892494936,
+      -135.9617944195998
+     ],
+     "orientation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "selected": true,
+     "locked": false,
+     "visibility": true,
+     "positionStatus": "defined"
+    }
+   ],
+   "measurements": [],
+   "display": {
+    "visibility": true,
+    "opacity": 1.0,
+    "color": [
+     1.0,
+     0.5,
+     0.0
+    ],
+    "selectedColor": [
+     1.0,
+     0.5,
+     0.0
+    ],
+    "activeColor": [
+     0.4,
+     1.0,
+     0.0
+    ],
+    "propertiesLabelVisibility": false,
+    "pointLabelsVisibility": true,
+    "textScale": 3.0,
+    "glyphType": "Sphere3D",
+    "glyphScale": 1.0,
+    "glyphSize": 5.0,
+    "useGlyphScale": true,
+    "sliceProjection": false,
+    "sliceProjectionUseFiducialColor": true,
+    "sliceProjectionOutlinedBehindSlicePlane": false,
+    "sliceProjectionColor": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sliceProjectionOpacity": 0.6
+   }
+  }
+ ]
+}

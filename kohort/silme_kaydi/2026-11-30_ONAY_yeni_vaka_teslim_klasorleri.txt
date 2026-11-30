@@ -1,0 +1,7 @@
+ONAY: arastirmaci 2026-11-30 22:02 (Istanbul) "Yeni gelecekler olanlar için evet onaliyorum"
+Kapsam (yalniz bu tarihten sonra gelen YENI vakalar):
+ - paket gonderildikten sonra /home/claude/<d>_oto_teslim ve /home/claude/<d>_sahne silinir
+ - <scratchpad>/<d>_tam_olcum.mrb arastirmaci "indirdim" dedikten sonra silinir
+ - ham DICOM gecici acilir (x_<d>, r_<d>), olcum sonrasi silinir
+Arastirmacinin yukledigi RAR ekleri SILINMEZ. Olcum JSON/koordinat/hacim SILINMEZ.
+Her silme ayri satirda boyut + SHA ile kaydedilir.

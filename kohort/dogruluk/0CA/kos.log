@@ -1,0 +1,582 @@
+{"denek": "denek6", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 4.1, "gecis1": {"biporion": 93.88, "frankfort_aci": 31.51, "kapi_gecti": false}, "gecis2": {"biporion": 103.38, "frankfort_aci": 20.74, "kapi_gecti": true}, "oynama_mm": {"ROr": 0.83, "LOr": 1.16, "RPo": 62.4, "LPo": 0.57}, "sure_sn": 129}
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek6/denek6dıcom/pa000/st000/se000
+[1/8 ALIM] 153 kesit (512, 512, 153) · voksel 0.34504 mm3 · anizotropi 2.379 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 20.7 · biporion 103.4 · yeni boyut (425, 489, 227)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.66 maks 1.13 mm · mso-o 1.15 / 0.5 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 1.42, 'd-l': 4.46, 'mf-r': 1.5, 'mf-l': 2.44} mm · yayilim {'d-r': 2.58, 'd-l': 2.33, 'mf-r': 1.81, 'mf-l': 2.36} mm
+[5/8 RIM] otomatik egri · alan 1214.5 / 1171.8 mm2 · duzlemsizlik 0.181 / 0.146
+[6/8 MASKE] isin maskesi · 26.460 / 25.788 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 2 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sag  
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek6_0CA_PO_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek6_0CA_PO_OTO.json
+SONUC denek6 BITTI po 26.46 25.788
+{"denek": "denek9", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 7.47, "gecis1": {"biporion": 89.21, "frankfort_aci": 42.37, "kapi_gecti": false}, "gecis2": {"biporion": 110.42, "frankfort_aci": 32.39, "kapi_gecti": false}, "oynama_mm": {"RPo": 42.64, "LPo": 5.31, "ROr": 17.45, "LOr": 1.67}, "sure_sn": 358}
+SONUC denek9 KAPI_A
+{"denek": "denek10", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 11.46, "gecis1": {"biporion": 88.73, "frankfort_aci": 88.14, "kapi_gecti": false}, "gecis2": {"biporion": 134.75, "frankfort_aci": 59.17, "kapi_gecti": false}, "oynama_mm": {"ROr": 1.32, "LOr": 4.45, "RPo": 118.8, "LPo": 105.08}, "sure_sn": 147}
+SONUC denek10 KAPI_A
+{"denek": "denek11", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 4.35, "gecis1": {"biporion": 123.82, "frankfort_aci": 53.41, "kapi_gecti": false}, "gecis2": {"biporion": 109.1, "frankfort_aci": 3.0, "kapi_gecti": true}, "oynama_mm": {"ROr": 1.23, "LOr": 1.53, "RPo": 88.32, "LPo": 0.7}, "sure_sn": 118}
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek11/denek11dıcom/pa000/st000/se000
+[1/8 ALIM] 177 kesit (512, 512, 177) · voksel 0.48828 mm3 · anizotropi 2.0 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 3.0 · biporion 109.1 · yeni boyut (431, 447, 192)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.32 maks 0.76 mm · mso-o 2.11 / 1.52 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 1.0, 'd-l': 0.73, 'mf-r': 3.53, 'mf-l': 3.77} mm · yayilim {'d-r': 2.41, 'd-l': 2.12, 'mf-r': 2.08, 'mf-l': 1.95} mm
+[5/8 RIM] otomatik egri · alan 1181.8 / 1153.7 mm2 · duzlemsizlik 0.194 / 0.181
+[6/8 MASKE] isin maskesi · 25.352 / 25.646 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 2 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sag  
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek11_0CA_PO_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek11_0CA_PO_OTO.json
+SONUC denek11 BITTI po 25.352 25.646
+{"denek": "denek20", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 3.94, "gecis1": {"biporion": 115.4, "frankfort_aci": 14.86, "kapi_gecti": false}, "gecis2": {"biporion": 115.7, "frankfort_aci": 14.91, "kapi_gecti": false}, "oynama_mm": {"ROr": 1.21, "LOr": 0.19, "RPo": 0.33, "LPo": 0.19}, "sure_sn": 112}
+SONUC denek20 KAPI_A
+{"denek": "denek21", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 3.32, "gecis1": {"biporion": 115.56, "frankfort_aci": 3.15, "kapi_gecti": false}, "gecis2": {"biporion": 115.29, "frankfort_aci": 3.05, "kapi_gecti": false}, "oynama_mm": {"RPo": 0.47, "LPo": 0.47, "ROr": 0.64, "LOr": 1.03}, "sure_sn": 113}
+SONUC denek21 KAPI_A
+{"denek": "denek22", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 2.43, "gecis1": {"biporion": 116.69, "frankfort_aci": 12.35, "kapi_gecti": false}, "gecis2": {"biporion": 116.61, "frankfort_aci": 12.45, "kapi_gecti": false}, "oynama_mm": {"ROr": 0.22, "LOr": 0.5, "RPo": 0.21, "LPo": 0.26}, "sure_sn": 113}
+SONUC denek22 KAPI_A
+{"denek": "denek23", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 3.02, "gecis1": {"biporion": 93.72, "frankfort_aci": 21.24, "kapi_gecti": false}, "gecis2": {"biporion": 116.5, "frankfort_aci": 37.63, "kapi_gecti": false}, "oynama_mm": {"ROr": 0.26, "LOr": 0.21, "RPo": 0.39, "LPo": 33.62}, "sure_sn": 240}
+SONUC denek23 KAPI_A
+{"denek": "denek24", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 7.18, "gecis1": {"biporion": 94.29, "frankfort_aci": 25.72, "kapi_gecti": false}, "gecis2": {"biporion": 94.42, "frankfort_aci": 27.12, "kapi_gecti": false}, "oynama_mm": {"ROr": 0.8, "LOr": 1.01, "RPo": 2.08, "LPo": 0.57}, "sure_sn": 118}
+SONUC denek24 KAPI_A
+{"denek": "denek25", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 0.38, "gecis1": {"biporion": 96.37, "frankfort_aci": 29.82, "kapi_gecti": false}, "gecis2": {"biporion": 99.85, "frankfort_aci": 28.35, "kapi_gecti": true}, "oynama_mm": {"RPo": 6.85, "LPo": 0.17, "ROr": 1.82, "LOr": 0.19}, "sure_sn": 115}
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek25/denek25dıcom/pa000/st000/se000
+[1/8 ALIM] 159 kesit (512, 512, 159) · voksel 0.40936 mm3 · anizotropi 2.184 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 28.4 · biporion 99.8 · yeni boyut (441, 414, 209)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 4.21 maks 6.60 mm · mso-o 0.59 / 11.76 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 14.85, 'd-l': 9.86, 'mf-r': 14.4, 'mf-l': 10.07} mm · yayilim {'d-r': 2.35, 'd-l': 1.76, 'mf-r': 2.39, 'mf-l': 1.7} mm
+[5/8 RIM] otomatik egri · alan 1266.4 / 1206.4 mm2 · duzlemsizlik 0.108 / 0.119
+[6/8 MASKE] isin maskesi · 27.709 / 25.004 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 0 · hacim yazilabilir: True
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek25_0CA_PO_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek25_0CA_PO_OTO.json
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek25/denek25dıcom/pa000/st000/se000
+[1/8 ALIM] 159 kesit (512, 512, 159) · voksel 0.40936 mm3 · anizotropi 2.184 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 28.4 · biporion 99.8 · yeni boyut (381, 416, 206)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.29 maks 0.47 mm · mso-o 0.76 / 0.93 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 3.0, 'd-l': 2.45, 'mf-r': 3.89, 'mf-l': 4.57} mm · yayilim {'d-r': 2.47, 'd-l': 1.88, 'mf-r': 2.35, 'mf-l': 2.39} mm
+[5/8 RIM] otomatik egri · alan 1179.0 / 1155.3 mm2 · duzlemsizlik 0.167 / 0.155
+[6/8 MASKE] isin maskesi · 27.054 / 26.226 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 2 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sag  
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek25_0CA_OR_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek25_0CA_OR_OTO.json
+SONUC denek25 BITTI or 27.054 26.226
+{"denek": "denek27", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 2.49, "gecis1": {"biporion": 119.79, "frankfort_aci": 8.75, "kapi_gecti": false}, "gecis2": {"biporion": 119.95, "frankfort_aci": 8.63, "kapi_gecti": false}, "oynama_mm": {"RPo": 0.1, "LPo": 0.38, "ROr": 0.56, "LOr": 0.19}, "sure_sn": 134}
+SONUC denek27 KAPI_A
+{"denek": "denek31", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 17.31, "gecis1": {"biporion": 114.98, "frankfort_aci": 7.14, "kapi_gecti": false}, "gecis2": {"biporion": 113.27, "frankfort_aci": 20.45, "kapi_gecti": true}, "oynama_mm": {"RPo": 5.45, "LPo": 2.05, "ROr": 38.63, "LOr": 2.62}, "sure_sn": 162}
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek31/denek31dıcom/pa000/st000/se000
+[1/8 ALIM] 171 kesit (512, 512, 171) · voksel 0.44649 mm3 · anizotropi 2.092 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 20.4 · biporion 113.3 · yeni boyut (361, 416, 237)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.42 maks 0.82 mm · mso-o 4.26 / 6.37 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 1.84, 'd-l': 5.83, 'mf-r': 3.73, 'mf-l': 3.6} mm · yayilim {'d-r': 1.8, 'd-l': 2.45, 'mf-r': 2.0, 'mf-l': 2.19} mm
+[5/8 RIM] otomatik egri · alan 1373.4 / 1410.6 mm2 · duzlemsizlik 0.165 / 0.142
+[6/8 MASKE] isin maskesi · 31.481 / 31.437 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 2 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sag  
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek31_0CA_PO_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek31_0CA_PO_OTO.json
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek31/denek31dıcom/pa000/st000/se000
+[1/8 ALIM] 171 kesit (512, 512, 171) · voksel 0.44649 mm3 · anizotropi 2.092 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 20.4 · biporion 113.3 · yeni boyut (474, 417, 241)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 5.99 maks 9.22 mm · mso-o 9.32 / 14.25 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 15.78, 'd-l': 20.87, 'mf-r': 14.61, 'mf-l': 21.61} mm · yayilim {'d-r': 2.29, 'd-l': 2.65, 'mf-r': 1.79, 'mf-l': 2.13} mm
+[5/8 RIM] otomatik egri · alan 1492.1 / 1435.8 mm2 · duzlemsizlik 0.137 / 0.117
+[6/8 MASKE] isin maskesi · 31.149 / 27.537 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 0 · hacim yazilabilir: True
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek31_0CA_OR_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek31_0CA_OR_OTO.json
+SONUC denek31 BITTI po 31.481 31.437
+{"denek": "denek36", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 3.67, "gecis1": {"biporion": 116.47, "frankfort_aci": 16.11, "kapi_gecti": false}, "gecis2": {"biporion": 117.84, "frankfort_aci": 16.11, "kapi_gecti": false}, "oynama_mm": {"ROr": 1.31, "LOr": 0.38, "RPo": 0.68, "LPo": 0.73}, "sure_sn": 112}
+SONUC denek36 KAPI_A
+{"denek": "denek42", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 9.03, "gecis1": {"biporion": 94.45, "frankfort_aci": 10.25, "kapi_gecti": false}, "gecis2": {"biporion": 106.92, "frankfort_aci": 14.25, "kapi_gecti": true}, "oynama_mm": {"RPo": 34.38, "LPo": 1.38, "ROr": 1.19, "LOr": 0.3}, "sure_sn": 119}
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek42/denek42dıcom/pa000/st000/se000
+[1/8 ALIM] 159 kesit (512, 512, 159) · voksel 0.29802 mm3 · anizotropi 2.56 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 14.2 · biporion 106.9 · yeni boyut (467, 527, 208)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.64 maks 1.91 mm · mso-o 1.81 / 0.76 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 2.19, 'd-l': 3.12, 'mf-r': 1.49, 'mf-l': 1.36} mm · yayilim {'d-r': 2.78, 'd-l': 2.51, 'mf-r': 2.22, 'mf-l': 2.1} mm
+[5/8 RIM] otomatik egri · alan 1189.3 / 1171.4 mm2 · duzlemsizlik 0.162 / 0.165
+[6/8 MASKE] isin maskesi · 32.415 / 33.594 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 2 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] UYARI  apeks_kesiti       sol  109.0
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek42_0CA_PO_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek42_0CA_PO_OTO.json
+SONUC denek42 BITTI po 32.415 33.594
+{"denek": "denek45", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 8.99, "gecis1": {"biporion": 93.85, "frankfort_aci": 6.37, "kapi_gecti": false}, "gecis2": {"biporion": 95.27, "frankfort_aci": 6.4, "kapi_gecti": false}, "oynama_mm": {"ROr": 0.86, "LOr": 1.52, "RPo": 0.21, "LPo": 1.67}, "sure_sn": 120}
+SONUC denek45 KAPI_A
+{"denek": "denek46", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 8.3, "gecis1": {"biporion": 95.48, "frankfort_aci": 16.12, "kapi_gecti": false}, "gecis2": {"biporion": 111.58, "frankfort_aci": 21.66, "kapi_gecti": true}, "oynama_mm": {"ROr": 2.6, "LOr": 1.61, "RPo": 42.34, "LPo": 1.15}, "sure_sn": 106}
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek46/denek46dıcom/pa000/st000/se000
+[1/8 ALIM] 169 kesit (512, 512, 169) · voksel 0.48828 mm3 · anizotropi 2.0 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 21.7 · biporion 111.6 · yeni boyut (361, 460, 247)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.55 maks 1.65 mm · mso-o 1.91 / 0.91 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 2.73, 'd-l': 2.76, 'mf-r': 1.65, 'mf-l': 1.04} mm · yayilim {'d-r': 2.08, 'd-l': 2.09, 'mf-r': 2.58, 'mf-l': 2.3} mm
+[5/8 RIM] otomatik egri · alan 1145.0 / 1159.6 mm2 · duzlemsizlik 0.179 / 0.166
+[6/8 MASKE] isin maskesi · 26.696 / 26.240 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 1 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sag  
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek46_0CA_PO_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek46_0CA_PO_OTO.json
+SONUC denek46 BITTI po 26.696 26.24
+{"denek": "denek50", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 6.44, "gecis1": {"biporion": 129.05, "frankfort_aci": 57.98, "kapi_gecti": false}, "gecis2": {"biporion": 111.95, "frankfort_aci": 18.69, "kapi_gecti": true}, "oynama_mm": {"RPo": 126.18, "LPo": 2.05, "ROr": 2.76, "LOr": 1.56}, "sure_sn": 155}
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek50/denek50dıcom/pa000/st000/se000
+[1/8 ALIM] 151 kesit (512, 512, 151) · voksel 0.45235 mm3 · anizotropi 2.078 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 18.7 · biporion 112.0 · yeni boyut (449, 470, 225)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.20 maks 0.39 mm · mso-o 1.28 / 1.53 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 3.23, 'd-l': 2.0, 'mf-r': 1.27, 'mf-l': 1.59} mm · yayilim {'d-r': 2.05, 'd-l': 2.09, 'mf-r': 2.49, 'mf-l': 2.34} mm
+[5/8 RIM] otomatik egri · alan 1293.9 / 1321.5 mm2 · duzlemsizlik 0.154 / 0.163
+[6/8 MASKE] isin maskesi · 32.558 / 31.141 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 3 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sag  
+[   kapi] UYARI  apeks_kesiti       sag  150.0
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek50_0CA_PO_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek50_0CA_PO_OTO.json
+SONUC denek50 BITTI po 32.558 31.141
+{"denek": "denek53", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 4.1, "gecis1": {"biporion": 117.54, "frankfort_aci": 18.4, "kapi_gecti": false}, "gecis2": {"biporion": 117.27, "frankfort_aci": 18.72, "kapi_gecti": false}, "oynama_mm": {"RPo": 0.33, "LPo": 0.34, "ROr": 0.6, "LOr": 0.62}, "sure_sn": 116}
+SONUC denek53 KAPI_A
+{"denek": "denek57", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 3.64, "gecis1": {"biporion": 117.76, "frankfort_aci": 2.77, "kapi_gecti": false}, "gecis2": {"biporion": 117.64, "frankfort_aci": 2.87, "kapi_gecti": false}, "oynama_mm": {"ROr": 0.42, "LOr": 0.81, "RPo": 0.48, "LPo": 0.51}, "sure_sn": 119}
+SONUC denek57 KAPI_A
+{"denek": "denek59", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 0.26, "gecis1": {"biporion": 82.44, "frankfort_aci": 17.98, "kapi_gecti": false}, "gecis2": {"biporion": 115.11, "frankfort_aci": 44.43, "kapi_gecti": false}, "oynama_mm": {"ROr": 1.72, "LOr": 0.19, "RPo": 55.75, "LPo": 0.54}, "sure_sn": 130}
+SONUC denek59 KAPI_A
+{"denek": "denek60", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 11.57, "gecis1": {"biporion": 88.93, "frankfort_aci": 5.25, "kapi_gecti": false}, "gecis2": {"biporion": 105.21, "frankfort_aci": 6.63, "kapi_gecti": true}, "oynama_mm": {"RPo": 33.36, "LPo": 1.02, "ROr": 1.55, "LOr": 2.66}, "sure_sn": 108}
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek60/denek60dıcom/pa000/st000/se000
+[1/8 ALIM] 149 kesit (512, 512, 149) · voksel 0.38189 mm3 · anizotropi 2.261 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 6.6 · biporion 105.2 · yeni boyut (425, 431, 185)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.44 maks 1.23 mm · mso-o 1.68 / 1.42 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 0.38, 'd-l': 3.28, 'mf-r': 1.69, 'mf-l': 1.09} mm · yayilim {'d-r': 2.28, 'd-l': 2.38, 'mf-r': 2.15, 'mf-l': 2.34} mm
+[5/8 RIM] otomatik egri · alan 1143.4 / 1160.7 mm2 · duzlemsizlik 0.149 / 0.142
+[6/8 MASKE] isin maskesi · 23.556 / 22.771 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 0 · hacim yazilabilir: True
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek60_0CA_PO_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek60_0CA_PO_OTO.json
+SONUC denek60 BITTI po 23.556 22.771
+{"denek": "denek61", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 8.23, "gecis1": {"biporion": 111.75, "frankfort_aci": 40.76, "kapi_gecti": false}, "gecis2": {"biporion": 115.05, "frankfort_aci": 34.18, "kapi_gecti": false}, "oynama_mm": {"ROr": 1.73, "LOr": 6.26, "RPo": 5.92, "LPo": 5.38}, "sure_sn": 128}
+SONUC denek61 KAPI_A
+{"denek": "denek63", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 8.59, "gecis1": {"biporion": 115.57, "frankfort_aci": 7.68, "kapi_gecti": false}, "gecis2": {"biporion": 115.43, "frankfort_aci": 7.81, "kapi_gecti": false}, "oynama_mm": {"RPo": 0.78, "LPo": 0.42, "ROr": 0.68, "LOr": 0.52}, "sure_sn": 119}
+SONUC denek63 KAPI_A
+{"denek": "denek65", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 11.8, "gecis1": {"biporion": 117.49, "frankfort_aci": 11.26, "kapi_gecti": false}, "gecis2": {"biporion": 117.11, "frankfort_aci": 10.63, "kapi_gecti": false}, "oynama_mm": {"RPo": 1.93, "LPo": 1.36, "ROr": 1.26, "LOr": 2.83}, "sure_sn": 125}
+SONUC denek65 KAPI_A
+{"denek": "denek66", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 2.66, "gecis1": {"biporion": 102.27, "frankfort_aci": 31.4, "kapi_gecti": false}, "gecis2": {"biporion": 107.52, "frankfort_aci": 15.31, "kapi_gecti": true}, "oynama_mm": {"RPo": 64.7, "LPo": 0.17, "ROr": 0.5, "LOr": 0.4}, "sure_sn": 126}
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek66/denek66dıcom/pa000/st000/se000
+[1/8 ALIM] 145 kesit (512, 512, 145) · voksel 0.29802 mm3 · anizotropi 2.56 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 15.3 · biporion 107.5 · yeni boyut (448, 512, 202)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.27 maks 0.66 mm · mso-o 1.68 / 1.27 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 1.97, 'd-l': 2.98, 'mf-r': 1.07, 'mf-l': 1.51} mm · yayilim {'d-r': 2.51, 'd-l': 2.38, 'mf-r': 1.92, 'mf-l': 2.13} mm
+[5/8 RIM] otomatik egri · alan 1221.0 / 1224.4 mm2 · duzlemsizlik 0.190 / 0.175
+[6/8 MASKE] isin maskesi · 26.898 / 27.116 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 2 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sag  
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek66_0CA_PO_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek66_0CA_PO_OTO.json
+SONUC denek66 BITTI po 26.898 27.116
+{"denek": "denek72", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 3.2, "gecis1": {"biporion": 115.33, "frankfort_aci": 11.39, "kapi_gecti": false}, "gecis2": {"biporion": 115.06, "frankfort_aci": 11.3, "kapi_gecti": false}, "oynama_mm": {"ROr": 0.23, "LOr": 0.34, "RPo": 1.23, "LPo": 1.65}, "sure_sn": 115}
+SONUC denek72 KAPI_A
+{"denek": "denek74", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 3.73, "gecis1": {"biporion": 120.53, "frankfort_aci": 6.06, "kapi_gecti": false}, "gecis2": {"biporion": 120.5, "frankfort_aci": 6.19, "kapi_gecti": false}, "oynama_mm": {"ROr": 0.92, "LOr": 3.68, "RPo": 0.5, "LPo": 0.19}, "sure_sn": 125}
+SONUC denek74 KAPI_A
+{"denek": "denek76", "kesif": true, "on_hiza_cifti": "Po", "on_donme_derece": 5.71, "gecis1": {"biporion": 110.6, "frankfort_aci": 37.69, "kapi_gecti": false}, "gecis2": {"biporion": 111.1, "frankfort_aci": 23.85, "kapi_gecti": true}, "oynama_mm": {"ROr": 1.26, "LOr": 82.59, "RPo": 0.46, "LPo": 0.13}, "sure_sn": 135}
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek76/denek76dıcom/pa000/st000/se000
+[1/8 ALIM] 153 kesit (512, 512, 153) · voksel 0.29802 mm3 · anizotropi 2.56 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 23.9 · biporion 111.1 · yeni boyut (460, 546, 225)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.15 maks 0.41 mm · mso-o 1.43 / 1.03 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 2.79, 'd-l': 0.84, 'mf-r': 3.65, 'mf-l': 3.27} mm · yayilim {'d-r': 2.4, 'd-l': 2.24, 'mf-r': 2.05, 'mf-l': 2.44} mm
+[5/8 RIM] otomatik egri · alan 1171.3 / 1208.0 mm2 · duzlemsizlik 0.202 / 0.165
+[6/8 MASKE] isin maskesi · 28.264 / 30.080 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 2 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sag  
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek76_0CA_PO_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek76_0CA_PO_OTO.json
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek76/denek76dıcom/pa000/st000/se000
+[1/8 ALIM] 153 kesit (512, 512, 153) · voksel 0.29802 mm3 · anizotropi 2.56 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 23.9 · biporion 111.1 · yeni boyut (578, 544, 234)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 2.01 maks 4.09 mm · mso-o 19.87 / 20.3 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 20.68, 'd-l': 16.09, 'mf-r': 19.8, 'mf-l': 15.12} mm · yayilim {'d-r': 4.14, 'd-l': 4.74, 'mf-r': 3.55, 'mf-l': 3.6} mm
+[   kapi] UYARI  medial_yayilim 4.74 mm
+[5/8 RIM] otomatik egri · alan 2575.8 / 1607.4 mm2 · duzlemsizlik 0.091 / 0.139
+[6/8 MASKE] isin maskesi · 59.456 / 41.023 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 2 · UYARI 5 · hacim yazilabilir: False
+[   kapi] RED    hacim_bandi        sag  59.455
+[   kapi] UYARI  apeks_kesiti       sag  705.0
+[   kapi] UYARI  medial_en_ince     sag  
+[   kapi] RED    hacim_bandi        sol  40.84
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] UYARI  iod_bandi               35.5
+[   kapi] UYARI  iod_bandi               37.7
+[   kapi] ek: {'medial_en_ince_sag': False, 'medial_en_ince_sol': True, 'hacim_bandi_sag': False, 'OI_100_sag': True, 'hacim_bandi_sol': False, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek76_0CA_OR_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek76_0CA_OR_OTO.json
+SONUC denek76 BITTI po 28.264 30.08
+{"denek": "denek77", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 2.66, "gecis1": {"biporion": 116.73, "frankfort_aci": 47.75, "kapi_gecti": false}, "gecis2": {"biporion": 120.63, "frankfort_aci": 44.85, "kapi_gecti": false}, "oynama_mm": {"ROr": 0.3, "LOr": 0.4, "RPo": 14.47, "LPo": 0.46}, "sure_sn": 156}
+SONUC denek77 KAPI_A
+{"denek": "denek81", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 4.85, "gecis1": {"biporion": 118.78, "frankfort_aci": 10.58, "kapi_gecti": false}, "gecis2": {"biporion": 118.67, "frankfort_aci": 10.67, "kapi_gecti": false}, "oynama_mm": {"ROr": 0.47, "LOr": 0.5, "RPo": 0.66, "LPo": 0.21}, "sure_sn": 126}
+SONUC denek81 KAPI_A
+{"denek": "denek82", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 5.36, "gecis1": {"biporion": 114.44, "frankfort_aci": 3.58, "kapi_gecti": false}, "gecis2": {"biporion": 115.31, "frankfort_aci": 3.54, "kapi_gecti": false}, "oynama_mm": {"RPo": 0.27, "LPo": 1.08, "ROr": 1.69, "LOr": 0.59}, "sure_sn": 102}
+SONUC denek82 KAPI_A
+{"denek": "denek83", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 12.73, "gecis1": {"biporion": 118.81, "frankfort_aci": 46.38, "kapi_gecti": false}, "gecis2": {"biporion": 121.79, "frankfort_aci": 46.27, "kapi_gecti": false}, "oynama_mm": {"RPo": 19.0, "LPo": 1.7, "ROr": 2.32, "LOr": 0.59}, "sure_sn": 149}
+SONUC denek83 KAPI_A
+Traceback (most recent call last):
+  File "/home/claude/an/ali_iki_gecis.py", line 77, in <module>
+    _po, _or = np.linalg.norm(_a['RPo'] - _a['LPo']), np.linalg.norm(_a['ROr'] - _a['LOr'])
+                              ~~^^^^^^^
+KeyError: 'RPo'
+SONUC denek88 ALI2_HATA
+Traceback (most recent call last):
+  File "/home/claude/an/ali_iki_gecis.py", line 77, in <module>
+    _po, _or = np.linalg.norm(_a['RPo'] - _a['LPo']), np.linalg.norm(_a['ROr'] - _a['LOr'])
+                              ~~^^^^^^^
+KeyError: 'RPo'
+SONUC denek91 ALI2_HATA
+{"denek": "denek92", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 2.99, "gecis1": {"biporion": 118.8, "frankfort_aci": 15.3, "kapi_gecti": false}, "gecis2": {"biporion": 118.5, "frankfort_aci": 15.59, "kapi_gecti": false}, "oynama_mm": {"RPo": 0.09, "LPo": 0.59, "ROr": 0.18, "LOr": 0.39}, "sure_sn": 114}
+SONUC denek92 KAPI_A
+{"denek": "denek94", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 2.24, "gecis1": {"biporion": 115.11, "frankfort_aci": 9.92, "kapi_gecti": false}, "gecis2": {"biporion": 115.83, "frankfort_aci": 9.75, "kapi_gecti": false}, "oynama_mm": {"RPo": 0.14, "LPo": 0.6, "ROr": 0.74, "LOr": 0.37}, "sure_sn": 126}
+SONUC denek94 KAPI_A
+{"denek": "denek100", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 4.06, "gecis1": {"biporion": 114.44, "frankfort_aci": 6.41, "kapi_gecti": false}, "gecis2": {"biporion": 115.12, "frankfort_aci": 6.12, "kapi_gecti": false}, "oynama_mm": {"RPo": 1.09, "LPo": 0.61, "ROr": 1.28, "LOr": 1.13}, "sure_sn": 115}
+SONUC denek100 KAPI_A
+{"denek": "denek237", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 5.1, "gecis1": {"biporion": 108.42, "frankfort_aci": 59.8, "kapi_gecti": false}, "gecis2": {"biporion": 106.83, "frankfort_aci": 4.39, "kapi_gecti": true}, "oynama_mm": {"RPo": 101.76, "LPo": 0.24, "ROr": 0.55, "LOr": 1.14}, "sure_sn": 107}
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek237/denek237dıcom/pa000/st000/se000
+[1/8 ALIM] 151 kesit (512, 512, 151) · voksel 0.45824 mm3 · anizotropi 2.065 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 4.4 · biporion 106.8 · yeni boyut (374, 383, 178)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.08 maks 0.23 mm · mso-o 0.8 / 0.76 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 1.79, 'd-l': 2.56, 'mf-r': 1.18, 'mf-l': 1.28} mm · yayilim {'d-r': 2.02, 'd-l': 2.36, 'mf-r': 2.37, 'mf-l': 2.03} mm
+[5/8 RIM] otomatik egri · alan 1110.8 / 1118.7 mm2 · duzlemsizlik 0.136 / 0.150
+[6/8 MASKE] isin maskesi · 22.579 / 23.013 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 0 · hacim yazilabilir: True
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek237_0CA_PO_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek237_0CA_PO_OTO.json
+SONUC denek237 BITTI po 22.579 23.013
+{"denek": "denek239", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 3.58, "gecis1": {"biporion": 90.7, "frankfort_aci": 11.24, "kapi_gecti": false}, "gecis2": {"biporion": 101.36, "frankfort_aci": 2.76, "kapi_gecti": true}, "oynama_mm": {"ROr": 0.55, "LOr": 1.16, "RPo": 23.77, "LPo": 0.05}, "sure_sn": 120}
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek239/denek239dıcom/pa000/st000/se000
+[1/8 ALIM] 147 kesit (512, 512, 147) · voksel 0.29802 mm3 · anizotropi 2.56 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 2.8 · biporion 101.4 · yeni boyut (450, 486, 161)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.16 maks 0.27 mm · mso-o 1.03 / 0.9 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 2.37, 'd-l': 1.21, 'mf-r': 3.57, 'mf-l': 3.14} mm · yayilim {'d-r': 2.49, 'd-l': 2.24, 'mf-r': 2.13, 'mf-l': 2.27} mm
+[5/8 RIM] otomatik egri · alan 981.4 / 979.0 mm2 · duzlemsizlik 0.198 / 0.187
+[6/8 MASKE] isin maskesi · 21.285 / 21.296 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 1 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sag  
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek239_0CA_PO_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek239_0CA_PO_OTO.json
+SONUC denek239 BITTI po 21.285 21.296
+{"denek": "denek253", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 6.41, "gecis1": {"biporion": 130.41, "frankfort_aci": 14.02, "kapi_gecti": false}, "gecis2": {"biporion": 103.16, "frankfort_aci": 5.71, "kapi_gecti": true}, "oynama_mm": {"ROr": 1.01, "LOr": 1.41, "RPo": 0.48, "LPo": 36.12}, "sure_sn": 113}
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek253/denek253dıcom/pa000/st000/se000
+[1/8 ALIM] 143 kesit (512, 512, 143) · voksel 0.29802 mm3 · anizotropi 2.56 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 5.7 · biporion 103.2 · yeni boyut (372, 442, 159)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.15 maks 0.27 mm · mso-o 0.82 / 0.57 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 1.64, 'd-l': 1.83, 'mf-r': 3.12, 'mf-l': 3.22} mm · yayilim {'d-r': 2.14, 'd-l': 1.57, 'mf-r': 2.19, 'mf-l': 1.89} mm
+[5/8 RIM] otomatik egri · alan 1058.8 / 1047.5 mm2 · duzlemsizlik 0.167 / 0.168
+[6/8 MASKE] isin maskesi · 23.934 / 23.597 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 3 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sag  
+[   kapi] UYARI  medial_en_ince     sag  
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] ek: {'medial_en_ince_sag': False, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek253_0CA_PO_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek253_0CA_PO_OTO.json
+SONUC denek253 BITTI po 23.934 23.597
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek262/denek262dıcom/pa000/st000/se000
+[1/8 ALIM] 147 kesit (512, 512, 147) · voksel 0.31987 mm3 · anizotropi 2.471 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 8.4 · biporion 112.5 · yeni boyut (531, 512, 188)
+[2/8 KIMLIK] UYARI: AYNI TARAMA daha once 'denek262_KESIF_ALI2_F' kimligiyle islenmis. (orta kesit HU ozeti BIREBIR AYNI)
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 3.02 maks 5.52 mm · mso-o 0.18 / 6.87 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 11.72, 'd-l': 6.58, 'mf-r': 9.85, 'mf-l': 6.0} mm · yayilim {'d-r': 2.89, 'd-l': 2.27, 'mf-r': 2.15, 'mf-l': 2.32} mm
+[5/8 RIM] otomatik egri · alan 1153.3 / 1180.9 mm2 · duzlemsizlik 0.160 / 0.148
+[6/8 MASKE] isin maskesi · 28.610 / 26.012 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 2 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sag  
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek262_0CA_PO_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek262_0CA_PO_OTO.json
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek262/denek262dıcom/pa000/st000/se000
+[1/8 ALIM] 147 kesit (512, 512, 147) · voksel 0.31987 mm3 · anizotropi 2.471 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 8.4 · biporion 112.5 · yeni boyut (544, 514, 202)
+[2/8 KIMLIK] UYARI: AYNI TARAMA daha once 'denek262_0BY_OR' kimligiyle islenmis. (orta kesit HU ozeti BIREBIR AYNI)
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.53 maks 1.13 mm · mso-o 0.66 / 1.26 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 4.8, 'd-l': 3.71, 'mf-r': 4.34, 'mf-l': 3.7} mm · yayilim {'d-r': 1.86, 'd-l': 2.38, 'mf-r': 2.15, 'mf-l': 2.24} mm
+[5/8 RIM] otomatik egri · alan 1127.0 / 1152.0 mm2 · duzlemsizlik 0.189 / 0.167
+[6/8 MASKE] isin maskesi · 28.143 / 26.767 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 2 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sag  
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek262_0CA_OR_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek262_0CA_OR_OTO.json
+SONUC denek262 BITTI or 28.143 26.767
+{"denek": "denek265", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 9.79, "gecis1": {"biporion": 94.48, "frankfort_aci": 6.44, "kapi_gecti": false}, "gecis2": {"biporion": 111.96, "frankfort_aci": 8.08, "kapi_gecti": true}, "oynama_mm": {"ROr": 1.11, "LOr": 0.31, "RPo": 37.33, "LPo": 2.61}, "sure_sn": 107}
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek265/denek265dıcom/pa000/st000/se000
+[1/8 ALIM] 159 kesit (512, 512, 159) · voksel 0.36852 mm3 · anizotropi 2.302 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 8.1 · biporion 112.0 · yeni boyut (435, 480, 196)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.30 maks 0.57 mm · mso-o 0.85 / 0.7 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 1.29, 'd-l': 5.15, 'mf-r': 2.56, 'mf-l': 2.2} mm · yayilim {'d-r': 2.27, 'd-l': 2.01, 'mf-r': 2.15, 'mf-l': 2.37} mm
+[5/8 RIM] otomatik egri · alan 1139.6 / 1135.0 mm2 · duzlemsizlik 0.159 / 0.154
+[6/8 MASKE] isin maskesi · 24.040 / 24.005 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 2 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sag  
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek265_0CA_PO_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek265_0CA_PO_OTO.json
+SONUC denek265 BITTI po 24.04 24.005
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek267/denek267dıcom/pa000/st000/se000
+[1/8 ALIM] 151 kesit (512, 512, 151) · voksel 0.36587 mm3 · anizotropi 2.31 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 3.8 · biporion 105.0 · yeni boyut (504, 490, 167)
+[2/8 KIMLIK] UYARI: AYNI TARAMA daha once 'denek267_KESIF_ALI2_Y_PO' kimligiyle islenmis. (orta kesit HU ozeti BIREBIR AYNI)
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.38 maks 0.81 mm · mso-o 1.37 / 0.94 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 3.42, 'd-l': 2.96, 'mf-r': 4.65, 'mf-l': 1.45} mm · yayilim {'d-r': 2.21, 'd-l': 2.27, 'mf-r': 1.93, 'mf-l': 2.12} mm
+[5/8 RIM] otomatik egri · alan 1166.4 / 1240.3 mm2 · duzlemsizlik 0.218 / 0.157
+[6/8 MASKE] isin maskesi · 29.555 / 28.796 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 2 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sag  
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek267_0CA_PO_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek267_0CA_PO_OTO.json
+SONUC denek267 BITTI po 29.555 28.796
+{"denek": "denek269", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 4.57, "gecis1": {"biporion": 115.31, "frankfort_aci": 7.24, "kapi_gecti": false}, "gecis2": {"biporion": 105.13, "frankfort_aci": 6.62, "kapi_gecti": true}, "oynama_mm": {"RPo": 0.42, "LPo": 12.64, "ROr": 1.72, "LOr": 0.05}, "sure_sn": 110}
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek269/denek269dıcom/pa000/st000/se000
+[1/8 ALIM] 181 kesit (512, 512, 181) · voksel 0.48828 mm3 · anizotropi 2.0 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 6.6 · biporion 105.1 · yeni boyut (348, 393, 210)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.30 maks 0.51 mm · mso-o 0.64 / 0.94 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 1.86, 'd-l': 1.86, 'mf-r': 2.12, 'mf-l': 2.08} mm · yayilim {'d-r': 2.06, 'd-l': 2.32, 'mf-r': 1.8, 'mf-l': 2.36} mm
+[5/8 RIM] otomatik egri · alan 1152.5 / 1160.8 mm2 · duzlemsizlik 0.176 / 0.157
+[6/8 MASKE] isin maskesi · 26.559 / 25.314 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 3 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sag  
+[   kapi] UYARI  apeks_kesiti       sag  118.0
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek269_0CA_PO_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek269_0CA_PO_OTO.json
+SONUC denek269 BITTI po 26.559 25.314
+{"denek": "denek270", "kesif": true, "on_hiza_cifti": "Or", "on_donme_derece": 5.88, "gecis1": {"biporion": 122.31, "frankfort_aci": 6.78, "kapi_gecti": false}, "gecis2": {"biporion": 96.38, "frankfort_aci": 0.91, "kapi_gecti": false}, "oynama_mm": {"ROr": 1.2, "LOr": 0.21, "RPo": 39.17, "LPo": 0.43}, "sure_sn": 114}
+SONUC denek270 KAPI_A
+{
+ "tum": {
+  "oran": {
+   "OW_ort": {
+    "MAE_A": 1.615,
+    "MAE_B": 1.282,
+    "oran": 0.793,
+    "n": 44
+   },
+   "OH_ort": {
+    "MAE_A": 0.92,
+    "MAE_B": 0.496,
+    "oran": 0.54,
+    "n": 44
+   },
+   "IOD_d": {
+    "MAE_A": 0.909,
+    "MAE_B": 0.786,
+    "oran": 0.865,
+    "n": 44
+   },
+   "IOD_mf": {
+    "MAE_A": 1.183,
+    "MAE_B": 0.981,
+    "oran": 0.829,
+    "n": 44
+   },
+   "BOW_ek": {
+    "MAE_A": 2.304,
+    "MAE_B": 1.472,
+    "oran": 0.639,
+    "n": 44
+   },
+   "BOW_fmo": {
+    "MAE_A": 1.831,
+    "MAE_B": 1.192,
+    "oran": 0.651,
+    "n": 44
+   },
+   "hacim_ort": {
+    "MAE_A": 1.268,
+    "MAE_B": 0.604,
+    "oran": 0.476,
+    "n": 44
+   }
+  },
+  "geo": 0.67,
+  "felA": 4,
+  "felB": 2
+ },
+ "haric_262_267": {
+  "oran": {
+   "OW_ort": {
+    "MAE_A": 1.251,
+    "MAE_B": 1.295,
+    "oran": 1.035,
+    "n": 42
+   },
+   "OH_ort": {
+    "MAE_A": 0.405,
+    "MAE_B": 0.509,
+    "oran": 1.256,
+    "n": 42
+   },
+   "IOD_d": {
+    "MAE_A": 0.748,
+    "MAE_B": 0.793,
+    "oran": 1.06,
+    "n": 42
+   },
+   "IOD_mf": {
+    "MAE_A": 1.021,
+    "MAE_B": 1.006,
+    "oran": 0.986,
+    "n": 42
+   },
+   "BOW_ek": {
+    "MAE_A": 1.53,
+    "MAE_B": 1.502,
+    "oran": 0.982,
+    "n": 42
+   },
+   "BOW_fmo": {
+    "MAE_A": 1.198,
+    "MAE_B": 1.239,
+    "oran": 1.034,
+    "n": 42
+   },
+   "hacim_ort": {
+    "MAE_A": 0.606,
+    "MAE_B": 0.61,
+    "oran": 1.007,
+    "n": 42
+   }
+  },
+  "geo": 1.048,
+  "felA": 2,
+  "felB": 2
+ },
+ "geo_GA95": [
+  0.421,
+  1.076
+ ],
+ "kapi2_gecen": 17,
+ "Ö1": true,
+ "Ö2": true,
+ "Ö3": false,
+ "karar": "B GIRMEZ"
+}

@@ -1,0 +1,456 @@
+{
+ "kimlik": "denek123_A",
+ "kaynak": "/tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek123/denek123dıcom/pa000/st000/se000",
+ "disla": null,
+ "baslangic": "2026-12-01T18:57:14",
+ "adimlar": [
+  {
+   "adim": "alim",
+   "sonuc": "TAMAM",
+   "HU_gecerli": true
+  },
+  {
+   "adim": "landmark",
+   "sonuc": "TAMAM"
+  },
+  {
+   "adim": "medial",
+   "sonuc": "TAMAM"
+  },
+  {
+   "adim": "rim",
+   "sonuc": "TAMAM",
+   "kaynak": "otomatik"
+  },
+  {
+   "adim": "maske",
+   "sonuc": "TAMAM",
+   "kaynak": "rayseg.kohort_maskesi (tek kaynak ayar; 0N alan kisiti + 0R lob temizligi dahil)"
+  }
+ ],
+ "bt": {
+  "kesit": 175,
+  "boyut": [
+   175,
+   512,
+   512
+  ],
+  "voksel_mm": 0.582031,
+  "kesit_kalinligi": 1.25,
+  "cekirdek": "BONEPLUS",
+  "kVp": 120.0,
+  "WindowCenter": 350.0,
+  "WindowWidth": 2000.0,
+  "SeriesDescription": "1.25MM BONE",
+  "ProtocolName": "1.4 BEYIN HELIKAL TRAVMA",
+  "StudyDescription": "BT Beyin kontrastsiz",
+  "BodyPartExamined": "HEAD",
+  "ImageType": [
+   "ORIGINAL",
+   "PRIMARY",
+   "AXIAL"
+  ],
+  "SeriesUID_ozet": "5d9b243100b4d120",
+  "StudyUID_ozet": "626f02de5f9a40d7",
+  "spacing": [
+   0.582031,
+   0.582031,
+   1.25
+  ],
+  "PixelSpacing": [
+   0.582031,
+   0.582031
+  ],
+  "kesit_araligi": 1.25,
+  "anizotropi": 2.148,
+  "origin": [
+   -149.0,
+   -165.0,
+   -227.0
+  ],
+  "direction": [
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "orta_kesit_ozeti": "6fd6d163d71e18ca",
+  "tam_ozet": "7551d74f7d5a7acd07408241",
+  "HU_aralik": [
+   -3024,
+   3071
+  ],
+  "voksel_mm3": 0.42345
+ },
+ "parmak_izi": {
+  "boyut": [
+   512,
+   512,
+   175
+  ],
+  "spacing": [
+   0.582031,
+   0.582031,
+   1.25
+  ],
+  "origin": [
+   -149.0,
+   -165.0,
+   -227.0
+  ],
+  "orta_kesit_ozeti": "4bb074d10fd5342a",
+  "orta_kesit_ort": -1051.63,
+  "StudyUID_ozet": "626f02de5f9a40d7",
+  "SeriesUID_ozet": "5d9b243100b4d120"
+ },
+ "kimlik_denetimi": {
+  "mukerrer": null,
+  "ayni_boyut": [
+   "denek91"
+  ]
+ },
+ "atlas": {
+  "olgular": [
+   "hasta7",
+   "hasta8",
+   "hasta9",
+   "hasta10",
+   "hasta11"
+  ],
+  "disla": null,
+  "apeks": {
+   "t": 42.799,
+   "dik": -4.559,
+   "yan": -1.924
+  }
+ },
+ "landmark": {
+  "msp_ort": 5.45,
+  "msp_maks": 8.68,
+  "mso_o": {
+   "sag": 32.39,
+   "sol": 2.95
+  },
+  "olcut_msp": false,
+  "olcut_mso_o": false,
+  "nokta": {
+   "d-r": [
+    20.742,
+    57.149,
+    -170.131
+   ],
+   "d-l": [
+    -14.663,
+    54.569,
+    -172.587
+   ],
+   "mf-r": [
+    26.442,
+    65.617,
+    -178.819
+   ],
+   "mf-l": [
+    -14.785,
+    62.291,
+    -172.727
+   ],
+   "mso-r": [
+    44.188,
+    59.935,
+    -182.337
+   ],
+   "mso-l": [
+    -32.143,
+    65.172,
+    -163.385
+   ],
+   "fmo-r": [
+    54.904,
+    47.67,
+    -193.607
+   ],
+   "fmo-l": [
+    -46.147,
+    58.111,
+    -168.617
+   ],
+   "ek-r": [
+    56.158,
+    36.726,
+    -189.712
+   ],
+   "ek-l": [
+    -44.943,
+    56.658,
+    -173.853
+   ],
+   "o-r": [
+    41.711,
+    23.404,
+    -186.838
+   ],
+   "o-l": [
+    -39.114,
+    58.256,
+    -178.263
+   ],
+   "apex-r": [
+    34.115,
+    29.601,
+    -147.141
+   ],
+   "apex-l": [
+    -13.566,
+    26.164,
+    -173.782
+   ]
+  },
+  "medial_iyilestirildi": true
+ },
+ "medial": {
+  "sonuc": "TAMAM",
+  "sablon_sayisi": 7,
+  "yuzey_izdusum": {},
+  "yayilim_mm": {
+   "d-r": 7.84,
+   "d-l": 3.05,
+   "mf-r": 3.63,
+   "mf-l": 4.45
+  },
+  "oynama_mm": {
+   "d-r": 26.66,
+   "d-l": 17.07,
+   "mf-r": 25.66,
+   "mf-l": 15.51
+  },
+  "hedef_nokta": [
+   "d-r",
+   "d-l",
+   "mf-r",
+   "mf-l"
+  ],
+  "ds": 4,
+  "onceki": {
+   "d-r": [
+    10.52,
+    38.802,
+    -186.549
+   ],
+   "d-l": [
+    -27.692,
+    65.34,
+    -170.211
+   ],
+   "mf-r": [
+    15.739,
+    44.288,
+    -188.253
+   ],
+   "mf-l": [
+    -29.201,
+    65.124,
+    -167.757
+   ]
+  }
+ },
+ "ek_uyari": [
+  {
+   "kapi": "medial_yayilim",
+   "deger": 7.84,
+   "olcut": 3.0,
+   "sonuc": "UYARI",
+   "aciklama": "Sablonlar d/mf icin dagilik kestirim veriyor. NOT: yayilim hatayi ONGORMUYOR (r<0, 07 §7e); bu kapi kaba bir felaket sigortasidir."
+  }
+ ],
+ "rim_kademe": {},
+ "olcum": {
+  "kimlik": "denek123_A_OTO",
+  "maske_kaynagi": "TAM OTOMATIK (girdi yalniz ham DICOM)",
+  "voksel_mm3": 0.42345,
+  "OW_sag": 42.85,
+  "OH_sag": 36.89,
+  "OI_sag": 86.1,
+  "OW_sol": 30.7,
+  "OH_sol": 17.83,
+  "OI_sol": 58.1,
+  "IOD_d": 35.58,
+  "IOD_mf": 41.81,
+  "BOW_ek": 104.26,
+  "BOW_fmo": 104.62,
+  "centroid": 143.22,
+  "APalan_sag": 1292.4,
+  "APcevre_sag": 174.89,
+  "APduzlemsizlik_sag": 0.314,
+  "APsapma_sag": 10.79,
+  "derinlik_sag": null,
+  "derinlik_sag_not": "OLCULMEDI — apeks atlas kestirimi; derinlik atlas sabiti t'ye esit olur (§AZ)",
+  "AP_kaynak_sag": "egri (arastirmaci)",
+  "hacim_sag": 50.617,
+  "AP_on_sinir_sag": "yelpaze (Jansen 2016)",
+  "kubbe_sag": 1.13,
+  "kirpilan_sag": 0.596,
+  "hacimK_sag": 50.021,
+  "hava_orani_sag": 0.001,
+  "HU_ort_sag": 30.4,
+  "kesit_apertur_sag": 1476.0,
+  "kesit_apeks_sag": 683.0,
+  "APalan_sol": 422.4,
+  "APcevre_sol": 97.94,
+  "APduzlemsizlik_sol": 0.297,
+  "APsapma_sol": 7.68,
+  "derinlik_sol": null,
+  "derinlik_sol_not": "OLCULMEDI — apeks atlas kestirimi; derinlik atlas sabiti t'ye esit olur (§AZ)",
+  "AP_kaynak_sol": "egri (arastirmaci)",
+  "hacim_sol": 29.826,
+  "AP_on_sinir_sol": "yelpaze (Jansen 2016)",
+  "kubbe_sol": 0.225,
+  "kirpilan_sol": 0.071,
+  "hacimK_sol": 29.755,
+  "hava_orani_sol": 0.001,
+  "HU_ort_sol": 22.5,
+  "kesit_apertur_sol": 491.0,
+  "kesit_apeks_sol": 587.0,
+  "kal_sup_sag_ince": 0.48,
+  "kal_sup_sag": 2.0,
+  "kal_sup_sag_kalin": 3.84,
+  "kal_sup_sag_n": 407,
+  "kal_sup_sag_hammin": 0.24,
+  "kal_sup_sag_hammaks": 4.0,
+  "kal_inf_sag_ince": 0.64,
+  "kal_inf_sag": 1.92,
+  "kal_inf_sag_kalin": 3.92,
+  "kal_inf_sag_n": 454,
+  "kal_inf_sag_hammin": 0.24,
+  "kal_inf_sag_hammaks": 4.0,
+  "kal_med_sag_ince": 0.4,
+  "kal_med_sag": 1.44,
+  "kal_med_sag_kalin": 3.76,
+  "kal_med_sag_n": 656,
+  "kal_med_sag_hammin": 0.24,
+  "kal_med_sag_hammaks": 4.0,
+  "kal_lat_sag_ince": 0.48,
+  "kal_lat_sag": 2.0,
+  "kal_lat_sag_kalin": 3.84,
+  "kal_lat_sag_n": 785,
+  "kal_lat_sag_hammin": 0.24,
+  "kal_lat_sag_hammaks": 4.0,
+  "kal_sinir": "dar",
+  "kal_sup_sol_ince": 0.39,
+  "kal_sup_sol": 1.92,
+  "kal_sup_sol_kalin": 3.77,
+  "kal_sup_sol_n": 494,
+  "kal_sup_sol_hammin": 0.24,
+  "kal_sup_sol_hammaks": 4.0,
+  "kal_inf_sol_ince": 1.2,
+  "kal_inf_sol": 2.6,
+  "kal_inf_sol_kalin": 3.8,
+  "kal_inf_sol_n": 74,
+  "kal_inf_sol_hammin": 1.12,
+  "kal_inf_sol_hammaks": 3.92,
+  "kal_med_sol_ince": 0.32,
+  "kal_med_sol": 1.52,
+  "kal_med_sol_kalin": 3.71,
+  "kal_med_sol_n": 435,
+  "kal_med_sol_hammin": 0.24,
+  "kal_med_sol_hammaks": 4.0,
+  "kal_lat_sol_ince": 0.32,
+  "kal_lat_sol": 1.76,
+  "kal_lat_sol_kalin": 3.73,
+  "kal_lat_sol_n": 317,
+  "kal_lat_sol_hammin": 0.24,
+  "kal_lat_sol_hammaks": 3.92,
+  "AI_OW": 33.04,
+  "AI_OH": 69.66,
+  "AI_OI": 38.83,
+  "AI_hacim": 50.81,
+  "AI_APalan": 101.47,
+  "AI_APcevre": 56.41,
+  "AI_derinlik": null,
+  "on_sinir_duzlemde": true
+ },
+ "ek_kapilar": {
+  "medial_en_ince_sag": true,
+  "medial_en_ince_sol": true,
+  "hacim_bandi_sag": false,
+  "OI_100_sag": true,
+  "hacim_bandi_sol": true,
+  "OI_100_sol": true
+ },
+ "denetim": {
+  "uyari": [
+   {
+    "kapi": "hacim_bandi",
+    "taraf": "sag",
+    "deger": 50.021,
+    "band": [
+     19.9,
+     33.4
+    ],
+    "kaynak": "14 onayli orbita, ortalama 26.655 +- 3x2.242",
+    "sonuc": "RED"
+   },
+   {
+    "kapi": "kesit_apertur_asimi",
+    "taraf": "sag",
+    "kesit": 1476.0,
+    "apertur": 1292.4,
+    "sonuc": "UYARI",
+    "aciklama": "On sinir egri duzleminin kendisi; asim buyuk olcude ayriklastirmadir. Kacak kanitini hacim bandi ve apeks kesiti verir (atlas §AW)."
+   },
+   {
+    "kapi": "apeks_kesiti",
+    "taraf": "sag",
+    "deger": 683.0,
+    "olcut": 100.0,
+    "sonuc": "UYARI",
+    "aciklama": "Apeksin 5 mm yakinindaki kesit genis — otomatik maskenin 8/8 orbitada belgelenen apeks fazlasi. Esik tek olguda konuldu, kalibre DEGIL (§0.12): bu yuzden RED degil UYARI."
+   },
+   {
+    "kapi": "kesit_apertur_asimi",
+    "taraf": "sol",
+    "kesit": 491.0,
+    "apertur": 422.4,
+    "sonuc": "UYARI",
+    "aciklama": "On sinir egri duzleminin kendisi; asim buyuk olcude ayriklastirmadir. Kacak kanitini hacim bandi ve apeks kesiti verir (atlas §AW)."
+   },
+   {
+    "kapi": "apeks_kesiti",
+    "taraf": "sol",
+    "deger": 587.0,
+    "olcut": 100.0,
+    "sonuc": "UYARI",
+    "aciklama": "Apeksin 5 mm yakinindaki kesit genis — otomatik maskenin 8/8 orbitada belgelenen apeks fazlasi. Esik tek olguda konuldu, kalibre DEGIL (§0.12): bu yuzden RED degil UYARI."
+   },
+   {
+    "kapi": "iod_bandi",
+    "olcu": "IOD_d",
+    "deger": 35.58,
+    "band": [
+     15.5,
+     25.8
+    ],
+    "sonuc": "UYARI",
+    "aciklama": "IOD elle olculmus seri bandinin disinda -> medial landmarklar (d, mf) kacmis olabilir. Elle isaretlenmeden kullanilmaz."
+   },
+   {
+    "kapi": "iod_bandi",
+    "olcu": "IOD_mf",
+    "deger": 41.81,
+    "band": [
+     15.5,
+     25.8
+    ],
+    "sonuc": "UYARI",
+    "aciklama": "IOD elle olculmus seri bandinin disinda -> medial landmarklar (d, mf) kacmis olabilir. Elle isaretlenmeden kullanilmaz."
+   }
+  ],
+  "hacim_veri_setine_yazilabilir": false
+ },
+ "mrk_klasoru": "/home/claude/veri_disk/otomatik_landmark/denek123_A_TAMOTO",
+ "sure_sn": 259.7
+}

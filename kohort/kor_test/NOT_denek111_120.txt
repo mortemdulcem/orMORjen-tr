@@ -3,3 +3,5 @@ denek111-120 kor test partisi (2026-11-30)
 - denek113: A yontemi DURDU "rim egrisi uretilemedi" -> paket yok, elle olcum gerekir.
 - denek118 ve denek119 VOKSEL DUZEYINDE AYNI BT (163x512x512, ayni origin/spacing, tum vokseller esit);
   arsivler farkli (DICOM basliklari farkli, 115 dosya). Ayni tarama iki ad altinda yuklenmis olabilir. Arastirmaciya soruldu.
+
+2026-12-01: denek113 arastirmaci landmark+rim egrileriyle olculdu (elle_olc.py + paket_elle.py): sag 29,201 / sol 28,840 cm3, RED 0, UYARI 2 (kesit_apertur_asimi). Kor test: bu duzeltmeden sayi/esik turetilmez.

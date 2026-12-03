@@ -1,0 +1,8 @@
+denek151-160 kor test partisi (2026-12-03) - tam otomatik, kor_parti.sh (ALI kapisi -> F + kural Y)
+- 8/10 ALI kapisindan gecti: po 5 (154,155,156,158,159), or 3 (152,153,160; po bir tarafta 19,8/0,24/54,9 gibi akla aykiri hacim verdi).
+- 2/10 kapidan gecemedi -> A yontemi:
+  * denek151: ALI porion bulamadi (None). A yontemi sag 56,412 / sol 61,317 cm3 -> RED hacim_bandi iki tarafta.
+    Hacim YAZILAMAZ; elle landmark gerekir (denek123 ile ayni durum). Esik degistirilmedi.
+  * denek157: bi-porion 87,14 mm (bant 97,3-114,4 disi). A yontemi 28,927 / 28,671, RED 0.
+- 10 BT voksel dizisi SHA1 ile karsilastirildi: mukerrer yok.
+- Kor test: bu sayilardan esik/ayar turetilmez.

@@ -1,0 +1,7 @@
+denek141-150 kor test partisi (2026-12-03) - tam otomatik, kor_parti.sh (ALI kapisi -> F + kural Y)
+- 10/10 ALI kapisindan gecti; A yontemine dusen yok; 10/10 po secildi; RED 0.
+- denek147: hacim_sag = hacim_sol = 25,741 cm3 (3 ondalikta esit). Denetlendi: segmentasyon
+  voksel sayilari farkli (sag 87898, sol 88423, ozgun BT izgarasi), hacimK 25,524/25,479,
+  APalan 1042,2/1032,2 - iki taraf ayri olculmus; esitlik rastlanti olarak kaydedildi, degistirilmedi.
+- 10 BT voksel dizisi SHA1 ile karsilastirildi: mukerrer yok.
+- Kor test: bu sayilardan esik/ayar turetilmez.

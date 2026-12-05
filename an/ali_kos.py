@@ -36,7 +36,7 @@ def main():
     for d in sys.argv[1:]:
         if os.path.exists('%s/%s.json' % (CIK, d)):
             print('[atla]', d); continue
-        if disk_mb() < 2000:   # ALI gecici dosyasi tek olguda 1,4 GB olabiliyor (denek3, 2026-11-28)
+        if disk_mb() < 1500:   # 2026-12-05 arastirmaci onayiyla 2000->1500 ('Onayliyroum ucunu'). ALI gecici dosyasi tek olguda 1,4 GB olabiliyor (denek3, 2026-11-28)
             print('DUR: disk az (%.0f MB)' % disk_mb()); break
         t0 = time.time()
         try:

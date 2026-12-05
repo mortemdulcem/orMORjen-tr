@@ -1,0 +1,13 @@
+denek161-170 kor test partisi (2026-12-05). Tam otomatik, F+Y kurali, kapidan gecmeyen A.
+Hacim sag/sol cm3:
+161 po 27.305/26.746 | 162 A 52.922/54.936 RED hacim_bandi sag+sol, orbital_indeks sol
+163 po 32.316/31.029 | 164 po 23.981/23.680 | 165 po 29.245/30.454
+166 po 27.261/27.122 | 167 po 32.322/31.557 | 168 A 25.250/24.514 (UYARI kesit_apertur_asimi sag)
+169 po 29.574/28.904 | 170: ALI 1500 sn zaman asimi, sonuc yok; ayni gun yeniden kosuluyor.
+
+MUKERRER: denek168 BT'si hasta9 (pilot/atlas olgusu, h9m/olcum5 '4 1.25MM BONE') ile
+VOKSEL DUZEYINDE BIREBIR AYNI (np.array_equal int64, ayni boyut/origin).
+hasta9 rim atlasinda, apeks atlasinda ve medial NICP sablonlarinda var; denek168'in
+otomatik olcumu bu yuzden KOR DEGILDIR (kendi verisini iceren atlasla olculdu).
+Hicbir sey silinmedi/dislanmadi; karar arastirmaciya birakildi.
+Diger 8 denegin orta kesit parmak izi 491 kayitli taramanin hicbiriyle eslesmedi.

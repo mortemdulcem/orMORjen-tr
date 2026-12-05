@@ -6,3 +6,12 @@ denek151-160 kor test partisi (2026-12-03) - tam otomatik, kor_parti.sh (ALI kap
   * denek157: bi-porion 87,14 mm (bant 97,3-114,4 disi). A yontemi 28,927 / 28,671, RED 0.
 - 10 BT voksel dizisi SHA1 ile karsilastirildi: mukerrer yok.
 - Kor test: bu sayilardan esik/ayar turetilmez.
+
+denek151 - arastirmaci landmarklariyla (2026-12-05, denek151_ölçüm_1.rar)
+- Gelen BT, ham DICOM (denek151d_com) ile voksel duzeyinde ozdes (maks fark 0).
+- Hacim sag 35,339 / sol 34,940 cm3 (oto A: 56,412 / 61,317). OW 46,67/46,80 · OH 39,17/39,63 · IOD_d 25,91.
+- RED: hacim_bandi iki tarafta (34,97/34,53 > 33,4) -> hacim veri setine YAZILAMAZ (kapi kurali).
+  UYARI: apeks_kesiti 163/149, kesit_apertur_asimi iki taraf, IOD_d bant ustu (25,91 > 25,8).
+- Aksiyel denetim gorseli: alt kesitlerde (z 72-84) maske iki tarafta medialde etmoid/sfenoid
+  bolgesine tasiyor gibi; kafa yatik (sag orbita daha alt kesitlerde). Koronal/sagital bakilmadi.
+- Esik degistirilmedi; olgu degerine bakilarak dislanmadi.

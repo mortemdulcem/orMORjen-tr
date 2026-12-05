@@ -19,3 +19,5 @@ Girdi: arastirmacinin, tam otomatik teslim ettigim Slicer dosyalarini duzelttigi
    kor testten cikarilmasiyla yapilabilir.
 
 ## Ek (2026-12-05 20:36, sonuclar gorulmeden): ayni kurallar denek121-130 paketlerine de uygulanir.
+
+## Ek (2026-12-05 20:45, sonuclar gorulmeden): ayni kurallar denek131-150 paketlerine de uygulanir.

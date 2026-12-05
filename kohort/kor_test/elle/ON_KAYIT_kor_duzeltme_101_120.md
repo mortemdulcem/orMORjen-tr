@@ -17,3 +17,5 @@ Girdi: arastirmacinin, tam otomatik teslim ettigim Slicer dosyalarini duzelttigi
 5. "Hatalarin ogrenilmesi" bu kurallar icinde YALNIZ tanimlamadir (hangi nokta, hangi yonde,
    ne kadar). Yontemi bu olgularla degistirmek ancak arastirmacinin acik karariyla ve bu olgularin
    kor testten cikarilmasiyla yapilabilir.
+
+## Ek (2026-12-05 20:36, sonuclar gorulmeden): ayni kurallar denek121-130 paketlerine de uygulanir.

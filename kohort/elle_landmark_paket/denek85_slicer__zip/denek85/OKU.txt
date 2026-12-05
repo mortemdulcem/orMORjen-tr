@@ -1,0 +1,38 @@
+denek85 — OTOMATIK OLCUM DENETIM PAKETI
+============================================================
+Girdi YALNIZ ham DICOM'du. Hicbir landmark, egri ya da maske elle verilmedi.
+Olcum hatti: otomasyon2.py (2026-11-03 yapilandirmasi, kohort boyunca DONDURULDU).
+BT: 161 kesit · 512x512 · piksel 0.488281 mm · kesit 1.25 mm · BONEPLUS · 120 kVp
+
+AYARLARINIZ — paket bunlara gore uretildi
+  Volume Rendering : CT-AAA · Shift 25   -> CT-AAA_shift25.vp.json (File > Add Data)
+  Volumes          : CT_BONE · W 1000 / L 400  (-100..900 HU) -> mozaik bu pencereyle
+  Threshold        : 226-3071            -> kemik kapisi bu esikle calisti
+  (Tezde segmentasyon esigi 250 HU KALIYOR; 226 yalniz denetim esigidir.)
+
+KAPILAR: RED 0 · UYARI 2 · kemik kapisi: GECTI
+  · UYARI kesit_apertur_asimi (sag)
+  · UYARI kesit_apertur_asimi (sol)
+  kemik kapisi: landmark 12/12 (apeks muaf, 00 §A1) · rim sag 20/20 · rim sol 20/20
+
+OLCULEN DEGERLER
+  orbita genisligi   sag 45.2   sol 43.98   mm
+  orbita yuksekligi  sag 39.78   sol 41.68   mm
+  orbital indeks     sag 88.0   sol 94.8
+  orbita hacmi       sag 28.816   sol 29.283   cm3   (kirpilmis)
+  apertur alani      sag 1377.0   sol 1393.5   mm2
+  apertur cevresi    sag 137.05   sol 138.28   mm
+  orbita derinligi   sag olculemedi   sol olculemedi   mm
+  interorbital       mf-mf 16.55   d-d 17.28   mm
+  biorbital          ek-ek 98.08   fmo-fmo 96.84   mm
+  centroid buyuklugu 126.97
+
+NEYE BAKILMALI
+  1. Maske kaviteyi tasiyor mu, fissurlerden kaciyor mu  (denetim.png)
+  2. 14 landmark dogru yerde mi  (OTO_*.mrk.json)
+  3. Rim egrisinin 20+20 noktasi orbita kenarinda mi
+  Duzeltirseniz dosyalari geri gonderin; ama DIKKAT: `0K` §1 geregi olcum hatti
+  kohort boyunca dondurulmustur. Elle duzeltme TEZ VERISINI DEGISTIRMEZ, yalnizca
+  hattin nerede yanildigini belgeler.
+
+NOT: cinsiyet bu pakette YOKTUR ve olcum sirasinda okunmamistir (`0K` §3).

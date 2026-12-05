@@ -1,0 +1,564 @@
+{
+  "@schema": "https://raw.githubusercontent.com/slicer/slicer/master/Modules/Loadable/Markups/Resources/Schema/markups-schema-v1.0.3.json#",
+  "markups": [
+    {
+      "type": "ClosedCurve",
+      "coordinateSystem": "LPS",
+      "coordinateUnits": "mm",
+      "locked": false,
+      "fixedNumberOfControlPoints": false,
+      "labelFormat": "%N-%d",
+      "lastUsedControlPointNumber": 20,
+      "controlPoints": [
+        {
+          "id": "1",
+          "label": "rim_sag-1",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -60.09155151500869,
+            -43.8684658454882,
+            -118.79678877695397
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "2",
+          "label": "rim_sag-2",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -59.078764033546044,
+            -41.27038989445121,
+            -126.23280852424183
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "3",
+          "label": "rim_sag-3",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -57.371317626364586,
+            -41.861142439800254,
+            -131.85020003983146
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "4",
+          "label": "rim_sag-4",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -53.81374919009886,
+            -45.51146575759438,
+            -138.8898840703451
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "5",
+          "label": "rim_sag-5",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -49.24480840937405,
+            -49.81895636236268,
+            -141.6247817679085
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "6",
+          "label": "rim_sag-6",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -42.209193997971404,
+            -54.77257854004315,
+            -141.60061836340796
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "7",
+          "label": "rim_sag-7",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -35.5396857123041,
+            -57.48095721904104,
+            -138.58350780722375
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "8",
+          "label": "rim_sag-8",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -30.810182544494893,
+            -57.88712057195722,
+            -135.63234968005273
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "9",
+          "label": "rim_sag-9",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -25.416834272048757,
+            -59.607853545613935,
+            -131.0190282360151
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "10",
+          "label": "rim_sag-10",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -22.180842050922173,
+            -60.278139949686,
+            -126.34495668426578
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "11",
+          "label": "rim_sag-11",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -19.08686556740114,
+            -59.31609955642624,
+            -118.79932632222605
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "12",
+          "label": "rim_sag-12",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -19.61531963772046,
+            -55.97414535854752,
+            -110.90660513097332
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "13",
+          "label": "rim_sag-13",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -22.81028393019037,
+            -54.8384457182324,
+            -106.00351781353484
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "14",
+          "label": "rim_sag-14",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -29.452256709468376,
+            -54.57350187823525,
+            -101.77039899911205
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "15",
+          "label": "rim_sag-15",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -34.65718907638721,
+            -54.55460811854417,
+            -99.5090917768584
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "16",
+          "label": "rim_sag-16",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -41.681790414560034,
+            -53.322684832192365,
+            -100.77715487948694
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "17",
+          "label": "rim_sag-17",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -47.31903297075583,
+            -51.52846287570973,
+            -102.5706660997197
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "18",
+          "label": "rim_sag-18",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -50.9411108775464,
+            -50.19856381229983,
+            -104.85867364947379
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "19",
+          "label": "rim_sag-19",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -55.528214434172156,
+            -48.77574673554654,
+            -108.6124915348631
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        },
+        {
+          "id": "20",
+          "label": "rim_sag-20",
+          "description": "OTOMATIK \u2014 denetlenmeli",
+          "associatedNodeID": "",
+          "position": [
+            -58.02730052507595,
+            -47.3137992217048,
+            -112.47105140770387
+          ],
+          "orientation": [
+            1.0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          "selected": true,
+          "locked": false,
+          "visibility": true,
+          "positionStatus": "defined"
+        }
+      ],
+      "measurements": [],
+      "display": {
+        "visibility": true,
+        "opacity": 1.0,
+        "color": [
+          1.0,
+          0.5,
+          0.0
+        ],
+        "selectedColor": [
+          1.0,
+          0.5,
+          0.0
+        ],
+        "activeColor": [
+          0.4,
+          1.0,
+          0.0
+        ],
+        "pointLabelsVisibility": false,
+        "textScale": 3.0,
+        "glyphType": "Sphere3D",
+        "glyphScale": 1.0,
+        "glyphSize": 5.0,
+        "useGlyphScale": true,
+        "curveLineSizeMode": "UseLineThickness",
+        "lineThickness": 0.2
+      }
+    }
+  ]
+}

@@ -32,10 +32,15 @@ def ac(denek):
     if denek in SABIT:
         setler = [SABIT[denek]]
     else:
-        p1 = sorted(os.path.basename(f) for f in glob.glob(ATT + '/*-denek%sd_com.part1.rar' % n))
-        p2 = sorted(os.path.basename(f) for f in glob.glob(ATT + '/*-denek%sd_com.part2.rar' % n))
+        # 2026-12-06: denek199 dort parcali geldi; parca sayisi sabit degil (part1..partK, K>=2)
+        parcalar, k = [], 1
+        while True:
+            pk = sorted(os.path.basename(f) for f in glob.glob(ATT + '/*-denek%sd_com.part%d.rar' % (n, k)))
+            if not pk:
+                break
+            parcalar.append(pk); k += 1
         tek = sorted(os.path.basename(f) for f in glob.glob(ATT + '/*-denek%sd_com.rar' % n))
-        setler = [list(x) for x in itertools.product(p1, p2)] + [[t] for t in tek]
+        setler = ([list(x) for x in itertools.product(*parcalar)] if len(parcalar) >= 2 else []) + [[t] for t in tek]
         if not setler:   # 2026-11-29: 23 kohort denegi yalniz uploads'ta (denekNd\u0131com.rar); ekler kaliba uymuyor
             setler = [[f] for f in sorted(glob.glob('/mnt/user-data/uploads/denek%sd\u0131com.rar' % n))]
     for st in setler:

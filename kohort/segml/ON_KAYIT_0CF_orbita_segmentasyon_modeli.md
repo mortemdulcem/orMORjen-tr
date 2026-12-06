@@ -1,0 +1,49 @@
+# 0CF — ÖN KAYIT: orbita kavitesi segmentasyon modeli (nnU-Net, Colab) — MAKALE
+
+Tarih: 2026-12-06 (TRT) · **Eğitimden ve herhangi bir model çıktısından ÖNCE yazıldı.**
+Dayanak: araştırmacı talimatı 2026-12-06 12:27 ("ikinci yol makalem için önemli") ve 12:30 ("ikinci iş için colabı kullan").
+Kapsam: **yalnız makale.** Tez verisi araştırmacının kendi ölçümleridir (`0CC`).
+
+## 1. Veri
+- **Eğitim (189 denek):** 1–100 ve 201–300 içinde `egitim/<d>/<d>_Segmentation.seg.nrrd` dosyası
+  olan denekler. Bu dosyalar araştırmacının onayladığı segmentasyonlardır (etiket 1 = sağ, 2 = sol).
+  Taraf başına 366 orbitanın 27'si otomatik maskeyle aynı (|fark| < 0,01 cm³), yani kabul edilmiş.
+  Etiket, araştırmacının onayıdır.
+- **Kişi sızıntısı:** Aynı kişi (pilot = denek) aynı kata konur (`0BQ` `AYNI_KISI`).
+  Mükerrer denek251 ve denek249 aynı kata konur.
+- **Kör sınav:** Araştırmacının segmentasyon içeren kör düzeltmeleri (101–150 ve sonrası).
+  Bunlar **hiçbir aşamada** eğitime, ayara ya da model seçimine girmez.
+- **Kimlik:** BT'ler yalnız piksel verisiyle (NIfTI) çıkar; DICOM başlığı, ad, TC ve doğum tarihi taşınmaz.
+
+## 2. Girdi kırpması (tek ayar)
+- **ROI merkezi:** `bul.orbita_bul` ile bulunan iki orbita merkezinin orta noktası.
+  Aynı işlem çıkarımda da (kör denek) uygulanır; etikete bakılmaz.
+- **Kutu:** sol–sağ 130 mm × ön–arka 110 mm × üst–alt 90 mm. Kutu bu merkeze göre ön tarafa kaydırılmaz.
+- Özgün voksel aralığı korunur; yeniden örneklemeyi nnU-Net kendisi yapar.
+- Etiketin kutu dışına taşan vokseli olan denek sayısı raporlanır.
+  Bu denekler dışlanmaz; taşan kısım kesilir ve kaydedilir.
+
+## 3. Model
+- nnU-Net v2, `3d_fullres` yapılandırması. Planlama ve önişleme nnU-Net varsayılanlarıyla yapılır.
+- Eğitim, Colab'ın 12 saatlik oturum sınırı nedeniyle `nnUNetTrainer_250epochs` ile yapılır.
+- 5 katlı çapraz doğrulamada kat = SHA-256(kişi) mod 5 (`0BQ` §3). Elle `splits_final.json` yazılır.
+- **Kör sınav için model:** 5 kat modelinin topluluğu (nnU-Net varsayılan çıkarımı). Ek ayar yapılmaz.
+
+## 4. Sonuçlar
+**Birincil (kör küme):** Orbita başına Dice ve hacim farkı (model − araştırmacı segmentasyonu), cm³.
+**Karşılaştırma:** bugünkü otomatik hattın maskesi (`0BY` Y kuralı), aynı kör denekler, aynı referans.
+
+**Kabul (`tez-kabul-sinamasi`, denek düzeyinde, iki tarafın ortalaması):**
+model, hattan **daha iyi** sayılırsa şu iki koşulun ikisi de sağlanmalıdır:
+- |hacim farkı|: Wilcoxon p < 0,05, yön iyileşme, denek düzeyinde bootstrap %95 GA alt sınırı > 0
+  ve tek-denek çıkarma sınamasında ≥ n−1.
+- Dice: aynı üç koşul.
+
+**İkincil:**
+- eğitim CV Dice'ı ve hacim farkı;
+- "hacim bandı" RED'i alan kör deneklerde (151, 162 gibi) model hacmi.
+
+## 5. Bilinen sınırlılık
+- Etiketler otomatik maskeye çapalı düzeltmelerdir (`0CE` §3). Model araştırmacının **onayladığı**
+  segmentasyonu öğrenir; bağımsız elle çizimi öğrenmez.
+- Kör kümede de referans aynı türdendir, yani çapalıdır. Bu durum makalede yazılır.

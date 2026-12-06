@@ -47,3 +47,13 @@ model, hattan **daha iyi** sayılırsa şu iki koşulun ikisi de sağlanmalıdı
 - Etiketler otomatik maskeye çapalı düzeltmelerdir (`0CE` §3). Model araştırmacının **onayladığı**
   segmentasyonu öğrenir; bağımsız elle çizimi öğrenmez.
 - Kör kümede de referans aynı türdendir, yani çapalıdır. Bu durum makalede yazılır.
+
+## EK-1 (2026-12-06, veri hazırlığında; hiçbir model eğitilmeden ve çıktı görülmeden)
+İlk deneme kırpmasında denek262'de etiketin %39'u kutu dışında kaldı. `bul.orbita_bul` merkezi bu
+denekte 35–50 mm aşağıda (maksiller sinüs düzeyinde) çıktı. Poz sorunu `0BN`'de zaten kayıtlıydı.
+- **Yeni merkez:** ALI orbitale orta noktası (`out/ali/<d>.json`, kapı geçtiyse) + sabit ofset (RAS, mm) [−0,3; −12,6; +18,7].
+  Ofset, 187 eğitim etiketinin merkezlerinden alınan medyandır.
+- **Yedek:** ALI kapısı geçmezse `orbita_bul` orta noktası kullanılır. Çıkarımda da aynı kural uygulanır.
+- **Kutu:** sol–sağ yönü 130 mm'den 150 mm'ye çıkarıldı. Etiket genişliği medyanı 98 mm, en çok 111 mm.
+  Diğer boyutlar aynı kaldı.
+- Kör kümeden hiçbir şey kullanılmadı.

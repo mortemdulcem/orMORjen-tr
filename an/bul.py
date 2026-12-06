@@ -59,18 +59,30 @@ def orbita_bul(ct, rows, org, ayrinti=False):
     kafa = ct > -500
     lab, n = ndi.label(ndi.binary_closing(kafa, ndi.generate_binary_structure(3, 1), iterations=2))
     if n > 1:
-        boy = ndi.sum(np.ones_like(lab), lab, range(1, n + 1))
+        # 2026-12-06 bellek: ndi.sum(ones_like) yerine bincount (ayni sayimlar, tamsayi)
+        boy = np.bincount(lab.ravel(), minlength=n + 1)[1:]
         kafa = (lab == (1 + int(np.argmax(boy))))
+    del lab
     kafa = ndi.binary_fill_holes(kafa)
     global _KAFA_MERKEZI
     _ix = np.array(ndi.center_of_mass(kafa), float)
     _KAFA_MERKEZI = ((rows.T @ _ix.reshape(3, 1)).T[0] + org) * np.array([-1., -1., 1.])
     yum = kafa & (~bone) & (ct > -200)
-    D = edt(yum, sampling=sp)
+    # 2026-12-06 bellek: EDT ve tepe aramasi yum'un sinir kutusunda (+1 voksel, hacim
+    # kenarinda kirpilir). Kutu disi yum degildir (D=0); aday (D>9 mm) vokseller kutu
+    # kenarindan >9 mm icerde oldugundan 9x9x5 maksimum penceresi kutuya sigar -> sonuc
+    # tam hacimdekiyle AYNI (sinav: an/sinav_bul_kirpma.py). denek198 (522x498x460) OOM.
+    _nz = [np.flatnonzero(yum.any(axis=tuple(j for j in range(3) if j != a))) for a in range(3)]
+    _lo = np.array([max(int(z[0]) - 1, 0) for z in _nz])
+    _hi = [min(int(z[-1]) + 2, s_) for z, s_ in zip(_nz, yum.shape)]
+    _sl = tuple(slice(l, h) for l, h in zip(_lo, _hi))
+    D = edt(yum[_sl], sampling=sp)
     aday = (D > 9.0) & (D < 20.0)
     mx = ndi.maximum_filter(D, size=(9, 9, 5))
     tepe = aday & (D >= mx - 1e-6)
-    idx = np.argwhere(tepe); dv = D[tepe]
+    del mx
+    idx = np.argwhere(tepe) + _lo; dv = D[tepe]
+    del D
     # `0BK`: SAYI kesmesi kaldirildi. Eski kod ilk 600 tepeyi aliyordu; voksel
     # kuculdukce tepe sayisi artiyor ve kontenjani beyin bolgeleri (D maks ~39 mm)
     # dolduruyor, orbitalar listeye giremiyordu (denek250: 917 tepe -> 7 kume -> 1 aday).

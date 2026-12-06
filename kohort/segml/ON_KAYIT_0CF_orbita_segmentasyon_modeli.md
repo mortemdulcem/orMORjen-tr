@@ -62,3 +62,19 @@ denekte 35–50 mm aşağıda (maksiller sinüs düzeyinde) çıktı. Poz sorunu
 nnU-Net'in varsayılan ayna artırımı sol–sağ ekseninde de çevirir. Bu yüzden "sağ = 1, sol = 2" etiketleri
 yer değiştirirdi. Etiketler tek sınıfa birleştirildi (orbita = 1). Taraf, çıkarımdan sonra bağlı bileşenin
 orta hatta göre konumundan atanır. Eğitim `nnUNetTrainer_250epochs` ile, nnunetv2 2.5.1 sürümüyle yapılır.
+
+## EK-3 (2026-12-06, veri hazırlığı bitti; model yok)
+- **Hazırlanan:** 189 denek. 11 denekte araştırmacı segmentasyonu yok: 252 ve 271–280.
+- **Kırpma merkezi:** 170 denekte ALI, 19 denekte yedek `orbita_bul`.
+- **Kutu dışında kalan etiket oranı:** dört denek dışında 0.
+  - denek241: %0,4.
+  - denek267: %20,6 (yedek merkez).
+  - denek257: %96,7. ALI orbitale noktası 80 mm aşağıda çıktı, ama ALI kapısı geçti.
+    Kutudaki etiket doğru olduğu için çift tutarlıdır ve eğitimde kalır.
+  - denek251: %53,5. Bu denekte etiket BT ile hizalı değil: etiket merkezi, iki yöntemin
+    bulduğu orbita merkezinden 30–65 mm uzakta. denek251, denek249'un mükerrer taramasıdır (`0BN`).
+    **Bozuk eğitim çifti olduğu için çıkarıldı** (veri bütünlüğü; değere bakılmadı).
+- **Çıkarım kuralı (kör sonuçlardan önce sabitlendi):** ALI merkezli kutuda model toplam
+  < 10 cm³ orbita bulursa, kutu `orbita_bul` merkeziyle yeniden kurulur ve çıkarım tekrarlanır.
+  denek257 türü ALI hatasına karşı yedek budur.
+- **Eğitime giren:** 188 denek.

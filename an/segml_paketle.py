@@ -12,7 +12,7 @@ for k in range(5):
     splits.append({"train": sorted(m['kod'] for m in T.values() if m['kat'] != k),
                    "val": sorted(m['kod'] for m in T.values() if m['kat'] == k)})
 json.dump(splits, open(OUT + '/splits_final.json', 'w'), indent=1)
-tar = '/home/claude/segml/Dataset501_Orbita.tar'
+tar = '/home/claude/segml/Dataset501_Orbita.tar'  # sonra 3 parcaya bolunur
 with tarfile.open(tar, 'w') as t:
     for sub in ('imagesTr', 'labelsTr'):
         for f in sorted(os.listdir(OUT + '/' + sub)):

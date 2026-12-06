@@ -3,3 +3,5 @@ denek192 (2026-12-06). 4 parca (part01..04); 444 kesit. A 31.164/30.661 · RED y
 !! HATA BULUNDU: denek192 ve denek188'de ALI 'nokta uretmedi' sanildi; gercek neden DISK DOLULUGU.
 ALI 0,3 mm'ye yeniden ornekleme dosyasini (~2,1 GB) yazamadi (fwrite %79). Disk koruyucu 1500 MB ince kesitli taramalara yetmiyor.
 Bu iki denegin A secimi on kayitli kapidan degil teknik coktuten. Yer acilinca ALI yeniden kosulacak, kapi/Y kurali degismeden uygulanacak.
+2026-12-06 14:58 UTC: arastirmaci onayiyla ('Onayliyroum') Colab parcalari silindi (1 GB). ali_kos.py: ALI sifirdan farkli cikis kodunda
+json yazmaz, HATA verir (cokus kapi basarisizligi sayilmaz). Eski 188/192 sonuclari out/eski_ali_disk_hatasi/ altinda saklandi; ikisi yeniden kosuluyor.

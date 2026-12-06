@@ -45,9 +45,13 @@ def main():
             subprocess.run([sys.executable, '-I', '-c',
                             'import SimpleITK as s,sys; r=s.ImageSeriesReader(); r.SetFileNames(r.GetGDCMSeriesFileNames(sys.argv[1])); s.WriteImage(r.Execute(), sys.argv[2])',
                             se, '%s/%s_CT.nrrd' % (tek, d)], check=True)
-            subprocess.run([sys.executable, 'predict_landmarks.py', '--dir_scans', tek, '--dir_models', MOD,
+            _p = subprocess.run([sys.executable, 'predict_landmarks.py', '--dir_scans', tek, '--dir_models', MOD,
                             '-lm', 'RPo', 'LPo', 'ROr', 'LOr', '--dir_temp', tek + '/t'],
                            cwd=AG, env=dict(os.environ, PYTHONPATH=AG), capture_output=True, timeout=1500)
+            # 2026-12-06: ALI cokerse (or. disk dolup 0,3 mm yeniden ornekleme yazilamadi: denek188/192)
+            # bu KAPI BASARISIZLIGI DEGILDIR; json yazilmaz, hata gorunur kalir.
+            if _p.returncode != 0:
+                raise RuntimeError('ALI coktu: ' + _p.stderr.decode(errors='replace')[-300:])
             P = {}
             for f in glob.glob(tek + '/*Pred*.mrk.json'):
                 J = json.load(open(f))

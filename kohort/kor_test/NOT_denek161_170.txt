@@ -14,3 +14,8 @@ Diger 8 denegin orta kesit parmak izi 491 kayitli taramanin hicbiriyle eslesmedi
 
 GUNCELLEME: denek170 A yoluyla olculdu (ALI iki kez zaman asimi = kapi gecilemedi).
 170 A 24.842/25.000 · RED yok · UYARI kesit_apertur_asimi sag · parmak izi yeni.
+
+GUNCELLEME 2026-12-06: denek162 arastirmaci landmarklariyla olculdu (paket BT = ham DICOM, voksel esit).
+Maske: rayseg.kohort_maskesi (arastirmaci landmark+egri). Sag 29.400 / sol 29.863 cm3.
+RED yok; UYARI kesit_apertur_asimi sag+sol, apeks_kesiti sag 132 / sol 107.
+Otomatik (A) 52.9/54.9 idi -> otomatik maske tasmis; elle sonuc ~%45 kucuk.

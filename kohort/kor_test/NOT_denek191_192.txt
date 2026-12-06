@@ -5,3 +5,6 @@ ALI 0,3 mm'ye yeniden ornekleme dosyasini (~2,1 GB) yazamadi (fwrite %79). Disk 
 Bu iki denegin A secimi on kayitli kapidan degil teknik coktuten. Yer acilinca ALI yeniden kosulacak, kapi/Y kurali degismeden uygulanacak.
 2026-12-06 14:58 UTC: arastirmaci onayiyla ('Onayliyroum') Colab parcalari silindi (1 GB). ali_kos.py: ALI sifirdan farkli cikis kodunda
 json yazmaz, HATA verir (cokus kapi basarisizligi sayilmaz). Eski 188/192 sonuclari out/eski_ali_disk_hatasi/ altinda saklandi; ikisi yeniden kosuluyor.
+YENIDEN KOSU (yeterli disk): denek192 ALI kapisi gecti (biporion 115,08, aci 3,7) -> po 30.953/30.573 cm3 · RED yok · UYARI apeks_kesiti sag 101, kesit_apertur_asimi sol.
+Eski A sonucu (31.164/30.661) out/eski_ali_disk_hatasi/ altinda; tez/kor tabloda YENI sonuc gecerli.
+denek188 yeniden kosuda 'arsiv acilamadi' (ek dosyalar o anda yeniden yukleniyordu; parcalar sonra yerinde goruldu) -> tekrar kuyrukta.

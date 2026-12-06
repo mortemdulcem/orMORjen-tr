@@ -57,3 +57,8 @@ denekte 35–50 mm aşağıda (maksiller sinüs düzeyinde) çıktı. Poz sorunu
 - **Kutu:** sol–sağ yönü 130 mm'den 150 mm'ye çıkarıldı. Etiket genişliği medyanı 98 mm, en çok 111 mm.
   Diğer boyutlar aynı kaldı.
 - Kör kümeden hiçbir şey kullanılmadı.
+
+## EK-2 (2026-12-06, veri hazırlığında; model yok)
+nnU-Net'in varsayılan ayna artırımı sol–sağ ekseninde de çevirir. Bu yüzden "sağ = 1, sol = 2" etiketleri
+yer değiştirirdi. Etiketler tek sınıfa birleştirildi (orbita = 1). Taraf, çıkarımdan sonra bağlı bileşenin
+orta hatta göre konumundan atanır. Eğitim `nnUNetTrainer_250epochs` ile, nnunetv2 2.5.1 sürümüyle yapılır.

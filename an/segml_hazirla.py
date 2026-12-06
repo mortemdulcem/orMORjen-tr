@@ -59,6 +59,7 @@ def isle(d):
     Lt = S.Resample(L, img, S.Transform(), S.sitkNearestNeighbor, 0, S.sitkUInt8)   # tam BT izgarasi
     tam = int((S.GetArrayFromImage(Lt) > 0).sum())
     Lk = S.RegionOfInterest(Lt, [int(x) for x in hi - lo], [int(x) for x in lo])
+    Lk = S.Cast(Lk > 0, S.sitkUInt8)                    # EK-2: tek etiket (nnU-Net ayna artirimi sag/sol karistirir)
     ic = int((S.GetArrayFromImage(Lk) > 0).sum())
     kod = 'ORB_%03d' % int(d[5:])
     S.WriteImage(S.Cast(kir, S.sitkInt16), '%s/imagesTr/%s_0000.nii.gz' % (OUT, kod), True)

@@ -253,6 +253,23 @@ LOB_YARICAPLAR = (1.5, 2.0, 2.5)
 
 
 def lob_temizle(maske, rows, yaricaplar=LOB_YARICAPLAR):
+    """2026-12-06: bellek icin maskenin sinir kutusunda (+2 voksel) calisir.
+    Butun islemler (EDT, acma, etiket, en yakin bilesen) maske vokselleriyle
+    sinirli oldugundan sonuc tam hacimdekiyle AYNIDIR; esitlik sinandi
+    (an/sinav_lob_kirpma.py). denek199 (425x487x456) tam hacimde 8 GB'i asti."""
+    M = np.asarray(maske, bool)
+    if not M.any():
+        return M
+    nz = np.nonzero(M)
+    lo = [max(int(a.min()) - 2, 0) for a in nz]
+    hi = [min(int(a.max()) + 3, s) for a, s in zip(nz, M.shape)]
+    sl = tuple(slice(a, b) for a, b in zip(lo, hi))
+    out = np.zeros_like(M)
+    out[sl] = _lob_temizle_tam(M[sl], rows, yaricaplar)
+    return out
+
+
+def _lob_temizle_tam(maske, rows, yaricaplar=LOB_YARICAPLAR):
     M = np.asarray(maske, bool)
     if not M.any():
         return M

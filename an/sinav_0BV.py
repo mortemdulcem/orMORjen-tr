@@ -35,7 +35,9 @@ def ac(denek):
         # 2026-12-06: denek199 dort parcali geldi; parca sayisi sabit degil (part1..partK, K>=2)
         parcalar, k = [], 1
         while True:
-            pk = sorted(os.path.basename(f) for f in glob.glob(ATT + '/*-denek%sd_com.part%d.rar' % (n, k)))
+            # 2026-12-06: denek188 sifir dolgulu adlandi (part01..part04); iki bicim de kabul
+            pk = sorted(set(os.path.basename(f) for f in glob.glob(ATT + '/*-denek%sd_com.part%d.rar' % (n, k))
+                            + glob.glob(ATT + '/*-denek%sd_com.part%02d.rar' % (n, k))))
             if not pk:
                 break
             parcalar.append(pk); k += 1

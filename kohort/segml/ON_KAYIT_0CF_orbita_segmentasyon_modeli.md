@@ -78,3 +78,16 @@ orta hatta göre konumundan atanır. Eğitim `nnUNetTrainer_250epochs` ile, nnun
   < 10 cm³ orbita bulursa, kutu `orbita_bul` merkeziyle yeniden kurulur ve çıkarım tekrarlanır.
   denek257 türü ALI hatasına karşı yedek budur.
 - **Eğitime giren:** 188 denek.
+
+## EK-4 (2026-12-07, eğitim başladı; sonuç yok)
+- **Ortam:** Colab Pro, Tesla T4 15 GB, Python 3.13, nnunetv2 2.5.1 (ön kayıttaki sürüm).
+- **Uyum yaması (yöntem sapması DEĞİL):** fold 0 ilk denemede `PolyLRScheduler` içinde
+  `TypeError: LRScheduler.__init__() takes from 2 to 3 positional arguments but 4 were given`
+  ile durdu. Colab'daki yeni torch, `LRScheduler`'ın `verbose` argümanını kaldırmış.
+  nnunetv2'nin `polylr.py` dosyasında `..., -1, False)` çağrısı `..., -1)` yapıldı.
+  Kaldırılan argüman `verbose=False` idi, yani yalnız günlük basmayı kapatıyordu; öğrenme oranı
+  çizelgesi, ağ, kayıp ve veri aynı. Yama iki deftere kalıcı eklendi.
+- **Plan (nnU-Net'in kendi çıktısı):** 3d_fullres; patch 56×160×224; aralık 1,25×0,533×0,533 mm;
+  batch 2; 3d_lowres düşürüldü (boyut farkı yok).
+- **Fold 0:** 137 eğitim / 51 doğrulama (`splits_final.json`, ön kayıtlı katlar).
+  Epoch 0, 2026-12-07 14:47:58 UTC'de başladı.

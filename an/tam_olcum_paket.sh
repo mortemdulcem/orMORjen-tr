@@ -22,7 +22,7 @@ from ali_kos import sil
 from sinav_0BV import SP
 for x in ('x_','r_'): sil(SP+'/'+x+'$d')"
 P=/home/claude/${d}_sahne; mkdir -p $P; cp /home/claude/${d}_oto_teslim/* $P/
-(cd $P && unrar e -idq -o+ "/mnt/user-data/uploads/denek262_slicer_düzeltme.rar" "*CT-AAA.vp.json" ./)
+cp /home/claude/an/sablon/CT-AAA.vp.json $P/   # 2026-12-07: denek262 paketi silindi; ayni dosya depodan (elle_landmark_paket)
 python3 - "$d" <<'E'
 import re,json,sys,xml.dom.minidom as mx
 d=sys.argv[1]; P='/home/claude/%s_sahne'%d

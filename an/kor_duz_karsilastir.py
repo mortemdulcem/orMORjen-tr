@@ -17,17 +17,18 @@ def lm(kl):
         out[b] = oku(f)
     return out
 satirlar = []
-for n in range(101, 121):
+A0, A1 = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (101, 120)
+for n in range(A0, A1 + 1):
     d = 'denek%d' % n
     K = json.load(open(R + '/elle/%s_KONTROL.json' % d)) if os.path.exists(R + '/elle/%s_KONTROL.json' % d) else {}
-    if not K.get('bt_dicom_ozdes'):
+    if not (K.get('bt_dicom_ozdes') or K.get('bt_kontrol') == 'DICOM_YOK'):
         satirlar.append({'denek': d, 'durum': 'BT yok/farkli'}); continue
     oto = json.load(open(R + '/%s.json' % d)); E = lm(R + '/elle/landmark/' + d)
     OD = '/home/claude/veri_disk/otomatik_landmark/%s_Y_OZGUN_CERCEVE' % d   # teslim edilen (ozgun cerceve) noktalar
     if oto.get('durum') != 'BITTI' or not os.path.isdir(OD):
         satirlar.append({'denek': d, 'durum': 'otomatik olcum yok: ' + str(oto.get('durum'))}); continue
     O = lm(OD)
-    s = {'denek': d, 'oto_yontem': oto['secim'], 'durum': 'TAMAM'}
+    s = {'denek': d, 'oto_yontem': oto['secim'], 'durum': 'TAMAM', 'bt_kontrol': 'DICOM_OZDES' if K.get('bt_dicom_ozdes') else 'DICOM_YOK'}
     for b in NOK:
         for t in 'rl':
             k = '%s-%s' % (b, t)
@@ -46,7 +47,7 @@ for n in range(101, 121):
         s['elle_' + p] = eo['olcum'].get(p)
     satirlar.append(s)
 keys = sorted({k for s in satirlar for k in s}, key=lambda k: (k != 'denek', k))
-with open(R + '/elle/karsilastirma_101_120.csv', 'w', newline='', encoding='utf-8') as fh:
+with open(R + '/elle/karsilastirma_%d_%d.csv' % (A0, A1), 'w', newline='', encoding='utf-8') as fh:
     w = csv.DictWriter(fh, fieldnames=keys); w.writeheader(); w.writerows(satirlar)
 T = [s for s in satirlar if s['durum'] == 'TAMAM']
 print(len(T), 'olgu karsilastirildi;', [s['denek'] + ':' + s['durum'] for s in satirlar if s['durum'] != 'TAMAM'])

@@ -1,60 +1,15 @@
 {
- "maske_kaynak": "rayseg.kohort_maskesi (arastirmaci landmark+egri)",
+ "maske_kaynak": "arastirmaci segmentasyonu: denek162_Segmentation.seg.nrrd",
  "kimlik": "denek162",
  "yontem": "elle_olc.py (hat 6-8. adim, arastirmaci landmarklari)",
  "bt": {
   "kesit": 153,
-  "boyut": [
-   153,
-   512,
-   512
-  ],
   "voksel_mm": 0.603516,
-  "kesit_kalinligi": 1.2499999999999998,
-  "cekirdek": "",
-  "kVp": 0.0,
-  "WindowCenter": null,
-  "WindowWidth": null,
-  "SeriesDescription": "NRRD",
-  "ProtocolName": "",
-  "StudyDescription": "",
-  "BodyPartExamined": "",
-  "ImageType": [],
-  "SeriesUID_ozet": "",
-  "StudyUID_ozet": "",
-  "spacing": [
-   0.6035160000000002,
-   0.6035160000000002,
-   1.2499999999999998
-  ],
-  "PixelSpacing": [
-   0.6035160000000002,
-   0.6035160000000002
-  ],
-  "kesit_araligi": 1.2499999999999998,
-  "anizotropi": 2.071,
-  "origin": [
-   -154.50000000000003,
-   -153.89999999999998,
-   -213.75000000000003
-  ],
-  "direction": [
-   1.0,
-   0.0,
-   0.0,
-   0.0,
-   1.0,
-   0.0,
-   0.0,
-   0.0,
-   1.0
-  ],
-  "orta_kesit_ozeti": "b1d23f901654bdf3",
-  "tam_ozet": "b1c31201bcf3ce77f4963ac4"
+  "kesit_kalinligi": 1.2499999999999998
  },
  "olcum": {
   "kimlik": "denek162_ELLE",
-  "maske_kaynagi": "ARASTIRMACI LANDMARK + EGRI (Slicer) · maske: rayseg.kohort_maskesi (arastirmaci landmark+egri)",
+  "maske_kaynagi": "ARASTIRMACI LANDMARK + EGRI (Slicer) · maske: arastirmaci segmentasyonu: denek162_Segmentation.seg.nrrd",
   "voksel_mm3": 0.45529,
   "OW_sag": 41.94,
   "OH_sag": 36.19,

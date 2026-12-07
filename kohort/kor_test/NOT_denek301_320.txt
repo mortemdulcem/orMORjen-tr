@@ -1,0 +1,7 @@
+denek301-320 kor test partisi (2026-12-07) - tam otomatik, kor_parti.sh.
+- 301, 305: ilk koşuda ALI disk dolulugundan coktu (ali_kos returncode -> RuntimeError, sonuc yazilmadi); 201-300 duzeltme paketleri onayla silinip yer acildiktan sonra yeniden kosuldu.
+- 306, 307: ALI kapisi gecilmedi (biporion 150,42 / 45,66 mm) -> A.
+- 316: RED hacim_bandi sag+sol (18,185/17,677 cm3) -> hacim veri setine yazilamaz (kapi kurali); esik degistirilmedi.
+- 317: DURDU - landmark tespiti basarisiz ('orbita bulunamadi'); paket yok. Elle landmark gerekir.
+- MUKERRER: denek312 ile denek313 BT'si voksel duzeyinde BIREBIR AYNI (165x512x512, orijin ayni; RAR dosyalari farkli). Hicbir sey dislanmadi; karar arastirmacida.
+- Kor test: bu sayilardan esik/ayar turetilmez.

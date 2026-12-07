@@ -17,7 +17,7 @@ ct = max([f for f in glob.glob(kl + '/*.nrrd') if not f.endswith('.seg.nrrd')], 
 # 1) BT = ham DICOM mi
 P = S.GetArrayFromImage(S.ReadImage(ct))
 _parca = sorted(glob.glob(A + '/*-%sd_com.rar' % d) + glob.glob(A + '/*-%sd_com.part*.rar' % d))
-if _parca:
+if _parca and not os.environ.get('KOR_DICOM_YOK'):
     for f in _parca:
         shutil.copy(f, SP + '/' + os.path.basename(f).split('-', 1)[1])
     _ilk = sorted(glob.glob(SP + '/%sd_com*.rar' % d))[0]

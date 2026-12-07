@@ -1,0 +1,20 @@
+Kor test duzeltme karsilastirmasi 151-200 (2026-12-07) - tanimlayici, on kayit: ON_KAYIT_kor_duzeltme_101_120.md
+Kaynak: karsilastirma_151_160 ... _191_200.csv. Kor test: bu sayilardan esik/ayar turetilmez.
+
+BT kimligi: ham DICOM ile voksel ozdes 23 denek; DICOM oturumda yok/eksik 27 denek -> voksel SHA kaydedildi,
+sahne dokunulmamis 'o' noktasi (0,00 mm) ile dogrulandi. denek196/197: eldeki DICOM parcalari eksikti
+(196 part1, 197 part3 yok) -> ilk karsilastirma 'BT_FARKLI' verdi; bu BT farki degil eksik seri. DICOM_YOK yoluyla islendi.
+
+Disarida: denek151 (oto A coktu, porion yok, RED), denek162 (oto A coktu; paket arastirmacinin kendi landmarklari).
+Birlesik: 48 denek, 96 orbita.
+Landmark kaymasi (mm)  medyan  ort  p90  maks  dokunulmamis
+o      0.00 0.18 0.00 8.81  93/96
+mso    0.00 0.63 2.32 10.86 74/96
+ek     0.31 0.95 2.04 8.80  47/96
+fmo    0.00 0.99 2.68 9.63  49/96
+mf     2.25 2.29 3.60 5.25   5/96
+d      2.45 2.46 4.12 6.09   5/96
+apex   4.02 4.17 6.84 8.99   1/96
+Hacim (oto - duzeltilmis): ort +0.201 cm3, SS 0.453; |fark| medyan 0.26, maks 1.63; 70/96 arti; 87/96 |fark|<1 cm3.
+Rim egrisi ortalama yakinlik medyan 0.43 mm, maks 2.94 mm.
+Not: duzeltmeler otomatik noktalar gosterilerek yapildi (capa etkisi, 0CE); dokunulmamis noktalar 'dogru' anlamina gelmez.

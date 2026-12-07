@@ -8,7 +8,7 @@ SP = '/tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad
 A = '/mnt/user-data/attachments/9f46a888-8a38-562b-887d-ad413187b1aa'
 R = '/home/claude/ormorjen-tr/kohort/kor_test'
 LOG = R + '/../silme_kaydi/2026-11-30_kor_teslim_klasorleri.txt'
-pk = sorted(glob.glob('/mnt/user-data/uploads/%s_slicer_*.rar' % d))[0]
+pk = sorted(glob.glob('/mnt/user-data/uploads/%s_slicer_*.rar' % d) + glob.glob(A + '/*-%s_slicer_*.rar' % d))[0]
 shutil.rmtree(SP, ignore_errors=True); os.makedirs(SP + '/x'); os.makedirs(SP + '/d')
 env = dict(os.environ, LANG='C.UTF-8', LC_ALL='C.UTF-8')
 subprocess.run(['unrar', 'x', '-idq', '-o+', pk, SP + '/x/'], env=env)
@@ -16,11 +16,12 @@ kl = os.path.dirname(glob.glob(SP + '/x/**/*.mrml', recursive=True)[0])
 ct = max([f for f in glob.glob(kl + '/*.nrrd') if not f.endswith('.seg.nrrd')], key=os.path.getsize)
 # 1) BT = ham DICOM mi
 P = S.GetArrayFromImage(S.ReadImage(ct))
-if glob.glob(A + '/*-%sd_com.part1.rar' % d):
-    for k in (1, 2):
-        src = glob.glob(A + '/*-%sd_com.part%d.rar' % (d, k))
-        shutil.copy(src[0], SP + '/x.part%d.rar' % k)
-    subprocess.run(['unrar', 'x', '-idq', '-o+', SP + '/x.part1.rar', SP + '/d/'], env=env)
+_parca = sorted(glob.glob(A + '/*-%sd_com.rar' % d) + glob.glob(A + '/*-%sd_com.part*.rar' % d))
+if _parca:
+    for f in _parca:
+        shutil.copy(f, SP + '/' + os.path.basename(f).split('-', 1)[1])
+    _ilk = sorted(glob.glob(SP + '/%sd_com*.rar' % d))[0]
+    subprocess.run(['unrar', 'x', '-idq', '-o+', _ilk, SP + '/d/'], env=env)
     sd = [r for r, _, fs in os.walk(SP + '/d') if S.ImageSeriesReader.GetGDCMSeriesIDs(r)]
     rd = S.ImageSeriesReader(); rd.SetFileNames(rd.GetGDCMSeriesFileNames(sd[0])); Dc = S.GetArrayFromImage(rd.Execute())
     bt_ayni = bool(Dc.shape == P.shape and np.array_equal(Dc.astype(np.int64), P.astype(np.int64)))

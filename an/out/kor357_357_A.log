@@ -1,0 +1,23 @@
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek357/denek357dıcom/pa000/st000/se000
+[1/8 ALIM] 139 kesit (512, 512, 139) · voksel 0.29802 mm3 · anizotropi 2.56 · HU -3024..3071 GECERLI
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 8.53 maks 11.26 mm · mso-o 36.95 / 4.4 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 62.27, 'd-l': 24.14, 'mf-r': 64.73, 'mf-l': 24.0} mm · yayilim {'d-r': 0.89, 'd-l': 1.08, 'mf-r': 2.41, 'mf-l': 1.88} mm
+[5/8 RIM] otomatik egri · alan 1435.2 / 404.7 mm2 · duzlemsizlik 0.096 / 0.400
+[6/8 MASKE] isin maskesi · 49.301 / 8.905 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 3 · UYARI 4 · hacim yazilabilir: False
+[   kapi] RED    hacim_bandi        sag  49.268
+[   kapi] UYARI  apeks_kesiti       sag  821.0
+[   kapi] RED    orbital_indeks     sag  172.1
+[   kapi] RED    hacim_bandi        sol  8.723
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] UYARI  iod_bandi               3.76
+[   kapi] UYARI  iod_bandi               4.54
+[   kapi] ek: {'medial_en_ince_sag': True, 'hacim_bandi_sag': False, 'OI_100_sag': False, 'hacim_bandi_sol': False, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek357_A_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek357_A_OTO.json
+SONUC denek357 BITTI 49.301 8.905

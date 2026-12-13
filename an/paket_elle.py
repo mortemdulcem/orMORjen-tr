@@ -77,6 +77,10 @@ for _m in _gl.glob(OUT + '/*.mrml'):
         _t = _t.replace('fileName="%s"' % f, 'fileName="%s"' % SEGAD)
         _ef = OUT + '/' + f.replace('%20', ' ')
         if os.path.exists(_ef) and os.path.basename(_ef) != SEGAD: os.remove(_ef)
+    if not _re.search(r'<SegmentationStorage\b', _t) and 'vtkMRMLSegmentationNode1' not in _t and 'id="vtkMRMLScalarVolumeNode1"' in _t:
+        # sahnede segmentasyon dugumu yok: kimliksiz sablondan eklenir (2026-12-13, denek357)
+        _d = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sablon', 'seg_dugumleri.xml')).read().replace('DENEK', denek)
+        _t = _t.replace('</MRML>', _d + '</MRML>')
     if _re.search(r'<SegmentationStorage\b', _t):
         open(_m, 'w', encoding='utf-8').write(_t); _mx.parse(_m); SAHNE_BAGLANDI.append(os.path.basename(_m))
 

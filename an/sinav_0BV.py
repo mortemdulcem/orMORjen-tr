@@ -18,7 +18,9 @@ PTS = ['d', 'mf', 'mso', 'fmo', 'ek', 'o', 'apex']
 SABIT = {'denek10': ['78073eb1-denek10d_com.part1.rar', '110c482c-denek10d_com.part2.rar'],
          'denek78': ['225d1738-denek78d_com.part1.rar', 'd38f0202-denek78d_com.part2.rar'],
          # denek255: ekler kalibinda arsiv yok; iki yukleme (14.11 ve 28.11) SHA-256 ile birebir ayni (edf78122...), 155 kayit
-         'denek255': ['/mnt/user-data/uploads/denek255d\u0131com.rar']}
+         'denek255': ['/mnt/user-data/uploads/denek255d\u0131com.rar'],
+         # denek317: arastirmaci 2026-12-13'te yeni DICOM yukledi (denek317d\u0131com_1.rar, 98 MB; eski 34 MB). Yenisi kullanilir.
+         'denek317': ['/mnt/user-data/uploads/denek317d\u0131com_1.rar']}
 
 
 def ac(denek):

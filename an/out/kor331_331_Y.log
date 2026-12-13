@@ -1,0 +1,20 @@
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek331/denek331dıcom/pa000/st000/se000
+[1/8 ALIM] 360 kesit (512, 512, 360) · voksel 0.18826 mm3 · anizotropi 1.139 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 25.7 · biporion 104.9 · yeni boyut (420, 491, 498)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.24 maks 0.44 mm · mso-o 2.45 / 2.32 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 2.74, 'd-l': 1.7, 'mf-r': 2.83, 'mf-l': 2.61} mm · yayilim {'d-r': 2.51, 'd-l': 1.76, 'mf-r': 1.97, 'mf-l': 2.27} mm
+[5/8 RIM] otomatik egri · alan 1190.8 / 1177.4 mm2 · duzlemsizlik 0.169 / 0.178
+[6/8 MASKE] isin maskesi · 25.692 / 25.894 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 2 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sag  
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek331_0BW_F_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek331_0BW_F_OTO.json
+SONUC denek331 po BITTI 25.692 25.894
+SECIM denek331 po -0.62 -0.84 None False

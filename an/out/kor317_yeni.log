@@ -1,0 +1,10 @@
+kor_parti.sh: line 5:  5122 Killed                  GECICI_SIL=1 python3 -u kohort_Y.py $L > ${T}_Y.log 2>&1
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys; Y=json.load(open('out/kohortY/denek317.json')); sys.exit(0 if Y['secim']=='A' and Y.get('durum')!='BITTI' else 1)
+                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'out/kohortY/denek317.json'
+PAKET denek317 1
+TESLIM SILINMEDI denek317 (paket ya da mrb dogrulanamadi)
+SONUC denek317 po BITTI 28.834 27.672
+/dev/vda        252G   46G   27G  63% /

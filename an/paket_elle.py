@@ -65,6 +65,21 @@ for i, (nm, col) in enumerate((('sag', '0.2 0.9 0.2'), ('sol', '0.9 0.2 0.2'))):
                 'Segment%d_Tags' % i: 'Segmentation.Status:inprogress|'})
 nrrd.write(OUT + '/%s_Segmentation.seg.nrrd' % denek, lab, hdr, compression_level=4)
 
+# 2026-12-13 (arastirmaci: "slicer dosyasini tam ver"): sahne, yeni segmentasyonu kendisi yuklesin.
+# Sahnedeki SegmentationStorage bizim dosyamiza baglanir; arastirmacinin eski (bos) segmentasyon dosyasi pakete konmaz.
+import re as _re, glob as _gl, xml.dom.minidom as _mx
+SEGAD = '%s_Segmentation.seg.nrrd' % denek
+SAHNE_BAGLANDI = []
+for _m in _gl.glob(OUT + '/*.mrml'):
+    _t = open(_m, encoding='utf-8').read()
+    _eski = [f for f in _re.findall(r'<SegmentationStorage\b[^>]*?fileName="([^"]*)"', _t) if f != SEGAD]
+    for f in _eski:
+        _t = _t.replace('fileName="%s"' % f, 'fileName="%s"' % SEGAD)
+        _ef = OUT + '/' + f.replace('%20', ' ')
+        if os.path.exists(_ef) and os.path.basename(_ef) != SEGAD: os.remove(_ef)
+    if _re.search(r'<SegmentationStorage\b', _t):
+        open(_m, 'w', encoding='utf-8').write(_t); _mx.parse(_m); SAHNE_BAGLANDI.append(os.path.basename(_m))
+
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 zs = np.where(lab.any(axis=(0, 1)))[0]
 fig, ax = plt.subplots(3, 4, figsize=(14, 11.4))
@@ -89,6 +104,6 @@ L += ['', 'IOD_d %s · IOD_mf %s · BOW_ek %s · BOW_fmo %s · centroid %s'
       % (o['IOD_d'], o['IOD_mf'], o['BOW_ek'], o['BOW_fmo'], o['centroid']), '',
       'Denetim: RED %d · UYARI %d' % (sum(u['sonuc'] == 'RED' for u in RAP['denetim']['uyari']),
                                      sum(u['sonuc'] != 'RED' for u in RAP['denetim']['uyari'])),
-      '', 'Slicer: sahne dosyasini (.mrml) acin, sonra %s_Segmentation.seg.nrrd -> File > Add Data.' % denek]
+      '', ('Slicer: sahne dosyasini (%s) acin; segmentasyon kendiliginden yuklenir.' % SAHNE_BAGLANDI[0]) if SAHNE_BAGLANDI else 'Slicer: sahne dosyasini (.mrml) acin, sonra %s_Segmentation.seg.nrrd -> File > Add Data.' % denek]
 open(OUT + '/OKU.txt', 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 print('TAMAM', OUT)

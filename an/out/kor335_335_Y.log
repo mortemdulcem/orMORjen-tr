@@ -1,0 +1,42 @@
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek335/denek335dıcom/pa000/st000/se000
+[1/8 ALIM] 143 kesit (512, 512, 143) · voksel 0.36323 mm3 · anizotropi 2.319 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 19.5 · biporion 117.0 · yeni boyut (516, 460, 205)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 9.22 maks 14.24 mm · mso-o 23.59 / 2.44 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 56.5, 'd-l': 17.24, 'mf-r': 57.92, 'mf-l': 16.98} mm · yayilim {'d-r': 1.39, 'd-l': 1.19, 'mf-r': 1.01, 'mf-l': 1.4} mm
+[5/8 RIM] otomatik egri · alan 1361.0 / 351.3 mm2 · duzlemsizlik 0.193 / 0.158
+[6/8 MASKE] isin maskesi · 46.308 / 19.180 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 3 · UYARI 2 · hacim yazilabilir: False
+[   kapi] RED    hacim_bandi        sag  46.149
+[   kapi] UYARI  apeks_kesiti       sag  313.0
+[   kapi] RED    orbital_indeks     sag  264.8
+[   kapi] RED    hacim_bandi        sol  19.179
+[   kapi] UYARI  iod_bandi               14.52
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': False, 'OI_100_sag': False, 'hacim_bandi_sol': False, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek335_0BW_F_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek335_0BW_F_OTO.json
+SONUC denek335 po BITTI 46.308 19.18
+[1/8 ALIM] DICOM okunuyor: /tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad/0BV/x_denek335/denek335dıcom/pa000/st000/se000
+[1/8 ALIM] 143 kesit (512, 512, 143) · voksel 0.36323 mm3 · anizotropi 2.319 · HU -3024..3071 GECERLI
+[1b HIZALA] Frankfort · aci 19.5 · biporion 117.0 · yeni boyut (400, 461, 202)
+[2/8 KIMLIK] parmak izi YENI · ayni boyutta olgu: yok
+[3/8 ATLAS] sekil modeli 5 olgudan: hasta7, hasta8, hasta9, hasta10, hasta11
+[4/8 LANDMARK] orbita bulma + 14 nokta
+[4/8 LANDMARK] 14 nokta · MSP ort 0.17 maks 0.36 mm · mso-o 2.13 / 2.17 mm
+[4b MEDIAL] d ve mf sablon hizalamasiyla (NICP) duzeltiliyor
+[4b MEDIAL] 7 sablon · oynama {'d-r': 2.64, 'd-l': 1.76, 'mf-r': 3.99, 'mf-l': 3.11} mm · yayilim {'d-r': 2.2, 'd-l': 2.39, 'mf-r': 1.86, 'mf-l': 2.28} mm
+[5/8 RIM] otomatik egri · alan 1049.2 / 1065.1 mm2 · duzlemsizlik 0.220 / 0.198
+[6/8 MASKE] isin maskesi · 24.741 / 24.691 cm3
+[7/8 OLCUM] 43 parametre (altigen katsayilari n=12)
+[8/8 DENETIM] RED 0 · UYARI 2 · hacim yazilabilir: True
+[   kapi] UYARI  kesit_apertur_asimi sag  
+[   kapi] UYARI  kesit_apertur_asimi sol  
+[   kapi] ek: {'medial_en_ince_sag': True, 'medial_en_ince_sol': True, 'hacim_bandi_sag': True, 'OI_100_sag': True, 'hacim_bandi_sol': True, 'OI_100_sol': True}
+[8/8 KAYIT] /home/claude/veri_disk/otomatik_landmark/denek335_0BY_OR_TAMOTO
+[8/8 KAYIT] /home/claude/orbita_hat/raporlar/denek335_0BY_OR_OTO.json
+SONUC denek335 or BITTI 24.741 24.691
+SECIM denek335 po 10.91 -0.49 -0.46 False

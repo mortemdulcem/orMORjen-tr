@@ -1,0 +1,7 @@
+Calisma ortami yenilendi (2026-12-10). 2026-12-13'te hat yeniden kuruldu:
+- Kod GitHub'dan; ALI_CBCT ekteki zipten, uyumluluk yamalari (AddChannel, _ToNumpy, bellek) yeniden yazildi; BorderPad==np.pad dogrulandi.
+- ALI modelleri release models_v01 (RPo/LPo/ROr/LOr) yeniden indirildi.
+- Atlas sahneleri (hasta7-11) ve sablon kutuphanesi (hasta5-11) arastirmacinin ozgun eklerinden; mrk dosyalari kucuk paketlerle sha256 esit.
+- hasta6 olcum2 kopyasinda o-r yoktu; atlas §AM kaydindaki RAS (16,669/84,908/-147,649) ile yazildi.
+- Sadakat sinavi denek318 (kayitli: po 20,652/20,700): yeni po 20,654/20,700. Fark yalniz sag: OW 0,02 mm, BOW 0,02 mm, hacim 0,002 cm3, kalinlik voksel sayilari +-2. Sol ve 4b ayni. Esik (%1) altinda; birebir DEGIL, kayda gecti.
+- bt_parmak_izi.json (mukerrer kimlik veritabani) kayboldu, yeniden olusuyor; eski deneklerle mukerrer denetimi bu nedenle eksik.

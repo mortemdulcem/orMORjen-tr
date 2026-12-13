@@ -26,10 +26,8 @@ cp /home/claude/an/sablon/CT-AAA.vp.json $P/   # 2026-12-07: denek262 paketi sil
 python3 - "$d" <<'E'
 import re,json,sys,xml.dom.minidom as mx
 d=sys.argv[1]; P='/home/claude/%s_sahne'%d
-s=open('/home/claude/egitim/denek262/2026-11-29-Scene.mrml').read()
-s=s.replace('fileName="4%201.25MM%20BONE.nrrd"','fileName="%s_BT.nrrd"'%d).replace('denek262_Segmentation','%s_Segmentation'%d)
-s=s.replace('references="storage:vtkMRMLTableStorageNode1;"','references=""'); s=re.sub(r'<TableStorage\s[^>]*>\s*</TableStorage>','',s)
-s=s.replace('4 1.25MM BONE','%s_BT'%d).replace('denek262',d); assert 'Table.tsv' not in s
+s=open('/home/claude/an/sablon/sahne_sablon.mrml',encoding='utf-8').read()   # 2026-12-13: denek262 sahnesi silindi; kimliksizlestirilmis sablon depoda
+s=s.replace('DENEK',d); assert 'Table.tsv' not in s and 'DICOM' not in s
 open('%s/%s_Sahne.mrml'%(P,d),'w').write(s); mx.parse('%s/%s_Sahne.mrml'%(P,d))
 Y=json.load(open('/home/claude/an/out/kohortY/%s.json'%d)); o=Y['olcum']; h=json.load(open('/home/claude/an/out/kohortY/%s_ozgun_seg.json'%d))
 if Y['secim']=='A':

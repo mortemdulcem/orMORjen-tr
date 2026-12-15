@@ -1,0 +1,11 @@
+KIRPMA TASMASI - nnU-Net egitim verisi (2026-12-15 tespit)
+Kaynak: kohort/segml/manifest.json (tasan_oran = etiketin kirpma kutusu disinda kalan orani)
+  denek257 ORB_257 kat 2  tasan 0.967  (kutu ici 4008 / 122758 voksel)  merkez ALI
+  denek251 ORB_251 kat 3  tasan 0.535                                   merkez ALI
+  denek267 ORB_267 kat 0  tasan 0.206                                   merkez orbita_bul
+  denek241 ORB_241 kat 0  tasan 0.004 (ihmal edilebilir)
+Etki: fold 2 dogrulamada ORB_257 Dice 0.000 (kat ort 0.950; o olgu haric ~0.974);
+      fold 0 dogrulamada ORB_267 Dice 0.762. ORB_251 fold 3 dogrulamasinda.
+      Bu olgular diger katlarin EGITIM verisinde kismi etiketle yer aliyor (3/188).
+Sebep: hazirlama betigi tasan_oran'i hesapladi ama esik koymadi; durum "TAMAM" yazildi. Hata bizim, arastirmacinin segmentasyonu dogru.
+Karar: arastirmaciya soruldu (degere bakilarak olgu cikarilmaz; duzeltme kirpmanin onarimi ve yeniden egitimdir).

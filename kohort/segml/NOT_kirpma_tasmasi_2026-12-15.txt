@@ -10,3 +10,9 @@ Etki: fold 2 dogrulamada ORB_257 Dice 0.000 (kat ort 0.950; o olgu haric ~0.974)
 Sebep: hazirlama betigi tasan_oran'i hesapladi ama esik koymadi; durum "TAMAM" yazildi. Hata bizim, arastirmacinin segmentasyonu dogru.
 Karar: arastirmaciya soruldu (degere bakilarak olgu cikarilmaz; duzeltme kirpmanin onarimi ve yeniden egitimdir).
 Arastirmaci karari 2026-12-15 ~10:35: 'Bu egitim bitsin, sonra karar' - fold 3 ve 4 mevcut veriyle tamamlanir; hata makalede acikca yazilir; duzeltip yeniden egitim sonra degerlendirilir.
+GUNCELLEME 2026-12-15 ~10:40: arastirmaci "hata yazilmayacak, sen duzelteceksin" dedi. Yapilan:
+ - Colab oturumu kapatildi (fold 3 eski veriyle ~20 dk ilerlemisti).
+ - ORB_257 ve ORB_267 ayni kutuyla (150x110x90 mm), merkez = arastirmaci etiketinin sinir kutusu merkezi olacak sekilde yeniden kesildi (an/segml_kirpma_duzelt.py). tasan_oran 0.0 (ikisi de). Etiket voksel sayilari eskiyle ayni (122758, 159621) -> ayni etiket/izgara.
+ - ORB_251 zaten EK-3 ile disarida (egitimde yok); degismedi.
+ - Drive: orbita_nnunet/duzeltme_2026-12-15/ (4 nii.gz + uygula.py). Not defterine onarim hucresi eklendi: ilk calismada iki olgu mevcut planla yeniden onislenir, eski onislenmis dosyalar .eski_kirpma adiyla, eski egitim sonuclari ..._ESKI_kirpma_hatali_2026-12-15 adiyla SAKLANIR (silinmez); 5 kat bastan egitilir.
+ - Plan/normalizasyon istatistikleri (fingerprint) yeniden hesaplanmadi: 188 olgunun 2'sindeki kirpma farki; plan ayni kalir.

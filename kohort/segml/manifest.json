@@ -3570,8 +3570,7 @@
  "denek257": {
   "durum": "TAMAM",
   "kod": "ORB_257",
-  "merkez_kaynak": "ALI",
-  "kat": 2,
+  "merkez_kaynak": "etiket_kutusu_merkezi (2026-12-15 onarim)",
   "boyut": [
    246,
    181,
@@ -3583,12 +3582,23 @@
    1.25
   ],
   "etiket_voksel": 122758,
-  "kutu_ici": 4008,
-  "tasan_oran": 0.96735,
+  "kutu_ici": 122758,
+  "tasan_oran": 0.0,
   "etiket_degerleri": [
    0,
    1
-  ]
+  ],
+  "kat": 2,
+  "onceki": {
+   "merkez_kaynak": "ALI",
+   "kutu_ici": 4008,
+   "tasan_oran": 0.96735,
+   "boyut": [
+    246,
+    181,
+    73
+   ]
+  }
  },
  "denek258": {
   "durum": "TAMAM",
@@ -3800,12 +3810,11 @@
  "denek267": {
   "durum": "TAMAM",
   "kod": "ORB_267",
-  "merkez_kaynak": "orbita_bul",
-  "kat": 0,
+  "merkez_kaynak": "etiket_kutusu_merkezi (2026-12-15 onarim)",
   "boyut": [
    278,
-   205,
-   64
+   204,
+   74
   ],
   "spacing": [
    0.541,
@@ -3813,12 +3822,23 @@
    1.25
   ],
   "etiket_voksel": 159621,
-  "kutu_ici": 126812,
-  "tasan_oran": 0.20554,
+  "kutu_ici": 159621,
+  "tasan_oran": 0.0,
   "etiket_degerleri": [
    0,
    1
-  ]
+  ],
+  "kat": 0,
+  "onceki": {
+   "merkez_kaynak": "orbita_bul",
+   "kutu_ici": 126812,
+   "tasan_oran": 0.20554,
+   "boyut": [
+    278,
+    205,
+    64
+   ]
+  }
  },
  "denek268": {
   "durum": "TAMAM",

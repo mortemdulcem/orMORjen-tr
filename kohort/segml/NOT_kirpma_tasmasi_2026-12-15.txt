@@ -16,3 +16,6 @@ GUNCELLEME 2026-12-15 ~10:40: arastirmaci "hata yazilmayacak, sen duzelteceksin"
  - ORB_251 zaten EK-3 ile disarida (egitimde yok); degismedi.
  - Drive: orbita_nnunet/duzeltme_2026-12-15/ (4 nii.gz + uygula.py). Not defterine onarim hucresi eklendi: ilk calismada iki olgu mevcut planla yeniden onislenir, eski onislenmis dosyalar .eski_kirpma adiyla, eski egitim sonuclari ..._ESKI_kirpma_hatali_2026-12-15 adiyla SAKLANIR (silinmez); 5 kat bastan egitilir.
  - Plan/normalizasyon istatistikleri (fingerprint) yeniden hesaplanmadi: 188 olgunun 2'sindeki kirpma farki; plan ayni kalir.
+DURUM 2026-12-16 10:42: duzeltilmis veriyle fold 0 bitti (Dice ort 0.9754, ortanca 0.9783, 51 olgu; ORB_267 0.762 -> 0.978; en dusuk ORB_241 0.896).
+ Fold 1 03:29 UTC basladi, 04:31 UTC Colab "etkinlik yok" ile kesti (checkpoint yok -> bastan). Arastirmaci karari: GPU simdilik NMDID'e; orbita fold 1-4 bekliyor.
+ Eski (hatali) sonuclar: nnUNet_results/.../nnUNetTrainer_250epochs__nnUNetPlans__3d_fullres_ESKI_kirpma_hatali_2026-12-15 (silinmedi).

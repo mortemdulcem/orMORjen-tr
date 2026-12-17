@@ -17,9 +17,15 @@ ct = max([f for f in glob.glob(kl + '/*.nrrd') if not f.endswith('.seg.nrrd')], 
 # 1) BT = ham DICOM mi
 P = S.GetArrayFromImage(S.ReadImage(ct))
 _parca = sorted(glob.glob(A + '/*-%sd_com.rar' % d) + glob.glob(A + '/*-%sd_com.part*.rar' % d))
+# 2026-12-17: 301-400 DICOM'lari uploads'ta 'denekNd\u0131com.rar'; yeni DICOM verilen denekte sinav_0BV.SABIT esastir
+sys.path.insert(0, '/home/claude/an'); from sinav_0BV import SABIT
+if d in SABIT:
+    _parca = [f if f.startswith('/') else A + '/' + f for f in SABIT[d]]
+elif not _parca:
+    _parca = sorted(glob.glob('/mnt/user-data/uploads/%sd\u0131com.rar' % d))
 if _parca and not os.environ.get('KOR_DICOM_YOK'):
-    for f in _parca:
-        shutil.copy(f, SP + '/' + os.path.basename(f).split('-', 1)[1])
+    for i, f in enumerate(_parca):
+        shutil.copy(f, SP + '/%sd_com.part%d.rar' % (d, i + 1) if len(_parca) > 1 else SP + '/%sd_com.rar' % d)
     _ilk = sorted(glob.glob(SP + '/%sd_com*.rar' % d))[0]
     subprocess.run(['unrar', 'x', '-idq', '-o+', _ilk, SP + '/d/'], env=env)
     sd = [r for r, _, fs in os.walk(SP + '/d') if S.ImageSeriesReader.GetGDCMSeriesIDs(r)]

@@ -26,7 +26,9 @@ SABIT = {'denek10': ['78073eb1-denek10d_com.part1.rar', '110c482c-denek10d_com.p
          # denek335: arastirmaci 2026-12-13 13:30'da yeni DICOM yukledi (eski RED). Yenisi kullanilir.
          'denek335': ['/mnt/user-data/attachments/9f46a888-8a38-562b-887d-ad413187b1aa/22abc925-denek335d_com.rar'],
          # denek357: arastirmaci 2026-12-13 13:45'te yeni DICOM yukledi (eski RED). Yenisi kullanilir.
-         'denek357': ['/mnt/user-data/attachments/9f46a888-8a38-562b-887d-ad413187b1aa/c3cafcdb-denek357d_com.rar']}
+         'denek357': ['/mnt/user-data/attachments/9f46a888-8a38-562b-887d-ad413187b1aa/c3cafcdb-denek357d_com.rar'],
+         # denek400: arastirmaci 2026-12-17 22:19'da yeni DICOM yukledi (eski RED). Yenisi kullanilir.
+         'denek400': ['/mnt/user-data/uploads/94d36c5d-denek400d_com.rar']}
 
 
 def ac(denek):

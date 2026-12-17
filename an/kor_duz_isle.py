@@ -8,7 +8,8 @@ SP = '/tmp/claude-0/-home-claude/9f46a888-8a38-562b-887d-ad413187b1aa/scratchpad
 A = '/mnt/user-data/attachments/9f46a888-8a38-562b-887d-ad413187b1aa'
 R = '/home/claude/ormorjen-tr/kohort/kor_test'
 LOG = R + '/../silme_kaydi/2026-11-30_kor_teslim_klasorleri.txt'
-pk = sorted(glob.glob('/mnt/user-data/uploads/%s_slicer_*.rar' % d) + glob.glob(A + '/*-%s_slicer_*.rar' % d))[0]
+# 2026-12-17: adi yanlis yazilmis paket (or. 'dneke375_...') KOR_PAKET ile acikca verilir
+pk = os.environ.get('KOR_PAKET') or sorted(glob.glob('/mnt/user-data/uploads/%s_slicer_*.rar' % d) + glob.glob(A + '/*-%s_slicer_*.rar' % d))[0]
 shutil.rmtree(SP, ignore_errors=True); os.makedirs(SP + '/x'); os.makedirs(SP + '/d')
 env = dict(os.environ, LANG='C.UTF-8', LC_ALL='C.UTF-8')
 subprocess.run(['unrar', 'x', '-idq', '-o+', pk, SP + '/x/'], env=env)

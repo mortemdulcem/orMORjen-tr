@@ -22,6 +22,14 @@ for n in range(1, 401):
         s['%s_ort' % p] = round((a + b) / 2, 4) if a is not None and b is not None else None
     for p in TEK:
         s[p] = o.get(p)
+    # 2026-12-21: elle_olc AI_* MUTLAK yaziyor; onayli protokol (2026-10-26) ISARETLI: (sag-sol)/ort*100.
+    # |isaretli| == kayitli denetimi 400/400 tuttu; burada isaretli yeniden hesaplanir (AI_hacim hacimK uzerinden).
+    for ai, p in (('AI_OW', 'OW'), ('AI_OH', 'OH'), ('AI_derinlik', 'derinlik'), ('AI_hacim', 'hacimK'),
+                  ('AI_OI', 'OI'), ('AI_APalan', 'APalan'), ('AI_APcevre', 'APcevre')):
+        a, b = s[p + '_sag'], s[p + '_sol']
+        v = round((a - b) / ((a + b) / 2) * 100, 2)
+        assert abs(abs(v) - o[ai]) <= 0.011, (d, ai, v, o[ai])
+        s[ai] = v
     uy = den.get('uyari') or []
     s['kapi_RED'] = ';'.join('%s:%s' % (u.get('kapi'), u.get('taraf', u.get('olcu', ''))) for u in uy if u.get('sonuc') == 'RED')
     s['kapi_UYARI'] = ';'.join('%s:%s' % (u.get('kapi'), u.get('taraf', u.get('olcu', ''))) for u in uy if u.get('sonuc') == 'UYARI')

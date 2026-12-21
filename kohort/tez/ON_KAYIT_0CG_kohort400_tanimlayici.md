@@ -45,3 +45,9 @@ Sağ–sol karşılaştırması (eşleştirilmiş): fark dağılımı normalse e
 | İşaretli (duyarlılıkta çıkar) | 10 denek: 29, 36, 81, 208, 231, 248, 316, 340, 342, 345 |
 | Eksik değer | yok (analize giren 393 satırda bütün sütunlar dolu) |
 | Cinsiyet okundu mu | **hayır** |
+
+## 8. KİLİT DEĞİŞİKLİĞİ — asimetri indeksleri işaretliye çevrildi (2026-12-21 11:09)
+- **Ne bulundu:** ilk tanımlayıcı koşuda `AI_*` sütunlarının en küçük değeri 0 çıktı; `elle_olc.py` asimetri indeksini **mutlak** yazıyor. Onaylı protokol (2026-10-26, `01`) ve bu ön kaydın §4'ü **işaretli** tanımı öngörür.
+- **Ne yapıldı:** `AI_*` = (sağ − sol)/ortalama × 100, kohort tablosundaki sağ/sol değerlerden yeniden hesaplandı (`AI_hacim` `hacimK` üzerinden). Denetim: her hücrede |işaretli| = kayıtlı değer (±0,01) — **400/400 tuttu**. Başka hiçbir sütun değişmedi.
+- **Yeni SHA-256:** `97d44dcec1f738ab4d19169801bc4f417108d511b03575a2646f1af3dc60e2af` (önceki: `35779317…c719`).
+- Bu bir tanım düzeltmesidir, sonuca bakılarak yapılmış bir seçim değildir; yine de kayda geçirilir. Kaynak kod (`elle_olc.py`) ayrıca düzeltilmelidir — açık iş.

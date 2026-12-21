@@ -9,7 +9,8 @@ def v(x, d=2):
     return f'{x:.{d}f}'.replace('.', ',').replace('-', '−')
 def pf(p): return '<0,001' if p < 0.001 else v(p, 3)
 def low(t): return t.replace('İ', 'i').replace('I', 'ı').lower()
-AD = {'OW': 'Orbital genişlik (mm)', 'OH': 'Orbital yükseklik (mm)', 'derinlik': 'Orbital derinlik (mm)', 'hacimK': 'Orbital hacim (cm³)', 'hacim': 'Orbital hacim, kubbe kırpılmamış (cm³)',
+def cap(t): return (t[0].replace('i', 'İ').upper() + t[1:]) if t else t
+AD = {'OW': 'Orbital genişlik (mm)', 'OH': 'Orbital yükseklik (mm)', 'derinlik': 'Orbital derinlik (mm)', 'hacimK': 'Orbital hacim (cm³)', 'hacim': 'Kırpılmamış orbital hacim (cm³)',
       'OI': 'Orbital indeks', 'APalan': 'Apertür alanı (mm²)', 'APcevre': 'Apertür çevresi (mm)', 'kal_sup': 'Superior kenar kalınlığı (mm)',
       'kal_inf': 'İnferior kenar kalınlığı (mm)', 'kal_med': 'Medial kenar kalınlığı (mm)', 'kal_lat': 'Lateral kenar kalınlığı (mm)',
       'IOD_mf': 'İnterorbital mesafe, mf–mf (mm)', 'IOD_d': 'İnterorbital mesafe, d–d (mm)', 'BOW_ek': 'Biorbital genişlik, ek–ek (mm)',
@@ -76,7 +77,7 @@ Hd('4.2.2. Orbital Hacim', 3)
 P(f'Kavite hacmi sağda {od("hacimK_sag")} cm³ (aralık {ar("hacimK_sag")} cm³), solda {od("hacimK_sol")} cm³ (aralık {ar("hacimK_sol")} cm³) bulunmuştur. Hacim; biorbital genişlikle (r={v(EK["hacim_korelasyon"]["BOW_ek"])}), centroid büyüklüğüyle (r={v(EK["hacim_korelasyon"]["centroid"])}) ve orbital genişlikle (r={v(EK["hacim_korelasyon"]["OW_ort"])}) en güçlü, '
   f'orbital derinlikle (r={v(EK["hacim_korelasyon"]["derinlik_ort"])}) orta, interorbital mesafeyle (r={v(EK["hacim_korelasyon"]["IOD_mf"])}) en zayıf ilişkiyi göstermiştir.')
 Hd('4.2.3. Apertür Alanı ve Çevresi', 3)
-P(f'Orbital apertür alanı sağda {od("APalan_sag")} mm², solda {od("APalan_sol")} mm²; apertür çevresi sağda {od("APcevre_sag")} mm, solda {od("APcevre_sol")} mm bulunmuştur. Apertür alanı ile çevresi arasındaki korelasyon r={v(COR.loc["APalan_ort","APcevre_ort"])}; '
+P(f'Raporlanan apertür alanı, orbita kenarı konturunun kontrol noktalarından Newell yöntemiyle hesaplanan değerdir. Orbital apertür alanı sağda {od("APalan_sag")} mm², solda {od("APalan_sol")} mm²; apertür çevresi sağda {od("APcevre_sag")} mm, solda {od("APcevre_sol")} mm bulunmuştur. Apertür alanı ile çevresi arasındaki korelasyon r={v(COR.loc["APalan_ort","APcevre_ort"])}; '
   f'apertür alanının orbital yükseklikle korelasyonu (r={v(COR.loc["APalan_ort","OH_ort"])}) orbital genişlikle korelasyonundan (r={v(COR.loc["APalan_ort","OW_ort"])}) yüksektir.')
 Hd('4.2.4. Kenar Kalınlığı', 3)
 P(f'Kenar kalınlığının bölgesel ortancaları superior kenarda sağ {v(D.loc["kal_sup_sag","ortanca"])} mm, sol {v(D.loc["kal_sup_sol","ortanca"])} mm; inferior kenarda sağ {v(D.loc["kal_inf_sag","ortanca"])} mm, sol {v(D.loc["kal_inf_sol","ortanca"])} mm; '
@@ -95,7 +96,7 @@ Hd('4.3. SAĞ VE SOL ORBİTANIN KARŞILAŞTIRILMASI')
 an = S[S.bonferroni_anlamli == 1]; nan_ = S[S.bonferroni_anlamli == 0]
 P('Sağ ve sol orbita eşleştirilmiş sınamalarla karşılaştırılmıştır ({T:sagsol}, {S:sagsol}). Bonferroni düzeltmesi sonrasında ' +
   liste(f'{low(AD[r.degisken].split(" (")[0])} (sağ−sol fark {v(r["fark_ort(sag-sol)"])})' for _, r in an.iterrows()) +
-  ' için iki taraf arasındaki fark anlamlıdır. ' + liste(low(AD[r.degisken].split(' (')[0]) for _, r in nan_.iterrows()) + ' için sağ ile sol arasında anlamlı fark bulunmamıştır. '
+  ' için iki taraf arasındaki fark anlamlıdır. ' + cap(liste(low(AD[r.degisken].split(' (')[0]) for _, r in nan_.iterrows())) + ' için sağ ile sol arasında anlamlı fark bulunmamıştır. '
   'Anlamlı farkların hepsi küçüktür: en büyüğü olan genişlik farkı, genişliğin bireyler arası standart sapmasının yaklaşık yedide biri kadardır.')
 rows = [[AD[r.degisken], v(r.sag_ort), v(r.sol_ort), f'{v(r["fark_ort(sag-sol)"])} ({v(r.GA95_alt)}; {v(r.GA95_ust)})', 'Eşleştirilmiş t' if r.sinama.startswith('esles') else 'Wilcoxon', pf(r.p), pf(r.BH_q)] for _, r in S.iterrows()]
 TB('sagsol', 'Sağ ve sol orbita parametrelerinin karşılaştırılması', ['Parametre', 'Sağ ort', 'Sol ort', 'Fark (%95 GA)', 'Sınama', 'p', 'BH q'], rows,
@@ -120,7 +121,7 @@ yk = YK.set_index('degisken'); sig = yk[yk.q < 0.05]
 P('Yaş ile orbital parametreler arasındaki korelasyonlar {T:yaskor}’de verilmiştir. Benjamini–Hochberg düzeltmesi sonrasında yaşla anlamlı ilişki gösteren parametreler ' + liste(f'{kisa(c)} (r={v(r.r)})' for c, r in sig.iterrows()) + ' olmuştur. '
   'Lateral kenar kalınlığı yaşla en güçlü (negatif) ilişkiyi göstermiştir; hacim ve interorbital mesafe yaşla zayıf pozitif, superior kenar kalınlığı zayıf negatif ilişkilidir. Orbital genişlik, yükseklik, derinlik, apertür alanı, apertür çevresi, biorbital genişlik ve centroid büyüklüğü yaşla ilişkili bulunmamıştır ({S:yas}).')
 P('Yaşla ilişkili parametrelerde cinsiyet etkisi yaş ortak değişken olarak eklenerek yeniden değerlendirilmiştir ({T:ankova}). ' +
-  liste(kisa(r.degisken) for _, r in YN[YN.cinsiyet_p < 0.05].iterrows()) + ' için cinsiyet farkı yaş düzeltmesinden sonra da anlamlıdır' +
+  cap(liste(kisa(r.degisken) for _, r in YN[YN.cinsiyet_p < 0.05].iterrows())) + ' için cinsiyet farkı yaş düzeltmesinden sonra da anlamlıdır' +
   ('; ' + liste(kisa(r.degisken) for _, r in YN[YN.cinsiyet_p >= 0.05].iterrows()) + ' için yaş düzeltmesi sonrasında cinsiyet farkı anlamlı değildir.' if (YN.cinsiyet_p >= 0.05).any() else '.') +
   f' Yaşın aşamalı diskriminant fonksiyonuna eklenmesi leave-one-out doğruluğunu değiştirmemiştir (yaşsız ve yaşlı modelde %{v(YO["LDA_LOO_yassiz"],1)}).')
 rows = [[ad(c), r.yontem, v(r.r, 3), pf(r.q), v(r.r_E, 3), pf(r.q_E), v(r.r_K, 3), pf(r.q_K)] for c, r in yk.iterrows()]
@@ -161,6 +162,9 @@ TB('cins', f'Orbital parametrelerin cinsiyete göre karşılaştırılması (erk
    'Normal dağılan değişkenler ort ± SS, diğerleri ortanca (en küçük–en büyük). Pozitif d erkekte büyük değeri gösterir. Son sütun kalite uyarılı bireyler çıkarıldığında elde edilen düzeltilmiş p değeridir.')
 SK('etki', 'sekil_etki_buyuklugu.png', 'Cinsiyet farkının etki büyüklükleri (Cohen d ve %95 güven aralığı). Dolu daire Benjamini–Hochberg düzeltmesi sonrası anlamlı, boş daire anlamlı olmayan parametreleri gösterir.')
 SK('kutu', 'sekil_cinsiyet_kutu.png', 'Seçilmiş parametrelerin cinsiyete göre dağılımı. K: kadın (beyaz), E: erkek (gri). Kutu çeyrekleri, kalın çizgi ortancayı, bıyıklar çeyrekler arası genişliğin 1,5 katını gösterir.')
+_nsH1 = sorted({c.rsplit('_', 1)[0] for c in ns.degisken if not c.startswith(('AI_', 'PC'))})
+assert _nsH1 == ['kal_inf', 'kal_lat', 'kal_med'], _nsH1
+P('Bu bulgularla H₁ hipotezi; doğrusal, alansal ve hacimsel parametrelerin tamamı ile superior kenar kalınlığı için desteklenmiş, inferior, medial ve lateral kenar kalınlığı için desteklenmemiştir.')
 
 Hd('4.7. TEK DEĞİŞKENLİ CİNSİYET TAHMİNİ')
 t3 = U.head(4)
@@ -193,7 +197,7 @@ TB('lda', 'Aşamalı diskriminant fonksiyonu', ['Değişken', 'Ham katsayı', 'S
    f'Grup merkezleri: erkek {v(cE,3)}, kadın {v(cK,3)}; kesim noktası {v((cE+cK)/2,3)}. D = Σ(ham katsayı × ölçüm) + sabit; D > kesim noktası → erkek.')
 Hd('4.8.2. İkili Lojistik Regresyon', 3)
 lr = [l for l in md.split('\n') if l.startswith('|') and not l.startswith('|:') and 'OR_alt' not in l]
-orh = v(float([l for l in lr if 'hacimK_sol' in l][0].split('|')[4]), 2); orw = v(float([l for l in lr if 'OW_sol' in l][0].split('|')[4]), 2)
+orh = v(float([l for l in lr if 'hacimK_sol' in l][0].strip('|').split('|')[4]), 2); orw = v(float([l for l in lr if 'OW_sol' in l][0].strip('|').split('|')[4]), 2)
 P(f'İleri aşamalı ikili lojistik regresyonda {len(lr)-1} değişken modelde kalmıştır ({{T:lr}}). Diskriminant fonksiyonundaki altı değişkene ek olarak sağ orbital derinlik modele girmiştir. Diğer değişkenler sabitken orbital hacimdeki 1 cm³ artış erkek olma odds’unu {orh} kat, orbital genişlikteki 1 mm artış {orw} kat artırmaktadır. '
   f'Leave-one-out çapraz doğrulamada doğruluk %{v(loos[1]["LOO"],1)} (erkek %{v(loos[1]["E"],1)}, kadın %{v(loos[1]["K"],1)}); 0,95 olasılık eşiğiyle cinsiyet atanabilen bireylerin oranı %{v(loos[1]["kesin_oran"],1)}, bu bireylerde doğruluk %{v(loos[1]["kesin_dogru"],1)} olmuştur ({{T:sinif}}). '
   'Çok değişkenli fonksiyonun ve en ayırt edici üç tek parametrenin ROC eğrileri {S:roc}’te karşılaştırılmıştır.')
@@ -208,6 +212,9 @@ TB('sinif', 'Çok değişkenli modellerin leave-one-out sınıflama tablosu', ['
 SK('skor', 'sekil_diskriminant_skor.png', 'Çok değişkenli diskriminant skorlarının cinsiyete göre dağılımı. Kesikli çizgi kesim noktasını gösterir.', 9)
 SK('post', 'sekil_posterior.png', 'Diskriminant fonksiyonunun leave-one-out erkek olma olasılığının cinsiyete göre dağılımı. Noktalı çizgiler 0,05 ve 0,95 karar eşikleridir; aradaki bireylere cinsiyet kesin olarak atanmamıştır.', 9)
 SK('roc', 'sekil_roc.png', 'Çok değişkenli diskriminant fonksiyonu (leave-one-out olasılığı) ve en ayırt edici üç tek parametre için ROC eğrileri. EAA: eğri altında kalan alan.', 9)
+from scipy.stats import binomtest as _bt
+_nd = [round(l['LOO'] * len(T) / 100) for l in loos[:2]]; _pb = max(_bt(k, len(T), 0.5, alternative='greater').pvalue for k in _nd)
+P(f'Çok değişkenli diskriminant fonksiyonu (%{v(loos[0]["LOO"],1)}) ve ikili lojistik regresyon (%{v(loos[1]["LOO"],1)}) cinsiyeti leave-one-out çapraz doğrulamada şans düzeyinin (%50) anlamlı olarak üzerinde sınıflandırdığından (tek yönlü binom sınaması, her iki model için p{"<0,001" if _pb < 0.001 else "=" + pf(_pb)}) H₂ hipotezi desteklenmiştir.')
 
 Hd('4.9. GEOMETRİK MORFOMETRİK BULGULAR')
 pv = G['PC_varyans_yuzde']; kr = G['PC_skor_CS_korelasyon']
@@ -216,13 +223,13 @@ P(f'12 landmarkın genelleştirilmiş Procrustes analizi {G["gpa_tur"]} yineleme
   f'Varyans tek bir bileşende toplanmamıştır. Bileşen skorlarının centroid büyüklüğüyle korelasyonu PC1 için {v(kr[0],3)}, PC2 için {v(kr[1],3)}, PC3 için {v(kr[2],3)} bulunmuştur. '
   'PC1’de en çok yer değiştiren noktalar dacryon ve maksillofrontale, PC2’de sağ dacryon ile sağ frontomalare orbitale, PC3’te superior kenar orta noktasıdır.')
 Hd('4.9.2. Biçimde Cinsiyet Farkı', 3)
-P(f'Erkek ve kadın ortalama biçimleri arasındaki Procrustes uzaklığı {v(H4.procrustes_uzakligi,4)} bulunmuş ve permütasyon testinde anlamlıdır (p<0,001; 10 000 permütasyon). Procrustes ANOVA’da cinsiyetin açıkladığı biçim varyansı %{v(100*H4.R2_cinsiyet,1)} olmuştur (Goodall F={v(H4.Goodall_F,2)}, permütasyon p<0,001; {{T:gm}}). '
+P(f'Erkek ve kadın ortalama biçimleri arasındaki Procrustes uzaklığı {v(H4.procrustes_uzakligi,4)} bulunmuş ve permütasyon testinde anlamlıdır (p<0,001; 10 000 permütasyon). Procrustes uzaklıklarına dayalı permütasyonlu varyans çözümlemesinde cinsiyetin açıkladığı biçim varyansı %{v(100*H4.R2_cinsiyet,1)} olmuştur (Goodall F={v(H4.Goodall_F,2)}, permütasyon p<0,001; {{T:gm}}). '
   f'Cinsiyetler en belirgin biçimde PC3 boyunca ayrışmaktadır (d={v(H1i.loc["PC3","cohen_d"])}; {{S:pcacins}}). Cinsiyet ortalamaları arasında en çok yer değiştiren noktalar dacryon ve maksillofrontaledir; ektokonşiyon ve orbitale en az yer değiştirmiştir ({{S:cinsbicim}}). '
   f'İlk on temel bileşen skoruyla kurulan diskriminant fonksiyonu leave-one-out çapraz doğrulamada %{v(H4.LDA_PC10_LOO,1)} doğruluk (erkek %{v(H4.LDA_E,1)}, kadın %{v(H4.LDA_K,1)}) sağlamıştır.')
 Hd('4.9.3. Allometri', 3)
 P(f'Büyüklüğün (log centroid büyüklüğü) açıkladığı biçim varyansı %{v(100*H4.allometri_R2,1)} bulunmuştur ({{S:allo}}). Büyüklük etkisi çıkarıldıktan sonra da cinsiyet biçimin anlamlı bir yordayıcısıdır (büyüklük düzeltilmiş cinsiyet etkisi biçim varyansının %{v(100*H4.buyukluk_duzeltilmis_cinsiyet_SS_orani,1)} kadarı, p<0,001). '
   'Kadın ve erkek orbitaları yalnızca büyüklükte değil, büyüklükten bağımsız biçim özelliklerinde de farklıdır. Biçim değişimleri ince plaka spline deformasyon ızgarasıyla {S:tps}’te gösterilmiştir.')
-rows = [['Cinsiyet ortalamaları arası Procrustes uzaklığı', v(H4.procrustes_uzakligi, 4), '<0,001'], ['Goodall F (Procrustes ANOVA)', v(H4.Goodall_F, 2), '<0,001'],
+rows = [['Cinsiyet ortalamaları arası Procrustes uzaklığı', v(H4.procrustes_uzakligi, 4), '<0,001'], ['Goodall F', v(H4.Goodall_F, 2), '<0,001'],
         ['Cinsiyetin açıkladığı biçim varyansı (%)', v(100 * H4.R2_cinsiyet, 1), ''], ['Büyüklüğün açıkladığı biçim varyansı (%)', v(100 * H4.allometri_R2, 1), ''],
         ['Büyüklük düzeltilmiş cinsiyet etkisi (%)', v(100 * H4.buyukluk_duzeltilmis_cinsiyet_SS_orani, 1), '<0,001'],
         ['PC1–10 ile diskriminant, toplam doğruluk (%)', v(H4.LDA_PC10_LOO, 1), ''], ['   erkek (%)', v(H4.LDA_E, 1), ''], ['   kadın (%)', v(H4.LDA_K, 1), '']]
@@ -233,6 +240,7 @@ SK('pcacins', 'sekil_pca_cinsiyet.png', 'PC1 ve PC3 skorlarının cinsiyete gör
 SK('cinsbicim', 'sekil_cinsiyet_bicim.png', 'Kadın ve erkek ortalama biçimleri, önden görünüm. Oklar kadın ortalamasından erkek ortalamasına yer değişimini, görünür olması için 3 kat büyütülmüş olarak gösterir.')
 SK('allo', 'sekil_allometri.png', 'Allometri: biçimin centroid büyüklüğüne regresyon skoru. Boş daire kadın, gri üçgen erkek.', 9)
 SK('tps', 'sekil_ince_plaka_spline.png', 'PC1 ve PC2 boyunca ortalama biçimden ±3 standart sapmadaki uç biçimlere ince plaka spline deformasyon ızgarası (önden görünüm).')
+P(f'Kadın ve erkek orbitalarının biçimi Procrustes uzayında permütasyon testiyle anlamlı olarak farklı bulunduğundan (p<0,001) H₄ hipotezi desteklenmiştir.')
 
 Hd('4.10. YAYIMLANMIŞ ÖLÇÜTLERİN BU ÖRNEKLEMDE DOĞRULUĞU')
 tr = LKD[LKD['pop'].str.startswith('Türkiye')]; yb = LKD[~LKD['pop'].str.startswith('Türkiye')]
@@ -251,8 +259,15 @@ tn, sn = {}, {}
 for b in K:
     if b['t'] == 'tablo': tn[b['k']] = len(tn) + 1; b['baslik'] = f'Tablo 4.{tn[b["k"]]}. ' + b['baslik']
     if b['t'] == 'sekil': sn[b['k']] = len(sn) + 1; b['alt'] = f'Şekil 4.{sn[b["k"]]}. ' + b['alt']
+EK_ = {0: 'da', 1: 'de', 2: 'de', 3: 'te', 4: 'te', 5: 'te', 6: 'da', 7: 'de', 8: 'de', 9: 'da'}
+ONLAR = {1: 'da', 2: 'de', 3: 'da', 4: 'ta', 5: 'de'}
+def ek(n): return EK_[n % 10] if n % 10 else ONLAR[n // 10]
 def yer(t):
-    t = re.sub(r'\{T:(\w+)\}', lambda m: f'Tablo 4.{tn[m.group(1)]}', t); return re.sub(r'\{S:(\w+)\}', lambda m: f'Şekil 4.{sn[m.group(1)]}', t)
+    def sub(m):
+        no = (tn if m.group(1) == 'T' else sn)[m.group(2)]
+        bas = ('Tablo 4.' if m.group(1) == 'T' else 'Şekil 4.') + str(no)
+        return bas + ('’' + ek(no) if m.group(3) else '')
+    return re.sub(r'\{([TS]):(\w+)\}(’(?:de|da|te|ta))?', sub, t)
 for b in K:
     for f in ('x', 'baslik', 'alt', 'not'):
         if b.get(f): b[f] = yer(b[f])

@@ -51,3 +51,12 @@ Sağ–sol karşılaştırması (eşleştirilmiş): fark dağılımı normalse e
 - **Ne yapıldı:** `AI_*` = (sağ − sol)/ortalama × 100, kohort tablosundaki sağ/sol değerlerden yeniden hesaplandı (`AI_hacim` `hacimK` üzerinden). Denetim: her hücrede |işaretli| = kayıtlı değer (±0,01) — **400/400 tuttu**. Başka hiçbir sütun değişmedi.
 - **Yeni SHA-256:** `97d44dcec1f738ab4d19169801bc4f417108d511b03575a2646f1af3dc60e2af` (önceki: `35779317…c719`).
 - Bu bir tanım düzeltmesidir, sonuca bakılarak yapılmış bir seçim değildir; yine de kayda geçirilir. Kaynak kod (`elle_olc.py`) ayrıca düzeltilmelidir — açık iş.
+
+## 9. EK ÖN KAYIT — parametre 25–43 (2026-12-21 11:57, hesaplamadan önce)
+Araştırmacı (11:55): *"43 parametreyi tamamla işte hepsinin bazıları kohorta bağlıydı"*.
+- **26–37 landmark koordinatları:** 12 nokta (d, mf, fmo, ek, mso, o; sağ/sol), araştırmacının ölçümünü üreten paketten. Doğrulama: noktalardan yeniden hesaplanan OW sağ/sol, OH sağ/sol, IOD_mf ve BOW_ek, ölçüm dosyasındaki değeri 0,02 mm içinde tutmalı — **393/393 tuttu** (`landmark12_393.json`; 24, 68, 100, 208'de depo kopyasındaki boş dosyalar yerine özgün paketlerden alındı). Koordinatlar Slicer sahnesinin kendi (RAS) çerçevesindedir; araştırmacının landmark kümesinde porion yoktur, bu yüzden Frankfort çerçevesine çevrilmez. Procrustes döndürme ve ötelemeyi giderdiği için 39–43 bundan etkilenmez.
+- **38 centroid büyüklüğü:** 12 noktanın ağırlık merkezine uzaklıklarının kareleri toplamının karekökü; ölçüm dosyasındaki değerle karşılaştırılır.
+- **39 Procrustes çakıştırması:** genelleştirilmiş Procrustes analizi (ölçek centroid=1, öteleme, döndürme), `an/landmark.gpa` (SlicerMorph GPA ile birebir doğrulanmış uygulama).
+- **40–42 PC1–PC3:** Procrustes koordinatlarının kovaryans matrisinde temel bileşen analizi; olgu başına skor ve açıklanan varyans yüzdesi.
+- **43 ince plaka spline:** PC1 boyunca ortalama biçimden ±3 SS uçlara deformasyon, ön (koronal) izdüşümde ızgarayla; nitel görsel.
+- **25 yönlü asimetri değerlendirmesi:** her asimetri indeksi için işaretli değerin sıfırdan farkı tek örneklem sınamasıyla (normalse t, değilse Wilcoxon), 7 sınama için Bonferroni (α=0,05/7). Anlamlıysa `yönlü asimetri` (yönü ortalamanın işaretiyle), değilse `yönlü asimetri yok`; ayrıca sağın büyük olduğu bireylerin yüzdesi. Tekrarlı işaretleme olmadığından Procrustes ANOVA'nın ölçüm hatası terimi bu veride kurulamaz; biçimde yön asimetrisi, yansıtılmış ve etiketi değiştirilmiş konfigürasyonla eşleştirilmiş permütasyon sınamasıyla (10 000) değerlendirilir.

@@ -1,0 +1,35 @@
+# 0CG — ÖN KAYIT: 400 deneklik tez kohortu ve kör tanımlayıcı istatistik
+
+**Yazıldığı tarih: 2026-12-21 (İstanbul), sonuçlara bakılmadan önce.**
+Araştırmacı talimatı (2026-12-21 10:55): *"artık 400 vaka üzerinden istatistik ve kohort çıkarma sırası geldi hepsini ben ölçtüm ... türklere özgü yapacağız"*; 10:56: *"hayır cinsiyet alma şu an"*.
+
+`0CC` gereği **tez verisi araştırmacının ölçümüdür** (düzeltme paketlerinden `elle_olc.py` ile hesaplanan değerler). Otomatik ölçüm bu tabloya girmez.
+
+## 1. Kaynak
+- denek1–100 ve 201–300: `kohort/elle_duzeltme/denekN_ELLE_OLCUM.json`
+- denek101–200 ve 301–400: `kohort/kor_test/elle/denekN_ELLE_OLCUM.json`
+- Her denekte tek ölçüm dosyası vardır (400/400, çift yok — denetlendi).
+- `*_kendi_landmark_*` adlı önceki ölçümler (315, 317, 335) tabloya girmez; tabloya düzeltme paketinin ölçümü girer.
+
+## 2. Mükerrer kuralı (değere değil KİMLİĞE dayalı; `0K` §4.5, `0Q`)
+- Aynı BT (voksel düzeyinde birebir aynı görüntü) iki denek numarasına yüklenmişse **aynı kişidir**; kohortta **bir kez** yer alır.
+- Hangisinin kalacağı değere bakılmadan, önceden sabit kuralla belirlenir: **küçük numaralı denek kalır**, büyük numaralı mükerrer olarak işaretlenir ve istatistiğe girmez.
+- Mükerrer denetimi: kesit sayısı + voksel boyutu aynı olan bütün denek grupları için görüntünün tam SHA-256 özeti (int64) karşılaştırılır. Bilinen kayıtlar: 312=313, 392=394, 200=5, 184=50, 272=273 (son ikisi 1–300 kayıtlı özetle ve notlarla).
+- Pilot olgularla (hasta5–18) aynılık kohorttan çıkarmaz (pilotlar tez verisi değildir, `0BN`).
+
+## 3. Dışlama
+- **Hiçbir denek ölçülen DEĞERİNE bakılarak dışlanmaz** (`0K` §4.1).
+- Kalite kapısı işaretli denekler (elle ölçümde `RED` ya da `hacim_veri_setine_yazilabilir=False`) birincil çözümlemede **kalır**, işaretleriyle birlikte.
+- **Önceden ilan edilmiş duyarlılık çözümlemesi:** aynı tanımlayıcı istatistik, bu işaretli denekler çıkarılarak tekrarlanır; iki sonuç da bildirilir.
+
+## 4. Değişkenler (tez Tablo 3.2 — olgu başına ölçülen blok)
+OW, OH, derinlik, hacim (**birincil `hacimK`** — kubbe kırpılmış; `hacim` ham değer ayrıca tabloda), OI, kenar kalınlıkları (sup/inf/med/lat, bölgesel medyan), IOD_mf, IOD_d, BOW_ek, BOW_fmo, APalan, APcevre, asimetri indeksleri (işaretli: (sağ−sol)/ortalama×100), centroid büyüklüğü.
+Çift taraflı değişkenlerde ayrıca olgu başına sağ/sol ortalaması (`0K` §5) yazılır.
+
+## 5. Kör tanımlayıcı istatistik (cinsiyet KULLANILMAZ)
+Her değişken için: n, ortalama, SS, ortanca, ÇAA (Q1–Q3), en küçük–en büyük, Shapiro–Wilk p.
+Sağ–sol karşılaştırması (eşleştirilmiş): fark dağılımı normalse eşleştirilmiş t, değilse Wilcoxon işaretli sıra; etki büyüklüğü ve ortalama farkın %95 GA'sı. Çoklu karşılaştırma: taraf sınamaları için Bonferroni (sınama sayısına bölünmüş α) ve Benjamini–Hochberg FDR q=0,05 ayrı sunulur.
+**Ara bakış yoktur;** tablo kilitlendikten sonra bir kez koşulur.
+
+## 6. Kilit
+`kohort/tez/kohort400.csv` yazılınca SHA-256 özeti bu belgeye ve `0AS` kilit zincirine eklenir. Cinsiyet dosyası/kuralı bu kilit alınana kadar okunmaz; cinsiyete göre çözümleme ayrı bir adımdır ve araştırmacı istediğinde yapılır.

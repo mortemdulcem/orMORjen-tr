@@ -30,3 +30,11 @@ Değişkenler: OW, OH, derinlik, hacimK, OI, APalan, APcevre, kal_sup/inf/med/la
 
 ## 6. Kilit
 SHA-256 (§1–5): 346b0d36f77c19855da84134066d325f92832fdc811d5b56a8a9fe291d6f11de (2026-12-21 13:44, hesaplamadan önce).
+
+## 7. Sonuç (kilitten sonra; kural değiştirilmedi)
+n = 393 (E 196, K 197). Dosyalar: `tez_H1_cinsiyet_karsilastirma.csv`, `tez_H2_tek_degiskenli.csv`, `tez_H2_cok_degiskenli.md`, `tez_H4_bicim.csv`.
+- **H₁:** kenar kalınlığının inferior, medial, lateral bölgeleri ile (BH sonrası) AI_OH, AI_derinlik, AI_hacim, AI_APalan, AI_APcevre dışında tüm değişkenler cinsiyete göre farklı. En büyük etki hacimK (d = 1,51 / 1,54), OW_sol (1,25), BOW_ek (1,09), BOW_fmo (1,02), centroid (0,99). Kadınlarda büyük: OI, kal_sup, PC1, PC3.
+- **H₂ tek değişkenli:** en iyi hacimK_sol (LOO %76,8; AUC 0,86), hacimK_sag (%75,8), OW_sol (%75,3), BOW_ek (%73,8).
+- **H₂ çok değişkenli:** aşamalı LDA 6 değişken (hacimK_sol, OW_sol, kal_sup_sol, kal_inf_sol, APalan_sol, OH_sag), Wilks 0,549; LOO %80,9 (E %79,6, K %82,2); posterior ≥0,95 ile karar oranı %24,9, doğruluk %96,9. Box M p = 1,5×10⁻⁵ (kovaryans homojenliği varsayımı karşılanmıyor). Lojistik regresyon 7 değişken, LOO %81,4 (E %81,1, K %81,7).
+- **H₄:** cinsiyet ortalama biçimleri arası Procrustes uzaklığı 0,0243, p < 0,001 (10 000 permütasyon); Goodall F 23,39, cinsiyet biçim varyansının %5,6'sı; büyüklük (log centroid) düzeltildikten sonra da anlamlı (p < 0,001); PC1–10 ile LDA LOO %80,4.
+- Yaş verisi olmadığı için yaş analizleri yapılmadı.

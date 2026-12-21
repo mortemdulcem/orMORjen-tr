@@ -26,6 +26,9 @@ def ad(c):
         if c.endswith(s): b = AD[c[:-4]]; i = b.find(' ('); return (b[:i] + t + b[i:]) if i > 0 else b + t
     return AD[c]
 OL = ['OW', 'OH', 'derinlik', 'hacimK', 'OI', 'APalan', 'APcevre', 'kal_sup', 'kal_inf', 'kal_med', 'kal_lat']
+EK = json.load(open(R + 'bulgular_ek.json'))
+LKD = pd.read_csv(R + 'literatur_kesim_dogrulugu_393.csv')
+COR = pd.read_csv(R + 'korelasyon_matrisi.csv', index_col=0)
 K = []  # icerik bloklari
 P = lambda t: K.append({'t': 'p', 'x': t})
 Hd = lambda t, l=3: K.append({'t': 'h', 'x': t, 'l': l})
@@ -53,6 +56,25 @@ for c in [f'{o}_{s}' for o in OL for s in ('sag', 'sol')] + ['IOD_mf', 'IOD_d', 
     r = D.loc[c]; rows.append([ad(c), str(int(r.n)), f'{v(r.ort)} ± {v(r.SS)}', f'{v(r.ortanca)} ({v(r.Q1)}–{v(r.Q3)})', f'{v(r["min"])}–{v(r.maks)}', pf(r.shapiro_p)])
 TB(f'Tablo 4.1. Orbital parametrelerin tanımlayıcı istatistikleri (n={len(T)})', ['Parametre', 'n', 'Ort ± SS', 'Ortanca (Ç1–Ç3)', 'En küçük–en büyük', 'Shapiro–Wilk p'], rows,
    'Ort: ortalama; SS: standart sapma; Ç1–Ç3: birinci ve üçüncü çeyrek.')
+
+def od(c): r = D.loc[c]; return f'{v(r.ort)} ± {v(r.SS)}'
+def rng_(c): r = D.loc[c]; return f'{v(r["min"])}–{v(r.maks)}'
+Hd('4.2.1. Orbital Genişlik, Yükseklik, Derinlik ve İndeks', 3)
+P(f'Orbital genişlik sağda {od("OW_sag")} mm (aralık {rng_("OW_sag")}), solda {od("OW_sol")} mm (aralık {rng_("OW_sol")}) bulunmuştur. Orbital yükseklik sağda {od("OH_sag")} mm, solda {od("OH_sol")} mm; orbital derinlik sağda {od("derinlik_sag")} mm, solda {od("derinlik_sol")} mm’dir. '
+  f'Orbital indeks sağda {od("OI_sag")}, solda {od("OI_sol")} olarak hesaplanmıştır. Bu dört parametrenin dağılımı Shapiro–Wilk sınamasında ' + ('normal bulunmuştur.' if all(D.loc[c,'shapiro_p']>=.05 for c in ['OW_sag','OH_sag','derinlik_sag','OI_sag']) else 'bir kısmında normal dağılımdan sapma göstermiştir (Tablo 4.1).'))
+Hd('4.2.2. Orbital Hacim', 3)
+P(f'Kavite hacmi sağda {od("hacimK_sag")} cm³ (aralık {rng_("hacimK_sag")} cm³), solda {od("hacimK_sol")} cm³ (aralık {rng_("hacimK_sol")} cm³) bulunmuştur. Hacim, aynı bireyde biorbital genişlikle (r={v(EK["hacim_korelasyon"]["BOW_ek"])}), centroid büyüklüğüyle (r={v(EK["hacim_korelasyon"]["centroid"])}) ve orbital genişlikle (r={v(EK["hacim_korelasyon"]["OW_ort"])}) en güçlü, interorbital mesafeyle (r={v(EK["hacim_korelasyon"]["IOD_mf"])}) en zayıf ilişkiyi göstermiştir (Tablo 4.2).')
+Hd('4.2.3. Apertür Alanı ve Çevresi', 3)
+P(f'Orbital apertür alanı sağda {od("APalan_sag")} mm², solda {od("APalan_sol")} mm²; apertür çevresi sağda {od("APcevre_sag")} mm, solda {od("APcevre_sol")} mm bulunmuştur. Apertür alanı ile çevresi arasındaki korelasyon r={v(COR.loc["APalan_ort","APcevre_ort"])}, apertür alanı ile orbital yükseklik arasındaki korelasyon r={v(COR.loc["APalan_ort","OH_ort"])}’dir.'.replace('’dir','dir').replace(f'r={v(COR.loc["APalan_ort","OH_ort"])}dir', f'r={v(COR.loc["APalan_ort","OH_ort"])} olarak hesaplanmıştır'))
+Hd('4.2.4. Kenar Kalınlığı', 3)
+P(f'Kenar kalınlığının bölgesel ortancaları superior kenarda sağ {v(D.loc["kal_sup_sag","ortanca"])} mm, sol {v(D.loc["kal_sup_sol","ortanca"])} mm; inferior kenarda sağ {v(D.loc["kal_inf_sag","ortanca"])} mm, sol {v(D.loc["kal_inf_sol","ortanca"])} mm; medial kenarda sağ {v(D.loc["kal_med_sag","ortanca"])} mm, sol {v(D.loc["kal_med_sol","ortanca"])} mm; lateral kenarda sağ {v(D.loc["kal_lat_sag","ortanca"])} mm, sol {v(D.loc["kal_lat_sol","ortanca"])} mm bulunmuştur. '
+  'En kalın bölge superior, en ince bölge medial kenardır. Kalınlık değerleri ölçüm adımına bağlı olarak kümelendiğinden dağılımları normal değildir (Tablo 4.1).')
+Hd('4.2.5. İnterorbital ve Biorbital Mesafeler, Centroid Büyüklüğü', 3)
+P(f'İnterorbital mesafe maksillofrontale noktaları arasında {od("IOD_mf")} mm, dacryon noktaları arasında {od("IOD_d")} mm; biorbital genişlik ektokonşiyon noktaları arasında {od("BOW_ek")} mm, frontomalare orbitale noktaları arasında {od("BOW_fmo")} mm bulunmuştur. '
+  f'12 landmarktan hesaplanan centroid büyüklüğü {od("centroid")}’dir. Centroid büyüklüğü biorbital genişlikle çok yüksek (r={v(COR.loc["centroid","BOW_ek"])}), orbital genişlikle yüksek (r={v(COR.loc["centroid","OW_ort"])}) korelasyon göstermiştir.'.replace(f'{od("centroid")}’dir', f'{od("centroid")} olarak hesaplanmıştır'))
+kv=['OW_ort','OH_ort','derinlik_ort','hacimK_ort','APalan_ort','APcevre_ort','BOW_ek','IOD_mf','centroid']
+kk={'OW_ort':'Genişlik','OH_ort':'Yükseklik','derinlik_ort':'Derinlik','hacimK_ort':'Hacim','APalan_ort':'Apertür alanı','APcevre_ort':'Apertür çevresi','BOW_ek':'Biorbital','IOD_mf':'İnterorbital','centroid':'Centroid'}
+TB('Tablo 4.2. Orbital parametreler arasındaki Pearson korelasyon katsayıları (n=393; iki ölçülü parametrelerde sağ ve sol ortalaması)', ['']+[kk[c] for c in kv], [[kk[a]]+[v(COR.loc[a,b]) if i<=j else '' for j,b in enumerate(kv)] for i,a in enumerate(kv)])
 
 # 4.3 sag-sol
 S = pd.read_csv(B + 'istatistik_sag_sol.csv'); S = S[S.kume == 'birincil']

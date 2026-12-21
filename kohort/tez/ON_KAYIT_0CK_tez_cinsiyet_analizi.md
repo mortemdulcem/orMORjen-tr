@@ -38,3 +38,11 @@ n = 393 (E 196, K 197). Dosyalar: `tez_H1_cinsiyet_karsilastirma.csv`, `tez_H2_t
 - **H₂ çok değişkenli:** aşamalı LDA 6 değişken (hacimK_sol, OW_sol, kal_sup_sol, kal_inf_sol, APalan_sol, OH_sag), Wilks 0,549; LOO %80,9 (E %79,6, K %82,2); posterior ≥0,95 ile karar oranı %24,9, doğruluk %96,9. Box M p = 1,5×10⁻⁵ (kovaryans homojenliği varsayımı karşılanmıyor). Lojistik regresyon 7 değişken, LOO %81,4 (E %81,1, K %81,7).
 - **H₄:** cinsiyet ortalama biçimleri arası Procrustes uzaklığı 0,0243, p < 0,001 (10 000 permütasyon); Goodall F 23,39, cinsiyet biçim varyansının %5,6'sı; büyüklük (log centroid) düzeltildikten sonra da anlamlı (p < 0,001); PC1–10 ile LDA LOO %80,4.
 - Yaş verisi olmadığı için yaş analizleri yapılmadı.
+
+## 8. Ek ön kayıt — yaş (2026-12-21, yaş analizi sonucu görülmeden)
+Yaş ve cinsiyet her deneğin kendi DICOM başlığından (PatientAge, PatientSex) okundu: `etiket/denek_cinsiyet_yas_dicom.csv` (isim/TC yok). 400/400 denekte cinsiyet §1 kuralıyla birebir aynı; yaş 18–65.
+Tez §3.10.1 uyarınca:
+1. Yaşın cinsiyete göre karşılaştırılması (t ya da Mann–Whitney).
+2. H₁ değişkenleriyle yaşın korelasyonu (Pearson; normal dağılmayanlarda Spearman), her cinsiyette ayrı ve birlikte; BH düzeltmesi.
+3. Yaşla ilişkili bulunan (BH q<0,05) parametrelerde kovaryans analizi: parametre ~ cinsiyet + yaş; cinsiyet etkisinin yaş düzeltilmiş anlamlılığı.
+4. Çok değişkenli modellere yaş ortak değişken olarak eklenmez (cinsiyet tahmini uygulamada yaşı bilinmeyen bireyde yapılır); yaşın modele eklenmesinin LOO doğruluğunu değiştirip değiştirmediği yalnız raporlanır.

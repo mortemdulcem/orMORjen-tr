@@ -17,3 +17,19 @@ Bu adımda yeni model kurulmaz (tez §3.10.2 diskriminant/lojistik analizi ayrı
 
 ## 5. Kilit
 SHA-256 (§1–4): f3705476f5d5c9e70393c144e6c7f9c6c7bfbb51e9cef0301cf6ce95a7b73d51 (2026-12-21 13:18, hesaplamadan önce).
+
+## 6. Sonuç (kilitten sonra)
+Bilinen küme: 199 birey (erkek 100, kadın 99). Bilinmeyen: 194.
+
+| Formül | Doğruluk % | Erkekte % | Kadında % |
+|---|---|---|---|
+| Can2022 OW sağ | 50,3 | 100 | 0 |
+| Can2022 OW sol | 50,3 | 100 | 0 |
+| Can2022 BOW | 58,3 | 95,0 | 21,2 |
+| Can2022 IOD | 50,3 | 100 | 0 |
+| Kocaman Aslantürk RW | 61,8 | 88,0 | 35,4 |
+| Kocaman Aslantürk IOM | 57,3 | 56,0 | 58,6 |
+| Kocaman Aslantürk RC | 66,3 | 80,0 | 52,5 |
+| Çoğunluk (7 formül) | 54,8 | 97,0 | 12,1 |
+
+Hiçbir literatür formülü bu kohortta kaynağında bildirilen doğruluğa (Can 2022: %63,5–76,5) ulaşmadı; çoğu herkese "erkek" diyor (kadınlarda %0–35). Bilinmeyen 194 bireyin tahminleri `bilinmeyen_cinsiyet_literatur_tahmini.xlsx` içinde, her formülün bilinen kümedeki doğruluğuyla birlikte.

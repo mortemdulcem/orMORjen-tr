@@ -33,3 +33,15 @@ Sağ–sol karşılaştırması (eşleştirilmiş): fark dağılımı normalse e
 
 ## 6. Kilit
 `kohort/tez/kohort400.csv` yazılınca SHA-256 özeti bu belgeye ve `0AS` kilit zincirine eklenir. Cinsiyet dosyası/kuralı bu kilit alınana kadar okunmaz; cinsiyete göre çözümleme ayrı bir adımdır ve araştırmacı istediğinde yapılır.
+
+## 7. KİLİT (istatistik koşulmadan önce yazıldı)
+| | |
+|---|---|
+| Tarih | 2026-12-21 11:08 İstanbul |
+| `kohort400.csv` SHA-256 | `35779317e04278dfdf40ce5bc1d3b35fd476a68a516262c79c5e587a9d58c719` |
+| Satır | 400 denek; analize giren **393** |
+| Mükerrer (çıkarılan → kalan) | 200→5 · 184→50 · 119→118 · 186→168 · 273→272 · 313→312 · 394→392 |
+| Mükerrer kanıtı | `bt_ozet_dicom_int64.json` (167 denek, ham DICOM'dan tam hacim SHA-256) + 1–300'de kayıtlı `voksel_sha`. 118=119 ve 168=186 bu denetimde ilk kez bulundu. |
+| İşaretli (duyarlılıkta çıkar) | 10 denek: 29, 36, 81, 208, 231, 248, 316, 340, 342, 345 |
+| Eksik değer | yok (analize giren 393 satırda bütün sütunlar dolu) |
+| Cinsiyet okundu mu | **hayır** |

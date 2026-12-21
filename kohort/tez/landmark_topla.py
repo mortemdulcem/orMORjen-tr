@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """0CG §9: 393 denegin 12 landmarki (d, mf, fmo, ek, mso, o; sag/sol), arastirmacinin olcumunu URETEN paketten.
-Her aday klasor, olcum json'undaki OW/OH/IOD_mf/BOW_ek degerlerini 0,02 mm icinde yeniden uretirse kabul edilir."""
+Her aday klasor, olcum json'undaki OW/OH/IOD_mf/IOD_d/BOW_ek/BOW_fmo degerlerini 0,02 mm icinde yeniden uretirse kabul edilir."""
 import json, glob, csv, os, numpy as np
 K = '/home/claude/ormorjen-tr/kohort'
 NOK = ['d', 'mf', 'fmo', 'ek', 'mso', 'o']
@@ -32,7 +32,8 @@ for r in R:
         if P is None: continue
         L = lambda a, b: float(np.linalg.norm(P[a] - P[b]))
         kont = [(L('mf-r', 'ek-r'), r['OW_sag']), (L('mf-l', 'ek-l'), r['OW_sol']), (L('mso-r', 'o-r'), r['OH_sag']),
-                (L('mso-l', 'o-l'), r['OH_sol']), (L('mf-r', 'mf-l'), r['IOD_mf']), (L('ek-r', 'ek-l'), r['BOW_ek'])]
+                (L('mso-l', 'o-l'), r['OH_sol']), (L('mf-r', 'mf-l'), r['IOD_mf']), (L('ek-r', 'ek-l'), r['BOW_ek']),
+                (L('d-r', 'd-l'), r['IOD_d']), (L('fmo-r', 'fmo-l'), r['BOW_fmo'])]
         if all(abs(a - float(b)) <= 0.02 for a, b in kont):
             ok = (kl, P); break
     if ok: out[d] = {'kaynak': ok[0].replace(K + '/', ''), 'P': {k: v.round(4).tolist() for k, v in ok[1].items()}}

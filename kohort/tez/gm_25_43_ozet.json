@@ -1,0 +1,105 @@
+{
+ "centroid_kayitli_ile_en_buyuk_fark": 0.005030313833060518,
+ "gpa_tur": 6,
+ "gpa_dondurme_degismezligi_en_buyuk_fark": 1.8735013540549517e-15,
+ "PC_varyans_yuzde": [
+  18.13,
+  17.39,
+  13.37,
+  8.56,
+  7.31,
+  5.75
+ ],
+ "PC1_3_toplam_yuzde": 48.89,
+ "PC_skor_CS_korelasyon": [
+  -0.148,
+  0.381,
+  -0.384
+ ],
+ "PC1_en_cok_oynayan_noktalar": [
+  "d-l",
+  "mf-l",
+  "d-r",
+  "o-r"
+ ],
+ "PC2_en_cok_oynayan_noktalar": [
+  "d-r",
+  "fmo-r",
+  "mf-r",
+  "d-l"
+ ],
+ "PC3_en_cok_oynayan_noktalar": [
+  "mso-l",
+  "d-r",
+  "mso-r",
+  "fmo-l"
+ ],
+ "p25_indeks": [
+  {
+   "indeks": "AI_OW",
+   "ort": 0.789,
+   "ortanca": 0.77,
+   "sinama": "tek orneklem t",
+   "p": 4.1e-08,
+   "sag_buyuk_yuzde": 61.1,
+   "karar": "yonlu asimetri (sag buyuk)"
+  },
+  {
+   "indeks": "AI_OH",
+   "ort": 0.125,
+   "ortanca": 0.05,
+   "sinama": "Wilcoxon",
+   "p": 0.489,
+   "sag_buyuk_yuzde": 50.6,
+   "karar": "yonlu asimetri yok"
+  },
+  {
+   "indeks": "AI_derinlik",
+   "ort": 0.458,
+   "ortanca": 0.47,
+   "sinama": "Wilcoxon",
+   "p": 2.39e-05,
+   "sag_buyuk_yuzde": 57.5,
+   "karar": "yonlu asimetri (sag buyuk)"
+  },
+  {
+   "indeks": "AI_hacim",
+   "ort": 0.205,
+   "ortanca": 0.2,
+   "sinama": "tek orneklem t",
+   "p": 0.103,
+   "sag_buyuk_yuzde": 54.2,
+   "karar": "yonlu asimetri yok"
+  },
+  {
+   "indeks": "AI_OI",
+   "ort": -0.665,
+   "ortanca": -0.87,
+   "sinama": "Wilcoxon",
+   "p": 0.0018,
+   "sag_buyuk_yuzde": 42.7,
+   "karar": "yonlu asimetri (sol buyuk)"
+  },
+  {
+   "indeks": "AI_APalan",
+   "ort": 0.485,
+   "ortanca": 0.46,
+   "sinama": "Wilcoxon",
+   "p": 0.00115,
+   "sag_buyuk_yuzde": 56.0,
+   "karar": "yonlu asimetri (sag buyuk)"
+  },
+  {
+   "indeks": "AI_APcevre",
+   "ort": 0.399,
+   "ortanca": 0.31,
+   "sinama": "Wilcoxon",
+   "p": 2.15e-08,
+   "sag_buyuk_yuzde": 62.8,
+   "karar": "yonlu asimetri (sag buyuk)"
+  }
+ ],
+ "p25_bicim_DA_procrustes_mesafe": 0.01034,
+ "p25_bicim_DA_permutasyon_p": 9.999000099990002e-05,
+ "p25_bicim_birey_asimetri_ortanca": 0.0392
+}

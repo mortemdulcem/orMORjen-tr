@@ -46,3 +46,7 @@ Tez §3.10.1 uyarınca:
 2. H₁ değişkenleriyle yaşın korelasyonu (Pearson; normal dağılmayanlarda Spearman), her cinsiyette ayrı ve birlikte; BH düzeltmesi.
 3. Yaşla ilişkili bulunan (BH q<0,05) parametrelerde kovaryans analizi: parametre ~ cinsiyet + yaş; cinsiyet etkisinin yaş düzeltilmiş anlamlılığı.
 4. Çok değişkenli modellere yaş ortak değişken olarak eklenmez (cinsiyet tahmini uygulamada yaşı bilinmeyen bireyde yapılır); yaşın modele eklenmesinin LOO doğruluğunu değiştirip değiştirmediği yalnız raporlanır.
+
+## 9. Yaş sonuçları (kilitten sonra)
+Yaş: 42,2 ± 14,5 (E 41,7, K 42,6; Mann–Whitney p=0,51). BH q<0,05 yaşla ilişkili: hacim sağ/sol (r=0,16), superior kalınlık sağ/sol (−0,17/−0,16), lateral kalınlık sağ/sol (−0,40/−0,42), IOD_mf (0,16). ANCOVA: lateral kalınlık sol dışında cinsiyet farkı yaş düzeltmesinden sonra da anlamlı. Yaşın LDA'ya eklenmesi LOO doğruluğunu değiştirmedi (%80,9).
+Ek (betimleyici, ön kayıt dışı): literatürdeki 29 kesim ölçütünün (Genel Bilgiler Tablo 2.8 + Can 2022) 393 bireyde doğruluğu `literatur_kesim_dogrulugu_393.csv`: %38,9–73,5.

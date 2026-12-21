@@ -6,7 +6,7 @@ const F='Times New Roman';
 const run=(t,o={})=>new TextRun({text:t,font:F,size:o.size||24,bold:o.bold});
 const ch=[];
 for(const b of K){
- if(b.t==='h'){ch.push(new Paragraph({heading:b.l===1?HeadingLevel.HEADING_1:HeadingLevel.HEADING_2,spacing:{before:240,after:120,line:360},alignment:b.l===1?AlignmentType.CENTER:AlignmentType.LEFT,children:[run(b.x,{bold:true})]}));}
+ if(b.t==='h'){ch.push(new Paragraph({heading:b.l===1?HeadingLevel.HEADING_1:(b.l===2?HeadingLevel.HEADING_2:HeadingLevel.HEADING_3),spacing:{before:240,after:120,line:360},alignment:b.l===1?AlignmentType.CENTER:AlignmentType.LEFT,children:[run(b.x,{bold:true})]}));}
  else if(b.t==='p'){ch.push(new Paragraph({alignment:AlignmentType.JUSTIFIED,indent:{firstLine:Math.round(1.25*CM)},spacing:{line:360,after:0},children:[run(b.x)]}));}
  else if(b.t==='tablo'){
   ch.push(new Paragraph({spacing:{before:240,after:60,line:240},keepNext:true,children:[run(b.baslik,{size:20})]}));
@@ -30,7 +30,8 @@ for(const b of K){
 }
 const doc=new Document({styles:{default:{document:{run:{font:F,size:24}}},paragraphStyles:[
  {id:'Heading1',name:'Heading 1',basedOn:'Normal',next:'Normal',quickFormat:true,run:{font:F,size:24,bold:true},paragraph:{outlineLevel:0}},
- {id:'Heading2',name:'Heading 2',basedOn:'Normal',next:'Normal',quickFormat:true,run:{font:F,size:24,bold:true},paragraph:{outlineLevel:1}}]},
+ {id:'Heading2',name:'Heading 2',basedOn:'Normal',next:'Normal',quickFormat:true,run:{font:F,size:24,bold:true},paragraph:{outlineLevel:1}},
+ {id:'Heading3',name:'Heading 3',basedOn:'Normal',next:'Normal',quickFormat:true,run:{font:F,size:24,bold:true},paragraph:{outlineLevel:2}}]},
  sections:[{properties:{page:{size:{width:11906,height:16838},margin:{left:Math.round(4*CM),right:Math.round(2.5*CM),top:3*CM,bottom:3*CM}}},
   footers:{default:new Footer({children:[new Paragraph({alignment:AlignmentType.CENTER,children:[new TextRun({children:[PageNumber.CURRENT],font:F,size:24})]})]})},
   children:ch}]});

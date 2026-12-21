@@ -83,3 +83,22 @@ Gerekçe: kohort planı yaklaşık eşit kadın–erkek içerdiğinden, aynı ta
 
 ## 9. Kilit
 Bu belgenin §1–8 hâlinin SHA-256'sı: 30b9773bd7ddf52504fe5fa301a2877f2b43078744cefe33ba163ccf77a03e50 (2026-12-21 13:04, hesaplamadan önce).
+
+## 10. Sonuç (kilitten sonra, 2026-12-21; kural değiştirilmedi)
+Kilitli tablo SHA 97d44dce… doğrulandı, n = 393.
+
+| Formül | Ölçüm | Kohort ort. | Kaynak K / E | Uyum | E | K | belirsiz |
+|---|---|---|---|---|---|---|---|
+| CAN_OW (sağ) | d–ek | 40,07 | 32,94 / 34,66 | geçmedi | (324) | (0) | (69) |
+| CAN_OW (sol) | d–ek | 39,46 | 32,94 / 34,66 | geçmedi | (295) | (0) | (98) |
+| CAN_BOW | fmo–fmo | 97,19 | 90,51 / 95,07 | geçmedi | (78) | (0) | (315) |
+| CAN_IOD | d–d | 21,38 | 11,91 / 12,93 | geçmedi | (263) | (0) | (130) |
+| KA_RW | mf–ek sağ | 42,13 | 39,00 / 40,95 | geçmedi | (71) | (0) | (322) |
+| KA_IOM | mf–mf | 20,39 | 20,58 / 21,25 | geçmedi | (0) | (0) | (393) |
+| KA_RC | apertür çevresi sağ | 128,45 | 123,82 / 128,93 | **geçti** | 7 | 0 | 386 |
+
+Parantez içindeki sayılar uygulanmayan formüllerin betimleyici çıktısıdır (§4); karar tablosuna girmez. Uyumsuz formüllerin hepsi bireyleri tek yöne (erkeğe) itiyor; bu, ölçüm tanımı/teknik farkının beklenen izidir.
+
+**Birey düzeyinde literatür kararı:** erkek 7, kadın 0, çelişkili 0, **karar verilemedi 386**. Bu 386 birey araştırmacının ayrı planına devredilir.
+
+Dosyalar: `literatur_cinsiyet_393.csv`, `literatur_cinsiyet_ozet.csv`.

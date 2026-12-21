@@ -102,3 +102,8 @@ Parantez içindeki sayılar uygulanmayan formüllerin betimleyici çıktısıdı
 **Birey düzeyinde literatür kararı:** erkek 7, kadın 0, çelişkili 0, **karar verilemedi 386**. Bu 386 birey araştırmacının ayrı planına devredilir.
 
 Dosyalar: `literatur_cinsiyet_393.csv`, `literatur_cinsiyet_ozet.csv`.
+
+## 11. Sapma — araştırmacı talimatıyla (2026-12-21 13:07)
+Talimat: "tahmini niye açmadın bütün hasta bt parametrelerini sıralayıp literatüre göre bu kadın bu erkek diye yaz". Bu nedenle §4'teki tanım uyumu sınaması ve §5'teki 0,95 eşiği **bu ek çıktı için** uygulanmadı: yedi formülün hepsi her bireye uygulandı, P(E) ≥ 0,5 erkek, < 0,5 kadın yazıldı, kesinlik (≥%95 / <%95) ayrı sütunda. Çoğunluk tahmini: 7 formülden en az 4'ü erkek diyorsa erkek.
+Sonuç: çoğunluk erkek 361, kadın 32. Formül başına erkek/kadın: Can OW sağ 393/0, sol 391/2, BOW 339/54, IOD 393/0; KA RW 316/77, IOM 150/243, RC 252/141.
+§10'daki ön kayıtlı sonuç değişmez; bu tablo ondan ayrı tutulur. Dosya: `literatur_cinsiyet_tahmini_393_tum_parametreler.csv`.

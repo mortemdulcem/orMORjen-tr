@@ -1,0 +1,13 @@
+set,model,CV_AUC,CV_AUC_ss,CV_dogruluk,ayar,test_dogruluk,test_erkekte,test_kadinda,test_AUC,test_kesin_oran,test_kesin_dogruluk,birincil
+A_olculer,LDA,0.891,0.072,81.7,"{'m__shrinkage': 'auto', 'm__solver': 'lsqr'}",76.804,67.708,85.714,0.845,31.443,86.885,True
+A_olculer,LR,0.889,0.069,81.816,{'m__C': 0.1},81.443,80.208,82.653,0.857,11.34,100.0,False
+A_olculer,SVM,0.881,0.064,81.721,"{'m__C': 1, 'm__gamma': 0.01}",80.412,81.25,79.592,0.873,9.794,89.474,False
+A_olculer,RF,0.884,0.072,79.211,"{'m__max_features': 0.3, 'm__min_samples_leaf': 1}",79.897,81.25,78.571,0.85,9.278,94.444,False
+B_bicim,LDA,0.904,0.063,81.116,"{'m__shrinkage': None, 'm__solver': 'lsqr'}",62.887,33.333,91.837,0.758,50.515,74.49,False
+B_bicim,LR,0.903,0.065,82.332,{'m__C': 0.1},70.103,47.917,91.837,0.815,15.464,83.333,False
+B_bicim,SVM,0.932,0.052,85.642,"{'m__C': 1, 'm__gamma': 0.01}",72.165,55.208,88.776,0.855,32.99,87.5,False
+B_bicim,RF,0.946,0.051,88.253,"{'m__max_features': 'sqrt', 'm__min_samples_leaf': 1}",74.227,67.708,80.612,0.822,3.093,83.333,True
+C_ikisi,LDA,0.957,0.037,87.058,"{'m__shrinkage': 'auto', 'm__solver': 'lsqr'}",76.804,62.5,90.816,0.892,61.856,89.167,False
+C_ikisi,LR,0.955,0.043,87.358,{'m__C': 1},76.804,61.458,91.837,0.874,63.918,85.484,False
+C_ikisi,SVM,0.959,0.039,89.179,"{'m__C': 1, 'm__gamma': 'scale'}",84.536,78.125,90.816,0.922,37.113,95.833,True
+C_ikisi,RF,0.951,0.046,88.379,"{'m__max_features': 'sqrt', 'm__min_samples_leaf': 1}",85.567,83.333,87.755,0.917,4.639,88.889,False

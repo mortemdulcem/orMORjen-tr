@@ -1,0 +1,1448 @@
+[
+{
+"t": "h",
+"x": "4. BULGULAR",
+"l": 1
+},
+{
+"t": "h",
+"x": "4.1. ÖRNEKLEM",
+"l": 2
+},
+{
+"t": "p",
+"x": "Çalışmaya 400 bireyin bilgisayarlı tomografi tetkiki alınmıştır. Tetkiklerin görüntü verisi karşılaştırıldığında 7 tetkikin aynı çekimin yinelenmiş kaydı olduğu belirlenmiş; her çiftte yalnızca bir kayıt analize alınmıştır. Analiz örneklemi 393 bireyden (196 erkek, 197 kadın) oluşmaktadır. Ölçüm kalite denetiminde uyarı alan 10 birey analizden çıkarılmamış, bulguların bu bireylere duyarlılığı ayrıca değerlendirilmiştir. Tüm landmark işaretlemeleri, segmentasyonlar ve ölçümler araştırmacı tarafından yapılmıştır."
+},
+{
+"t": "h",
+"x": "4.2. TANIMLAYICI İSTATİSTİKLER",
+"l": 2
+},
+{
+"t": "p",
+"x": "Tüm örneklemde (393 birey) lineer parametrelerin, hacmin ve kenar kalınlıklarının tanımlayıcı istatistikleri Tablo 4.1’de verilmiştir. Sağ orbita hacmi 26,00 ± 3,01 cm³, sol orbita hacmi 25,94 ± 2,93 cm³; sağ orbital genişlik 42,13 ± 2,35 mm, sağ orbital yükseklik 36,87 ± 2,20 mm bulunmuştur."
+},
+{
+"t": "tablo",
+"baslik": "Tablo 4.1. Orbital parametrelerin tanımlayıcı istatistikleri (n=393)",
+"bas": [
+"Parametre",
+"n",
+"Ort ± SS",
+"Ortanca (Ç1–Ç3)",
+"En küçük–en büyük",
+"Shapiro–Wilk p"
+],
+"sat": [
+[
+"Orbital genişlik sağ (mm)",
+"393",
+"42,13 ± 2,35",
+"42,11 (40,50–43,70)",
+"36,77–50,62",
+"0,142"
+],
+[
+"Orbital genişlik sol (mm)",
+"393",
+"41,80 ± 2,36",
+"41,58 (40,10–43,31)",
+"35,79–49,62",
+"0,019"
+],
+[
+"Orbital yükseklik sağ (mm)",
+"393",
+"36,87 ± 2,20",
+"36,88 (35,39–38,39)",
+"30,51–43,83",
+"0,886"
+],
+[
+"Orbital yükseklik sol (mm)",
+"393",
+"36,82 ± 2,26",
+"36,83 (35,37–38,23)",
+"30,74–47,02",
+"0,068"
+],
+[
+"Orbital derinlik sağ (mm)",
+"393",
+"43,70 ± 2,42",
+"43,70 (42,07–45,26)",
+"36,51–52,10",
+"0,218"
+],
+[
+"Orbital derinlik sol (mm)",
+"393",
+"43,50 ± 2,42",
+"43,49 (41,86–44,99)",
+"34,58–51,40",
+"0,690"
+],
+[
+"Orbital hacim sağ (cm³)",
+"393",
+"26,00 ± 3,01",
+"25,82 (23,85–28,18)",
+"18,37–34,60",
+"0,454"
+],
+[
+"Orbital hacim sol (cm³)",
+"393",
+"25,94 ± 2,93",
+"25,96 (23,68–28,11)",
+"17,88–33,24",
+"0,145"
+],
+[
+"Orbital indeks sağ",
+"393",
+"87,65 ± 5,21",
+"87,10 (84,00–91,40)",
+"74,20–102,30",
+"0,163"
+],
+[
+"Orbital indeks sol",
+"393",
+"88,24 ± 5,36",
+"88,30 (84,40–91,80)",
+"75,80–103,40",
+"0,149"
+],
+[
+"Apertür alanı sağ (mm²)",
+"393",
+"1175,68 ± 102,44",
+"1174,50 (1107,00–1231,80)",
+"904,90–1861,30",
+"<0,001"
+],
+[
+"Apertür alanı sol (mm²)",
+"393",
+"1170,08 ± 101,69",
+"1166,10 (1103,30–1231,50)",
+"877,40–1500,60",
+"0,538"
+],
+[
+"Apertür çevresi sağ (mm)",
+"393",
+"128,45 ± 5,48",
+"128,38 (124,74–132,04)",
+"113,90–155,96",
+"0,004"
+],
+[
+"Apertür çevresi sol (mm)",
+"393",
+"127,94 ± 5,49",
+"127,85 (124,10–131,51)",
+"112,55–144,27",
+"0,409"
+],
+[
+"Superior kenar kalınlığı sağ (mm)",
+"393",
+"2,29 ± 0,40",
+"2,24 (2,00–2,56)",
+"1,04–3,36",
+"0,011"
+],
+[
+"Superior kenar kalınlığı sol (mm)",
+"393",
+"2,31 ± 0,42",
+"2,24 (2,00–2,56)",
+"1,04–3,60",
+"0,013"
+],
+[
+"İnferior kenar kalınlığı sağ (mm)",
+"393",
+"1,67 ± 0,20",
+"1,68 (1,52–1,76)",
+"1,12–2,48",
+"<0,001"
+],
+[
+"İnferior kenar kalınlığı sol (mm)",
+"393",
+"1,67 ± 0,20",
+"1,68 (1,52–1,84)",
+"1,12–2,36",
+"<0,001"
+],
+[
+"Medial kenar kalınlığı sağ (mm)",
+"393",
+"1,17 ± 0,15",
+"1,20 (1,04–1,28)",
+"0,88–1,76",
+"<0,001"
+],
+[
+"Medial kenar kalınlığı sol (mm)",
+"393",
+"1,18 ± 0,14",
+"1,20 (1,08–1,28)",
+"0,88–1,76",
+"<0,001"
+],
+[
+"Lateral kenar kalınlığı sağ (mm)",
+"393",
+"2,08 ± 0,34",
+"2,08 (1,84–2,32)",
+"1,20–3,12",
+"<0,001"
+],
+[
+"Lateral kenar kalınlığı sol (mm)",
+"393",
+"2,08 ± 0,35",
+"2,08 (1,84–2,32)",
+"1,36–3,20",
+"<0,001"
+],
+[
+"İnterorbital mesafe, mf–mf (mm)",
+"393",
+"20,39 ± 2,32",
+"20,29 (18,82–21,91)",
+"14,23–29,30",
+"0,001"
+],
+[
+"İnterorbital mesafe, d–d (mm)",
+"393",
+"21,38 ± 2,33",
+"21,14 (19,92–22,45)",
+"15,83–29,14",
+"<0,001"
+],
+[
+"Biorbital genişlik, ek–ek (mm)",
+"393",
+"97,01 ± 4,23",
+"96,99 (94,04–99,81)",
+"84,80–108,65",
+"0,604"
+],
+[
+"Biorbital genişlik, fmo–fmo (mm)",
+"393",
+"97,19 ± 4,48",
+"96,84 (94,21–100,35)",
+"85,50–110,49",
+"0,280"
+],
+[
+"Centroid büyüklüğü",
+"393",
+"127,97 ± 5,76",
+"127,82 (123,82–131,92)",
+"112,43–146,56",
+"0,378"
+]
+],
+"not": "Ort: ortalama; SS: standart sapma; Ç1–Ç3: birinci ve üçüncü çeyrek."
+},
+{
+"t": "h",
+"x": "4.3. SAĞ VE SOL ORBİTANIN KARŞILAŞTIRILMASI",
+"l": 2
+},
+{
+"t": "p",
+"x": "Sağ ve sol orbita eşleştirilmiş sınamalarla karşılaştırılmıştır (Tablo 4.2). Bonferroni düzeltmesi sonrasında orbital genişlik (sağ−sol fark 0,33), orbital derinlik (sağ−sol fark 0,20), orbital indeks (sağ−sol fark −0,59), apertür alanı (sağ−sol fark 5,60), apertür çevresi (sağ−sol fark 0,51) için sağ–sol farkı anlamlıdır; diğer parametrelerde iki taraf arasında anlamlı fark yoktur."
+},
+{
+"t": "tablo",
+"baslik": "Tablo 4.2. Sağ ve sol orbita parametrelerinin karşılaştırılması",
+"bas": [
+"Parametre",
+"Sağ ort",
+"Sol ort",
+"Fark (%95 GA)",
+"Sınama",
+"p",
+"BH q"
+],
+"sat": [
+[
+"Orbital genişlik (mm)",
+"42,13",
+"41,80",
+"0,33 (0,21; 0,45)",
+"Eşleştirilmiş t",
+"<0,001",
+"<0,001"
+],
+[
+"Orbital yükseklik (mm)",
+"36,87",
+"36,82",
+"0,04 (−0,08; 0,17)",
+"Wilcoxon",
+"0,479",
+"0,523"
+],
+[
+"Orbital derinlik (mm)",
+"43,70",
+"43,50",
+"0,20 (0,08; 0,32)",
+"Wilcoxon",
+"<0,001",
+"<0,001"
+],
+[
+"Orbital hacim (cm³)",
+"26,00",
+"25,94",
+"0,06 (−0,00; 0,12)",
+"Eşleştirilmiş t",
+"0,059",
+"0,079"
+],
+[
+"hacim",
+"26,20",
+"26,14",
+"0,06 (−0,00; 0,13)",
+"Eşleştirilmiş t",
+"0,058",
+"0,079"
+],
+[
+"Orbital indeks",
+"87,65",
+"88,24",
+"−0,59 (−0,98; −0,21)",
+"Wilcoxon",
+"0,002",
+"0,004"
+],
+[
+"Apertür alanı (mm²)",
+"1175,68",
+"1170,08",
+"5,60 (1,98; 9,22)",
+"Wilcoxon",
+"0,002",
+"0,004"
+],
+[
+"Apertür çevresi (mm)",
+"128,45",
+"127,94",
+"0,51 (0,34; 0,68)",
+"Wilcoxon",
+"<0,001",
+"<0,001"
+],
+[
+"Superior kenar kalınlığı (mm)",
+"2,29",
+"2,31",
+"−0,02 (−0,05; 0,01)",
+"Wilcoxon",
+"0,022",
+"0,044"
+],
+[
+"İnferior kenar kalınlığı (mm)",
+"1,67",
+"1,67",
+"0,00 (−0,02; 0,02)",
+"Wilcoxon",
+"0,978",
+"0,978"
+],
+[
+"Medial kenar kalınlığı (mm)",
+"1,17",
+"1,18",
+"−0,01 (−0,02; 0,01)",
+"Wilcoxon",
+"0,057",
+"0,079"
+],
+[
+"Lateral kenar kalınlığı (mm)",
+"2,08",
+"2,08",
+"−0,01 (−0,03; 0,01)",
+"Wilcoxon",
+"0,379",
+"0,455"
+]
+],
+"not": "Bonferroni eşiği 0,0042. BH: Benjamini–Hochberg; GA: güven aralığı."
+},
+{
+"t": "h",
+"x": "4.4. ASİMETRİ",
+"l": 2
+},
+{
+"t": "p",
+"x": "İşaretli asimetri indekslerinin sıfırdan farkı tek örneklem sınamalarıyla değerlendirilmiştir (Tablo 4.3, Şekil 4.1). Genişlik, derinlik, apertür alanı ve apertür çevresi indekslerinde sağ taraf, orbital indekste sol taraf tutarlı biçimde büyüktür; yükseklik ve hacim indekslerinde yönlü asimetri saptanmamıştır. Landmark konfigürasyonunun bütününde de yönlü asimetri vardır: sağ ve aynalanmış sol konfigürasyonların ortalama biçimleri arasındaki Procrustes uzaklığı 0,0103, permütasyon p<0,001; bireysel asimetri büyüklüğünün ortancası 0,0392 bulunmuştur."
+},
+{
+"t": "tablo",
+"baslik": "Tablo 4.3. İşaretli asimetri indekslerinde yönlü asimetri",
+"bas": [
+"İndeks",
+"Ort (%)",
+"Ortanca (%)",
+"Sınama",
+"p",
+"Sağı büyük birey (%)",
+"Yönlü asimetri"
+],
+"sat": [
+[
+"Genişlik",
+"0,79",
+"0,77",
+"Tek örneklem t",
+"<0,001",
+"61,1",
+"Sağ büyük"
+],
+[
+"Yükseklik",
+"0,12",
+"0,05",
+"Wilcoxon",
+"0,489",
+"50,6",
+"Yok"
+],
+[
+"Derinlik",
+"0,46",
+"0,47",
+"Wilcoxon",
+"<0,001",
+"57,5",
+"Sağ büyük"
+],
+[
+"Hacim",
+"0,20",
+"0,20",
+"Tek örneklem t",
+"0,103",
+"54,2",
+"Yok"
+],
+[
+"Orbital indeks",
+"−0,67",
+"−0,87",
+"Wilcoxon",
+"0,002",
+"42,7",
+"Sol büyük"
+],
+[
+"Apertür alanı",
+"0,48",
+"0,46",
+"Wilcoxon",
+"0,001",
+"56,0",
+"Sağ büyük"
+],
+[
+"Apertür çevresi",
+"0,40",
+"0,31",
+"Wilcoxon",
+"<0,001",
+"62,8",
+"Sağ büyük"
+]
+],
+"not": "Pozitif değer sağın, negatif değer solun büyük olduğunu gösterir. Bonferroni eşiği 0,05/7 = 0,0071."
+},
+{
+"t": "sekil",
+"dosya": "sekil_asimetri.png",
+"alt": "Şekil 4.1. İşaretli asimetri indekslerinin dağılımı. Kutu çeyrekleri, kalın çizgi ortancayı gösterir; kesikli çizgi sıfır (simetri). Yıldız, sıfırdan farkın Bonferroni eşiğini geçtiği indeksleri işaretler. Eksen −15 ile +15 arasında gösterilmiştir.",
+"gen": 15.5
+},
+{
+"t": "h",
+"x": "4.5. CİNSİYETE GÖRE KARŞILAŞTIRMA",
+"l": 2
+},
+{
+"t": "p",
+"x": "Erkek (196) ve kadın (197) bireylerin karşılaştırması Tablo 4.4’te verilmiştir. Benjamini–Hochberg düzeltmesi sonrasında inferior kenar kalınlığı sağ, inferior kenar kalınlığı sol, medial kenar kalınlığı sağ, medial kenar kalınlığı sol, lateral kenar kalınlığı sağ, lateral kenar kalınlığı sol, yükseklik asimetri indeksi, derinlik asimetri indeksi, hacim asimetri indeksi, apertür alanı asimetri indeksi, apertür çevresi asimetri indeksi dışındaki tüm parametrelerde cinsiyetler arasında anlamlı fark bulunmuştur. En büyük etki büyüklükleri orbital hacim sol (d=1,54), orbital hacim sağ (d=1,51), orbital genişlik sol (d=1,25), biorbital genişlik, ek–ek (d=1,09) içindir. Kadınlarda anlamlı olarak daha büyük bulunan parametreler şunlardır: orbital indeks sağ, orbital indeks sol, superior kenar kalınlığı sağ, superior kenar kalınlığı sol, genişlik asimetri indeksi. Kalite uyarılı 10 birey çıkarıldığında anlamlılık örüntüsü değişmemiştir (Tablo 4.4, son sütun). Seçilmiş parametrelerin dağılımı Şekil 4.2’de gösterilmiştir."
+},
+{
+"t": "tablo",
+"baslik": "Tablo 4.4. Orbital parametrelerin cinsiyete göre karşılaştırılması (erkek n=196, kadın n=197)",
+"bas": [
+"Parametre",
+"Erkek",
+"Kadın",
+"Sınama",
+"p",
+"BH q",
+"Cohen d (%95 GA)",
+"BH q (n=383)"
+],
+"sat": [
+[
+"Orbital genişlik sağ (mm)",
+"43,14 ± 2,27",
+"41,12 ± 1,97",
+"t",
+"<0,001",
+"<0,001",
+"0,95 (0,74; 1,16)",
+"<0,001"
+],
+[
+"Orbital genişlik sol (mm)",
+"43,05 ± 2,21",
+"40,55 ± 1,78",
+"Welch t",
+"<0,001",
+"<0,001",
+"1,25 (1,03; 1,46)",
+"<0,001"
+],
+[
+"Orbital yükseklik sağ (mm)",
+"37,41 ± 2,22",
+"36,33 ± 2,06",
+"t",
+"<0,001",
+"<0,001",
+"0,50 (0,30; 0,71)",
+"<0,001"
+],
+[
+"Orbital yükseklik sol (mm)",
+"37,36 (30,74–47,02)",
+"36,17 (31,12–43,39)",
+"Mann–Whitney U",
+"<0,001",
+"<0,001",
+"0,39 (0,19; 0,59)",
+"<0,001"
+],
+[
+"Orbital derinlik sağ (mm)",
+"44,55 ± 2,52",
+"42,85 ± 1,99",
+"Welch t",
+"<0,001",
+"<0,001",
+"0,75 (0,55; 0,95)",
+"<0,001"
+],
+[
+"Orbital derinlik sol (mm)",
+"44,35 ± 2,43",
+"42,66 ± 2,09",
+"t",
+"<0,001",
+"<0,001",
+"0,74 (0,54; 0,95)",
+"<0,001"
+],
+[
+"Orbital hacim sağ (cm³)",
+"27,82 ± 2,51",
+"24,19 ± 2,29",
+"t",
+"<0,001",
+"<0,001",
+"1,51 (1,29; 1,73)",
+"<0,001"
+],
+[
+"Orbital hacim sol (cm³)",
+"27,73 ± 2,41",
+"24,15 ± 2,23",
+"t",
+"<0,001",
+"<0,001",
+"1,54 (1,32; 1,77)",
+"<0,001"
+],
+[
+"Orbital indeks sağ",
+"86,84 ± 5,16",
+"88,45 ± 5,15",
+"t",
+"0,002",
+"0,003",
+"−0,31 (−0,51; −0,11)",
+"0,006"
+],
+[
+"Orbital indeks sol",
+"86,63 ± 5,05",
+"89,84 ± 5,20",
+"t",
+"<0,001",
+"<0,001",
+"−0,63 (−0,83; −0,42)",
+"<0,001"
+],
+[
+"Apertür alanı sağ (mm²)",
+"1206,40 (904,90–1861,30)",
+"1139,20 (906,80–1429,70)",
+"Mann–Whitney U",
+"<0,001",
+"<0,001",
+"0,59 (0,39; 0,79)",
+"<0,001"
+],
+[
+"Apertür alanı sol (mm²)",
+"1201,05 ± 105,24",
+"1139,27 ± 88,02",
+"t",
+"<0,001",
+"<0,001",
+"0,64 (0,43; 0,84)",
+"<0,001"
+],
+[
+"Apertür çevresi sağ (mm)",
+"130,63 (114,68–155,96)",
+"126,12 (113,90–140,31)",
+"Mann–Whitney U",
+"<0,001",
+"<0,001",
+"0,79 (0,58; 0,99)",
+"<0,001"
+],
+[
+"Apertür çevresi sol (mm)",
+"130,07 ± 5,50",
+"125,82 ± 4,61",
+"t",
+"<0,001",
+"<0,001",
+"0,84 (0,63; 1,04)",
+"<0,001"
+],
+[
+"Superior kenar kalınlığı sağ (mm)",
+"2,16 (1,04–3,20)",
+"2,40 (1,12–3,36)",
+"Mann–Whitney U",
+"<0,001",
+"<0,001",
+"−0,46 (−0,66; −0,26)",
+"<0,001"
+],
+[
+"Superior kenar kalınlığı sol (mm)",
+"2,16 (1,04–3,04)",
+"2,40 (1,12–3,60)",
+"Mann–Whitney U",
+"<0,001",
+"<0,001",
+"−0,58 (−0,78; −0,38)",
+"<0,001"
+],
+[
+"İnferior kenar kalınlığı sağ (mm)",
+"1,68 (1,12–2,48)",
+"1,68 (1,20–2,32)",
+"Mann–Whitney U",
+"0,472",
+"0,530",
+"0,06 (−0,14; 0,26)",
+"0,621"
+],
+[
+"İnferior kenar kalınlığı sol (mm)",
+"1,68 (1,12–2,36)",
+"1,68 (1,20–2,16)",
+"Mann–Whitney U",
+"0,124",
+"0,154",
+"0,19 (−0,01; 0,39)",
+"0,189"
+],
+[
+"Medial kenar kalınlığı sağ (mm)",
+"1,20 (0,88–1,76)",
+"1,20 (0,88–1,76)",
+"Mann–Whitney U",
+"0,666",
+"0,684",
+"0,04 (−0,16; 0,24)",
+"0,685"
+],
+[
+"Medial kenar kalınlığı sol (mm)",
+"1,20 (0,88–1,76)",
+"1,20 (0,88–1,60)",
+"Mann–Whitney U",
+"0,818",
+"0,818",
+"−0,05 (−0,25; 0,15)",
+"0,934"
+],
+[
+"Lateral kenar kalınlığı sağ (mm)",
+"2,00 (1,44–3,04)",
+"2,08 (1,20–3,12)",
+"Mann–Whitney U",
+"0,083",
+"0,110",
+"−0,20 (−0,39; 0,00)",
+"0,133"
+],
+[
+"Lateral kenar kalınlığı sol (mm)",
+"2,04 (1,40–3,12)",
+"2,08 (1,36–3,20)",
+"Mann–Whitney U",
+"0,180",
+"0,208",
+"−0,14 (−0,34; 0,05)",
+"0,246"
+],
+[
+"İnterorbital mesafe, mf–mf (mm)",
+"20,75 (14,23–28,84)",
+"20,06 (14,76–29,30)",
+"Mann–Whitney U",
+"0,003",
+"0,004",
+"0,27 (0,07; 0,47)",
+"0,005"
+],
+[
+"İnterorbital mesafe, d–d (mm)",
+"21,23 (16,27–29,14)",
+"21,08 (15,83–28,93)",
+"Mann–Whitney U",
+"0,025",
+"0,035",
+"0,28 (0,08; 0,48)",
+"0,039"
+],
+[
+"Biorbital genişlik, ek–ek (mm)",
+"99,04 ± 3,98",
+"94,98 ± 3,42",
+"t",
+"<0,001",
+"<0,001",
+"1,09 (0,88; 1,31)",
+"<0,001"
+],
+[
+"Biorbital genişlik, fmo–fmo (mm)",
+"99,22 ± 4,29",
+"95,16 ± 3,69",
+"Welch t",
+"<0,001",
+"<0,001",
+"1,02 (0,81; 1,23)",
+"<0,001"
+],
+[
+"Centroid büyüklüğü",
+"130,53 ± 5,53",
+"125,42 ± 4,78",
+"t",
+"<0,001",
+"<0,001",
+"0,99 (0,78; 1,20)",
+"<0,001"
+],
+[
+"Asimetri indeksi, genişlik (%)",
+"0,19 ± 2,86",
+"1,39 ± 2,60",
+"t",
+"<0,001",
+"<0,001",
+"−0,44 (−0,64; −0,24)",
+"<0,001"
+],
+[
+"Asimetri indeksi, yükseklik (%)",
+"0,27 (-21,66–10,63)",
+"-0,17 (-10,21–9,76)",
+"Mann–Whitney U",
+"0,065",
+"0,090",
+"0,18 (−0,02; 0,38)",
+"0,063"
+],
+[
+"Asimetri indeksi, derinlik (%)",
+"0,65 (-12,96–15,62)",
+"0,33 (-8,79–6,70)",
+"Mann–Whitney U",
+"0,660",
+"0,684",
+"−0,00 (−0,20; 0,20)",
+"0,649"
+],
+[
+"Asimetri indeksi, hacim (%)",
+"0,28 ± 2,33",
+"0,13 ± 2,63",
+"t",
+"0,567",
+"0,617",
+"0,06 (−0,14; 0,26)",
+"0,621"
+],
+[
+"Asimetri indeksi, orbital indeks (%)",
+"0,38 (-22,89–14,14)",
+"-1,60 (-14,58–8,18)",
+"Mann–Whitney U",
+"<0,001",
+"<0,001",
+"0,42 (0,22; 0,62)",
+"<0,001"
+],
+[
+"Asimetri indeksi, apertür alanı (%)",
+"0,34 (-8,47–23,64)",
+"0,56 (-5,51–7,72)",
+"Mann–Whitney U",
+"0,159",
+"0,190",
+"−0,12 (−0,32; 0,07)",
+"0,287"
+],
+[
+"Asimetri indeksi, apertür çevresi (%)",
+"0,27 (-3,85–9,09)",
+"0,40 (-2,60–4,96)",
+"Mann–Whitney U",
+"0,125",
+"0,154",
+"−0,14 (−0,34; 0,06)",
+"0,209"
+],
+[
+"PC1",
+"-0,01 ± 0,02",
+"0,01 ± 0,02",
+"t",
+"<0,001",
+"<0,001",
+"−0,63 (−0,83; −0,43)",
+"<0,001"
+],
+[
+"PC2",
+"-0,00 ± 0,02",
+"0,00 ± 0,02",
+"Welch t",
+"0,015",
+"0,022",
+"−0,25 (−0,45; −0,05)",
+"0,036"
+],
+[
+"PC3",
+"-0,01 (-0,05–0,04)",
+"0,01 (-0,03–0,08)",
+"Mann–Whitney U",
+"<0,001",
+"<0,001",
+"−1,18 (−1,40; −0,97)",
+"<0,001"
+]
+],
+"not": "Normal dağılan değişkenler ort ± SS, diğerleri ortanca (en küçük–en büyük). Pozitif d erkekte büyük değeri gösterir. Son sütun kalite uyarılı bireyler çıkarıldığında elde edilen düzeltilmiş p değeridir."
+},
+{
+"t": "sekil",
+"dosya": "sekil_cinsiyet_kutu.png",
+"alt": "Şekil 4.2. Seçilmiş parametrelerin cinsiyete göre dağılımı. K: kadın (beyaz), E: erkek (gri). Kutu çeyrekleri, kalın çizgi ortancayı, bıyıklar çeyrekler arası genişliğin 1,5 katını gösterir.",
+"gen": 15.5
+},
+{
+"t": "h",
+"x": "4.6. TEK DEĞİŞKENLİ CİNSİYET TAHMİNİ",
+"l": 2
+},
+{
+"t": "p",
+"x": "Her parametre için tek değişkenli diskriminant fonksiyonu, kesim noktası ve ROC analizi Tablo 4.5’te verilmiştir. En yüksek doğruluk orbital hacim sol (leave-one-out %76,8, EAA 0,86), orbital hacim sağ (leave-one-out %75,8, EAA 0,86), orbital genişlik sol (leave-one-out %75,3, EAA 0,81) ile elde edilmiştir. EAA güven aralığı 0,5’i içeren, yani şans düzeyinden ayrılmayan parametreler şunlardır: lateral kenar kalınlığı sağ, inferior kenar kalınlığı sol, lateral kenar kalınlığı sol, inferior kenar kalınlığı sağ, medial kenar kalınlığı sağ, medial kenar kalınlığı sol."
+},
+{
+"t": "tablo",
+"baslik": "Tablo 4.5. Tek değişkenli diskriminant fonksiyonları ve ROC analizi",
+"bas": [
+"Parametre",
+"Katsayı",
+"Sabit",
+"Kesim noktası",
+"Erkek %",
+"Kadın %",
+"Toplam %",
+"EAA (%95 GA)",
+"Youden kesimi"
+],
+"sat": [
+[
+"Orbital hacim sol (cm³)",
+"0,4311",
+"−11,184",
+"25,94",
+"77,0",
+"76,6",
+"76,8",
+"0,86 (0,82–0,89)",
+"25,88"
+],
+[
+"Orbital hacim sağ (cm³)",
+"0,4163",
+"−10,826",
+"26,00",
+"73,5",
+"78,2",
+"75,8",
+"0,86 (0,82–0,89)",
+"25,38"
+],
+[
+"Orbital genişlik sol (mm)",
+"0,4981",
+"−20,821",
+"41,80",
+"72,4",
+"78,2",
+"75,3",
+"0,81 (0,77–0,86)",
+"41,64"
+],
+[
+"Biorbital genişlik, ek–ek (mm)",
+"0,2695",
+"−26,144",
+"97,01",
+"73,5",
+"74,1",
+"73,8",
+"0,79 (0,74–0,83)",
+"97,14"
+],
+[
+"Biorbital genişlik, fmo–fmo (mm)",
+"0,2502",
+"−24,318",
+"97,19",
+"68,9",
+"73,1",
+"71,0",
+"0,77 (0,72–0,81)",
+"97,41"
+],
+[
+"Centroid büyüklüğü",
+"0,1935",
+"−24,766",
+"127,98",
+"70,9",
+"72,1",
+"71,5",
+"0,77 (0,72–0,81)",
+"128,51"
+],
+[
+"Orbital genişlik sağ (mm)",
+"0,4708",
+"−19,833",
+"42,13",
+"67,9",
+"68,5",
+"68,2",
+"0,75 (0,70–0,80)",
+"41,94"
+],
+[
+"Apertür çevresi sol (mm)",
+"0,1972",
+"−25,229",
+"127,94",
+"66,8",
+"67,5",
+"67,2",
+"0,73 (0,68–0,78)",
+"127,38"
+],
+[
+"Apertür çevresi sağ (mm)",
+"0,1961",
+"−25,190",
+"128,45",
+"66,8",
+"67,0",
+"66,9",
+"0,72 (0,67–0,77)",
+"126,63"
+],
+[
+"Orbital derinlik sol (mm)",
+"0,4413",
+"−19,200",
+"43,50",
+"61,7",
+"62,4",
+"62,1",
+"0,70 (0,65–0,75)",
+"43,98"
+],
+[
+"Orbital derinlik sağ (mm)",
+"0,4412",
+"−19,280",
+"43,70",
+"64,3",
+"64,5",
+"64,4",
+"0,70 (0,65–0,75)",
+"44,86"
+],
+[
+"Apertür alanı sol (mm²)",
+"0,0103",
+"−12,065",
+"1170,16",
+"62,8",
+"65,5",
+"64,1",
+"0,68 (0,63–0,73)",
+"1161,30"
+],
+[
+"Orbital indeks sol",
+"−0,1952",
+"17,227",
+"88,24",
+"61,7",
+"61,9",
+"61,8",
+"0,68 (0,62–0,73)",
+"90,50"
+],
+[
+"Apertür alanı sağ (mm²)",
+"0,0102",
+"−11,952",
+"1175,75",
+"63,3",
+"64,0",
+"63,6",
+"0,67 (0,62–0,73)",
+"1158,20"
+],
+[
+"Superior kenar kalınlığı sol (mm)",
+"−2,4890",
+"5,745",
+"2,31",
+"62,8",
+"61,9",
+"62,3",
+"0,67 (0,62–0,72)",
+"2,48"
+],
+[
+"Orbital yükseklik sağ (mm)",
+"0,4677",
+"−17,245",
+"36,87",
+"62,8",
+"60,9",
+"61,8",
+"0,65 (0,60–0,71)",
+"36,19"
+],
+[
+"Superior kenar kalınlığı sağ (mm)",
+"−2,5423",
+"5,819",
+"2,29",
+"63,3",
+"60,9",
+"62,1",
+"0,64 (0,59–0,69)",
+"2,24"
+],
+[
+"Orbital yükseklik sol (mm)",
+"0,4500",
+"−16,572",
+"36,83",
+"59,2",
+"58,9",
+"59,0",
+"0,62 (0,57–0,68)",
+"37,80"
+],
+[
+"İnterorbital mesafe, mf–mf (mm)",
+"0,4341",
+"−8,852",
+"20,39",
+"56,6",
+"59,4",
+"58,0",
+"0,59 (0,53–0,64)",
+"21,06"
+],
+[
+"Orbital indeks sağ",
+"−0,1940",
+"17,001",
+"87,65",
+"58,7",
+"52,8",
+"55,7",
+"0,59 (0,53–0,64)",
+"84,90"
+],
+[
+"İnterorbital mesafe, d–d (mm)",
+"0,4331",
+"−9,260",
+"21,38",
+"49,0",
+"61,4",
+"55,2",
+"0,57 (0,51–0,62)",
+"22,09"
+],
+[
+"Lateral kenar kalınlığı sağ (mm)",
+"−2,9247",
+"6,068",
+"2,07",
+"51,5",
+"55,3",
+"53,4",
+"0,55 (0,50–0,61)",
+"2,20"
+],
+[
+"İnferior kenar kalınlığı sol (mm)",
+"4,9546",
+"−8,272",
+"1,67",
+"57,1",
+"48,7",
+"52,9",
+"0,54 (0,49–0,60)",
+"1,56"
+],
+[
+"Lateral kenar kalınlığı sol (mm)",
+"−2,8347",
+"5,909",
+"2,08",
+"58,2",
+"47,2",
+"52,7",
+"0,54 (0,48–0,60)",
+"1,92"
+],
+[
+"İnferior kenar kalınlığı sağ (mm)",
+"4,9769",
+"−8,313",
+"1,67",
+"56,1",
+"46,7",
+"51,4",
+"0,52 (0,46–0,58)",
+"1,56"
+],
+[
+"Medial kenar kalınlığı sağ (mm)",
+"6,6546",
+"−7,777",
+"1,17",
+"51,0",
+"49,7",
+"50,4",
+"0,51 (0,46–0,57)",
+"1,24"
+],
+[
+"Medial kenar kalınlığı sol (mm)",
+"−7,1370",
+"8,403",
+"1,18",
+"45,9",
+"50,3",
+"48,1",
+"0,51 (0,45–0,56)",
+"1,24"
+]
+],
+"not": "D = katsayı × ölçüm + sabit; D>0 erkek. Doğruluklar leave-one-out çapraz doğrulamayla hesaplanmıştır. EAA: eğri altında kalan alan."
+},
+{
+"t": "h",
+"x": "4.7. ÇOK DEĞİŞKENLİ CİNSİYET TAHMİNİ",
+"l": 2
+},
+{
+"t": "p",
+"x": "Aşamalı diskriminant analizinde 6 değişken modele girmiştir: orbital hacim sol, orbital genişlik sol, superior kenar kalınlığı sol, inferior kenar kalınlığı sol, apertür alanı sol, orbital yükseklik sağ (Wilks lambda 0,548). Fonksiyonun katsayıları Tablo 4.6’da verilmiştir. Leave-one-out çapraz doğrulamada doğruluk %80,9 (erkek %79,6, kadın %82,2) bulunmuştur. Posterior olasılığın 0,95 eşiği uygulandığında cinsiyet atanabilen bireylerin oranı %24,9, bu bireylerde doğruluk %96,9 olmuştur. Box M sınamasında kovaryans matrisleri homojen bulunmamıştır (M=60,6, p<0,001); varyans şişme faktörleri 1,06–5,15 arasındadır. Diskriminant skorlarının dağılımı Şekil 4.3’te, ROC eğrileri Şekil 4.4’te gösterilmiştir."
+},
+{
+"t": "tablo",
+"baslik": "Tablo 4.6. Aşamalı diskriminant fonksiyonu",
+"bas": [
+"Değişken",
+"Ham katsayı",
+"VIF"
+],
+"sat": [
+[
+"Orbital hacim sol (cm³)",
+"0,2991",
+"1,79"
+],
+[
+"Orbital genişlik sol (mm)",
+"0,3013",
+"2,93"
+],
+[
+"Superior kenar kalınlığı sol (mm)",
+"−0,6398",
+"1,14"
+],
+[
+"İnferior kenar kalınlığı sol (mm)",
+"1,4135",
+"1,06"
+],
+[
+"Apertür alanı sol (mm²)",
+"−0,0061",
+"5,15"
+],
+[
+"Orbital yükseklik sağ (mm)",
+"0,1458",
+"3,41"
+],
+[
+"Sabit",
+"−19,5064",
+""
+]
+],
+"not": "Grup merkezleri: erkek 0,907, kadın −0,903; kesim noktası 0,002. D > kesim noktası → erkek."
+},
+{
+"t": "p",
+"x": "İleri aşamalı ikili lojistik regresyonda 7 değişken modelde kalmıştır (Tablo 4.7). Leave-one-out çapraz doğrulamada doğruluk %81,4 (erkek %81,1, kadın %81,7); 0,95 olasılık eşiğiyle cinsiyet atanabilen bireylerin oranı %22,4, bu bireylerde doğruluk %98,9 olmuştur."
+},
+{
+"t": "tablo",
+"baslik": "Tablo 4.7. İkili lojistik regresyon modeli (bağımlı değişken: erkek = 1)",
+"bas": [
+"Değişken",
+"B",
+"SH",
+"p",
+"OR",
+"OR %95 GA"
+],
+"sat": [
+[
+"Sabit",
+"−41,130",
+"6,209",
+"<0,001",
+"",
+""
+],
+[
+"Orbital hacim sol (cm³)",
+"0,450",
+"0,082",
+"<0,001",
+"1,568",
+"1,335–1,841"
+],
+[
+"Orbital genişlik sol (mm)",
+"0,520",
+"0,113",
+"<0,001",
+"1,681",
+"1,348–2,097"
+],
+[
+"Superior kenar kalınlığı sol (mm)",
+"−1,123",
+"0,368",
+"0,002",
+"0,325",
+"0,158–0,670"
+],
+[
+"İnferior kenar kalınlığı sol (mm)",
+"2,492",
+"0,748",
+"<0,001",
+"12,086",
+"2,791–52,328"
+],
+[
+"Apertür alanı sol (mm²)",
+"−0,011",
+"0,004",
+"0,002",
+"0,989",
+"0,983–0,996"
+],
+[
+"Orbital yükseklik sağ (mm)",
+"0,316",
+"0,129",
+"0,015",
+"1,372",
+"1,065–1,768"
+],
+[
+"Orbital derinlik sağ (mm)",
+"0,163",
+"0,079",
+"0,039",
+"1,177",
+"1,008–1,373"
+]
+],
+"not": "SH: standart hata; OR: odds oranı."
+},
+{
+"t": "sekil",
+"dosya": "sekil_diskriminant_skor.png",
+"alt": "Şekil 4.3. Çok değişkenli diskriminant skorlarının cinsiyete göre dağılımı. Kesikli çizgi kesim noktasını gösterir.",
+"gen": 9
+},
+{
+"t": "sekil",
+"dosya": "sekil_roc.png",
+"alt": "Şekil 4.4. Çok değişkenli diskriminant fonksiyonu (leave-one-out olasılığı) ve en ayırt edici üç tek parametre için ROC eğrileri. EAA: eğri altında kalan alan.",
+"gen": 9
+},
+{
+"t": "h",
+"x": "4.8. GEOMETRİK MORFOMETRİK BULGULAR",
+"l": 2
+},
+{
+"t": "p",
+"x": "12 landmarkın genelleştirilmiş Procrustes analizi 6 yinelemede yakınsamıştır. Ortalama biçim Şekil 4.5’te gösterilmiştir. Temel bileşen analizinde ilk üç bileşenin açıkladığı biçim varyansı sırasıyla %18,1, %17,4 ve %13,4, toplamda %48,9 olmuştur (Şekil 4.6). Bileşen skorlarının centroid büyüklüğüyle korelasyonu PC1 için −0,148, PC2 için 0,381, PC3 için −0,384 bulunmuştur. PC1’de en çok yer değiştiren noktalar dacryon ve maksillofrontale, PC3’te superior kenar orta noktasıdır."
+},
+{
+"t": "p",
+"x": "Erkek ve kadın ortalama biçimleri arasındaki Procrustes uzaklığı 0,0243 bulunmuş ve permütasyon testinde anlamlıdır (p<0,001; 10 000 permütasyon). Procrustes ANOVA’da cinsiyetin açıkladığı biçim varyansı %5,6 olmuştur (Goodall F=23,39, permütasyon p<0,001). Büyüklüğün (log centroid) açıkladığı biçim varyansı %5,2 olup büyüklük etkisi çıkarıldıktan sonra da cinsiyet farkı anlamlı kalmaktadır (p<0,001). Cinsiyetler en belirgin biçimde PC3 boyunca ayrışmaktadır (Tablo 4.4, Şekil 4.7). İlk on temel bileşen skoruyla kurulan diskriminant fonksiyonu leave-one-out çapraz doğrulamada %80,4 doğruluk (erkek %80,1, kadın %80,7) sağlamıştır. Biçim değişimleri ince plaka spline deformasyon ızgarasıyla Şekil 4.8’de gösterilmiştir."
+},
+{
+"t": "sekil",
+"dosya": "sekil_ortalama_bicim.png",
+"alt": "Şekil 4.5. 12 landmarkın Procrustes ortalama biçimi: (a) önden, (b) sağdan görünüm. Dolu daire sağ, boş daire sol taraf noktası.",
+"gen": 15.5
+},
+{
+"t": "sekil",
+"dosya": "sekil_pca.png",
+"alt": "Şekil 4.6. Temel bileşen analizi: (a) ilk on bileşenin açıkladığı biçim varyansı, (b) PC1 ve PC2 skorları.",
+"gen": 15.5
+},
+{
+"t": "sekil",
+"dosya": "sekil_pca_cinsiyet.png",
+"alt": "Şekil 4.7. PC1 ve PC3 skorlarının cinsiyete göre dağılımı. Boş daire kadın, gri üçgen erkek.",
+"gen": 9
+},
+{
+"t": "sekil",
+"dosya": "sekil_ince_plaka_spline.png",
+"alt": "Şekil 4.8. PC1 ve PC2 boyunca ortalama biçimden ±3 standart sapmadaki uç biçimlere ince plaka spline deformasyon ızgarası (önden görünüm).",
+"gen": 15.5
+},
+{
+"t": "h",
+"x": "4.9. TÜRK POPÜLASYONUNDA YAYIMLANMIŞ FORMÜLLERİN BU ÖRNEKLEMDE DOĞRULUĞU",
+"l": 2
+},
+{
+"t": "p",
+"x": "Türk popülasyonunda orbita ölçümlerinden yayımlanmış tek değişkenli diskriminant fonksiyonları (89) bu örneklemin ölçümlerine uygulanmıştır (Tablo 4.8). Fonksiyonlar bireylerin büyük çoğunluğunu erkek olarak sınıflandırmış; toplam doğruluk %49,9–58,0 arasında kalmıştır. Aynı ölçümlerle bu çalışmada elde edilen fonksiyonların doğruluğu Tablo 4.5’te verilmiştir."
+},
+{
+"t": "tablo",
+"baslik": "Tablo 4.8. Yayımlanmış diskriminant fonksiyonlarının bu örneklemde doğruluğu (n=393)",
+"bas": [
+"Kaynak",
+"Ölçüm",
+"Erkek %",
+"Kadın %",
+"Toplam %"
+],
+"sat": [
+[
+"Can ve ark. (89)",
+"Orbital genişlik d–ek, sağ",
+"100,0",
+"0,0",
+"49,9"
+],
+[
+"Can ve ark. (89)",
+"Orbital genişlik d–ek, sol",
+"99,5",
+"0,5",
+"49,9"
+],
+[
+"Can ve ark. (89)",
+"Biorbital genişlik fmo–fmo",
+"94,4",
+"21,8",
+"58,0"
+],
+[
+"Can ve ark. (89)",
+"İnterorbital genişlik d–d",
+"100,0",
+"0,0",
+"49,9"
+]
+],
+"not": "Fonksiyonlar kaynakta bildirilen katsayı ve sabitlerle, D>0 erkek kuralıyla uygulanmıştır."
+}
+]

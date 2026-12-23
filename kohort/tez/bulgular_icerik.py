@@ -108,7 +108,7 @@ P('Sağ ve sol orbita eşleştirilmiş sınamalarla karşılaştırılmıştır 
 rows = [[AD[r.degisken], v(r.sag_ort), v(r.sol_ort), f'{v(r["fark_ort(sag-sol)"])} ({v(r.GA95_alt)}; {v(r.GA95_ust)})', 'Eşleştirilmiş t' if r.sinama.startswith('esles') else 'Wilcoxon', pf(r.p), pf(r.BH_q)] for _, r in S.iterrows()]
 TB('sagsol', 'Sağ ve sol orbita parametrelerinin karşılaştırılması', ['Parametre', 'Sağ ort', 'Sol ort', 'Fark (%95 GA)', 'Sınama', 'p', 'BH q'], rows,
    f'Bonferroni eşiği {v(S.bonferroni_alfa.iloc[0],4)}. BH: Benjamini–Hochberg; GA: güven aralığı.')
-SK('sagsol', 'sekil_sag_sol_fark.png', 'Seçilmiş parametrelerde sağ–sol farkının dağılımı. Kesikli çizgi farkın sıfır olduğu (simetri) düzeyi gösterir.')
+SK('sagsol', 'sekil_sag_sol_fark.png', 'Seçilmiş parametrelerde sağ–sol farkının dağılımı. Mavi kutu çeyrekleri, kutudaki çizgi ortancayı, bıyıklar çeyrekler arası genişliğin 1,5 katını, mavi halkalar uç değerleri gösterir; turuncu kesikli çizgi farkın sıfır olduğu (simetri) düzeydir.')
 
 Hd('4.4. ASİMETRİ')
 P('İşaretli asimetri indekslerinin sıfırdan farkı tek örneklem sınamalarıyla değerlendirilmiştir ({T:asim}, {S:asim}). Genişlik, derinlik, apertür alanı ve apertür çevresi indekslerinde sağ taraf, orbital indekste sol taraf bireyler arasında tutarlı biçimde büyüktür; yükseklik ve hacim indekslerinde yönlü asimetri saptanmamıştır. '
@@ -121,7 +121,7 @@ rows = [[AI[x['indeks']], v(x['ort']), v(x['ortanca']), 'Tek örneklem t' if 'wi
          'Sağ büyük' if 'sag' in x['karar'] else ('Sol büyük' if 'sol' in x['karar'] else 'Yok')] for x in G['p25_indeks']]
 TB('asim', 'İşaretli asimetri indekslerinde yönlü asimetri', ['İndeks', 'Ort (%)', 'Ortanca (%)', 'Sınama', 'p', 'Sağı büyük birey (%)', 'Yönlü asimetri'], rows,
    'Pozitif değer sağın, negatif değer solun büyük olduğunu gösterir. Bonferroni eşiği 0,05/7 = 0,0071.')
-SK('asim', 'sekil_asimetri.png', 'İşaretli asimetri indekslerinin dağılımı. Kutu çeyrekleri, kalın çizgi ortancayı gösterir; kesikli çizgi sıfır (simetri). Yıldız, sıfırdan farkın Bonferroni eşiğini geçtiği indeksleri işaretler. Eksen −15 ile +15 arasında gösterilmiştir.')
+SK('asim', 'sekil_asimetri.png', 'İşaretli asimetri indekslerinin dağılımı. Açık mavi kutu çeyrekleri, koyu mavi kalın çizgi ortancayı gösterir; kesikli çizgi sıfır (simetri) düzeyidir. Yıldız, sıfırdan farkın Bonferroni eşiğini geçtiği indeksleri işaretler. Eksen −15 ile +15 arasında gösterilmiştir.')
 
 Hd('4.5. YAŞ İLE ORBİTAL PARAMETRELER ARASINDAKİ İLİŞKİ')
 yk = YK.set_index('degisken'); sig = yk[yk.q < 0.05]
@@ -137,7 +137,7 @@ TB('yaskor', 'Yaş ile orbital parametreler arasındaki korelasyon', ['Parametre
 rows = [[ad(r.degisken), v(r.cinsiyet_B_yassiz, 3), v(r.cinsiyet_B, 3), pf(r.cinsiyet_p), v(r.yas_B, 4), pf(r.yas_p), v(r.R2, 3)] for _, r in YN.iterrows()]
 TB('ankova', 'Yaşla ilişkili parametrelerde yaşa göre düzeltilmiş cinsiyet farkı (kovaryans analizi)', ['Parametre', 'Cinsiyet farkı (ham)', 'Cinsiyet farkı (yaş düzeltilmiş)', 'p', 'Yaş katsayısı (yıl başına)', 'p', 'R²'], rows,
    'Cinsiyet farkı erkek − kadın olarak verilmiştir.')
-SK('yas', 'sekil_yas.png', 'Yaş ile orbital hacim (a) ve lateral kenar kalınlığı (b) arasındaki ilişki. Boş daire ve kesikli doğru kadın, gri üçgen ve düz doğru erkek.')
+SK('yas', 'sekil_yas.png', 'Yaş ile orbital hacim (a) ve lateral kenar kalınlığı (b) arasındaki ilişki. Mavi üçgenler ve koyu mavi düz doğru erkekleri, turuncu boş daireler ve turuncu kesikli doğru kadınları gösterir; doğrular en küçük kareler regresyonudur.')
 
 
 Hd('4.5.1. Yaş Gruplarında Cinsiyet Farkı', 3)
@@ -158,7 +158,7 @@ for c in SEC:
         rows.append([ad(c) if g == '18–24' else '', g, f'{v(r.ortE)} ± {v(r.ssE)}', f'{v(r.ortK)} ± {v(r.ssK)}', v(r.d), pf(r.q)])
 TB('yasgrup', 'Seçilmiş parametrelerin yaş grubu ve cinsiyete göre ortalamaları ve cinsiyet farkı', ['Parametre', 'Yaş grubu', 'Erkek ort ± SS', 'Kadın ort ± SS', 'Cohen d', 'q'], rows,
    'Cohen d pozitif değerde erkekte büyüktür. q: yaş grubu içinde Benjamini–Hochberg düzeltilmiş p. Tüm parametrelerin sonuçları tez veri dosyasında verilmiştir.', oran=[3.0, 1.2, 1.7, 1.7, 1.0, 1.0])
-SK('yasgrup', 'sekil_yasgrubu.png', 'Yaş gruplarında cinsiyete göre (a) sol orbital hacim, (b) sol orbital genişlik, (c) biorbital genişlik ve (d) sol superior kenar kalınlığı; ortalama ve %95 güven aralığı. Dolu daire ve düz çizgi erkek, boş daire ve kesikli çizgi kadın. *: q<0,05.')
+SK('yasgrup', 'sekil_yasgrubu.png', 'Yaş gruplarında cinsiyete göre (a) sol orbital hacim, (b) sol orbital genişlik, (c) biorbital genişlik ve (d) sol superior kenar kalınlığı. Noktalar ortalamayı, dikey çubuklar %95 güven aralığını gösterir; mavi daire ve düz çizgi erkek, turuncu daire ve kesikli çizgi kadındır. *: o yaş grubunda cinsiyet farkı anlamlı (q<0,05).')
 
 Hd('4.6. CİNSİYETE GÖRE KARŞILAŞTIRMA')
 ns = H1[H1.p_BH >= 0.05]; kb = H1[(H1.p_BH < 0.05) & (H1.cohen_d < 0) & ~H1.degisken.str.startswith(('PC', 'AI_'))]
@@ -188,8 +188,8 @@ rows = [[ad(r.degisken), r.erkek.replace('.', ','), r.kadin.replace('.', ','), r
          f'{v(r.cohen_d)} ({v(r.d_GA_alt)}; {v(r.d_GA_ust)})', pf(r.p_BH_duyarlilik_n383)] for _, r in H1.iterrows()]
 TB('cins', f'Orbital parametrelerin cinsiyete göre karşılaştırılması (erkek n={nE}, kadın n={nK})', ['Parametre', 'Erkek', 'Kadın', 'Sınama', 'p', 'BH q', 'Cohen d (%95 GA)', 'BH q (n=383)'], rows,
    'Normal dağılan değişkenler ort ± SS, diğerleri ortanca (en küçük–en büyük). Pozitif d erkekte büyük değeri gösterir. Son sütun kalite uyarılı bireyler çıkarıldığında elde edilen düzeltilmiş p değeridir.')
-SK('etki', 'sekil_etki_buyuklugu.png', 'Cinsiyet farkının etki büyüklükleri (Cohen d ve %95 güven aralığı). Dolu daire Benjamini–Hochberg düzeltmesi sonrası anlamlı, boş daire anlamlı olmayan parametreleri gösterir.')
-SK('kutu', 'sekil_cinsiyet_kutu.png', 'Seçilmiş parametrelerin cinsiyete göre dağılımı. K: kadın (beyaz), E: erkek (gri). Kutu çeyrekleri, kalın çizgi ortancayı, bıyıklar çeyrekler arası genişliğin 1,5 katını gösterir.')
+SK('etki', 'sekil_etki_buyuklugu.png', 'Cinsiyet farkının etki büyüklükleri (Cohen d ve %95 güven aralığı); pozitif değer erkekte, negatif değer kadında büyük. Koyu mavi dolu daire Benjamini–Hochberg düzeltmesi sonrası anlamlı, turuncu boş daire anlamlı olmayan parametreleri gösterir; mavi dikey çizgi farkın sıfır olduğu düzeydir.')
+SK('kutu', 'sekil_cinsiyet_kutu.png', 'Seçilmiş parametrelerin cinsiyete göre dağılımı. K: kadın (turuncu kutu), E: erkek (mavi kutu). Kutu çeyrekleri, kutudaki çizgi ortancayı, bıyıklar çeyrekler arası genişliğin 1,5 katını, halkalar uç değerleri gösterir.')
 _nsH1 = sorted({c.rsplit('_', 1)[0] for c in ns.degisken if not c.startswith(('AI_', 'PC'))})
 assert _nsH1 == ['kal_inf', 'kal_lat', 'kal_med'], _nsH1
 P('Bu bulgularla H₁ hipotezi; doğrusal, alansal ve hacimsel parametrelerin tamamı ile superior kenar kalınlığı için desteklenmiş, inferior, medial ve lateral kenar kalınlığı için desteklenmemiştir.')
@@ -198,7 +198,7 @@ P('Bu bulgularla H₁ hipotezi; doğrusal, alansal ve hacimsel parametrelerin ta
 Hd('4.6.6. Cinsiyete Göre Korelasyon Yapısı', 3)
 P('Parametreler arasındaki Pearson korelasyonları erkek ve kadınlarda ayrı hesaplanmıştır ({S:korcins}). Korelasyon yapısı iki cinsiyette benzerdir; aynı parametre çifti için iki cinsiyet arasındaki en büyük korelasyon farkı 0,27’dir. '
   'Orbital genişlik, biorbital genişlik ve centroid büyüklüğü her iki cinsiyette birbiriyle güçlü korelasyon göstermiş, kenar kalınlıkları ise diğer parametrelerle zayıf ilişkili kalmıştır.')
-SK('korcins', 'sekil_korelasyon_cinsiyet.png', 'Orbital parametrelerin Pearson korelasyon matrisi: alt üçgen erkek (n=196), üst üçgen kadın (n=197). Gri tonu |r| değerini, hücredeki sayı işaretli r değerini gösterir. OW: orbital genişlik, OH: yükseklik, Der: derinlik, Hac: hacim, OI: orbital indeks, APa/APç: apertür alanı/çevresi, Ksup/Kinf/Kmed/Klat: kenar kalınlıkları, IOD: interorbital mesafe, BOW: biorbital genişlik, CS: centroid büyüklüğü.')
+SK('korcins', 'sekil_korelasyon_cinsiyet.png', 'Orbital parametrelerin Pearson korelasyon matrisi: alt üçgen erkek (n=196), üst üçgen kadın (n=197). Mavi hücreler pozitif, turuncu hücreler negatif korelasyonu gösterir; renk koyulaştıkça ilişki güçlenir, hücredeki sayı r değeridir. OW: orbital genişlik, OH: yükseklik, Der: derinlik, Hac: hacim, OI: orbital indeks, APa/APç: apertür alanı/çevresi, Ksup/Kinf/Kmed/Klat: kenar kalınlıkları, IOD: interorbital mesafe, BOW: biorbital genişlik, CS: centroid büyüklüğü.')
 
 Hd('4.7. TEK DEĞİŞKENLİ CİNSİYET TAHMİNİ')
 t3 = U.head(4)
@@ -243,9 +243,9 @@ TB('lr', 'İkili lojistik regresyon modeli (bağımlı değişken: erkek = 1)', 
 rows = [['Diskriminant', 'Erkek', str(lt['EE']), str(lt['EK']), v(loos[0]['E'], 1)], ['', 'Kadın', str(lt['KE']), str(lt['KK']), v(loos[0]['K'], 1)], ['', 'Toplam', '', '', v(loos[0]['LOO'], 1)],
         ['Lojistik regresyon', 'Erkek', str(rt['EE']), str(rt['EK']), v(loos[1]['E'], 1)], ['', 'Kadın', str(rt['KE']), str(rt['KK']), v(loos[1]['K'], 1)], ['', 'Toplam', '', '', v(loos[1]['LOO'], 1)]]
 TB('sinif', 'Çok değişkenli modellerin leave-one-out sınıflama tablosu', ['Model', 'Gerçek cinsiyet', 'Tahmin: erkek', 'Tahmin: kadın', 'Doğru %'], rows)
-SK('skor', 'sekil_diskriminant_skor.png', 'Çok değişkenli diskriminant skorlarının cinsiyete göre dağılımı. Kesikli çizgi kesim noktasını gösterir.', 9)
-SK('post', 'sekil_posterior.png', 'Diskriminant fonksiyonunun leave-one-out erkek olma olasılığının cinsiyete göre dağılımı. Noktalı çizgiler 0,05 ve 0,95 karar eşikleridir; aradaki bireylere cinsiyet kesin olarak atanmamıştır.', 9)
-SK('roc', 'sekil_roc.png', 'Çok değişkenli diskriminant fonksiyonu (leave-one-out olasılığı) ve en ayırt edici üç tek parametre için ROC eğrileri. EAA: eğri altında kalan alan.', 9)
+SK('skor', 'sekil_diskriminant_skor.png', 'Çok değişkenli diskriminant skorlarının cinsiyete göre dağılımı. Mavi dolu sütunlar erkek, turuncu çizgili histogram kadın bireyleri gösterir; turuncu kesikli dikey çizgi kesim noktasıdır (0).', 9)
+SK('post', 'sekil_posterior.png', 'Diskriminant fonksiyonunun leave-one-out erkek olma olasılığının cinsiyete göre dağılımı. Mavi dolu sütunlar erkek, turuncu çizgili histogram kadın bireyleri gösterir. Turuncu noktalı çizgiler 0,05 ve 0,95 karar eşikleridir; aradaki bireylere cinsiyet kesin olarak atanmamıştır.', 9)
+SK('roc', 'sekil_roc.png', 'Çok değişkenli diskriminant fonksiyonu (leave-one-out olasılığı) ve en ayırt edici üç tek parametre için ROC eğrileri. Koyu mavi çizgi türleri modelleri ayırır (düz: çok değişkenli; kesikli, kesik-noktalı ve noktalı: tek parametreler); açık mavi köşegen şans düzeyidir. EAA: eğri altında kalan alan.', 9)
 from scipy.stats import binomtest as _bt
 _nd = [round(l['LOO'] * len(T) / 100) for l in loos[:2]]; _pb = max(_bt(k, len(T), 0.5, alternative='greater').pvalue for k in _nd)
 P(f'Çok değişkenli diskriminant fonksiyonu (%{v(loos[0]["LOO"],1)}) ve ikili lojistik regresyon (%{v(loos[1]["LOO"],1)}) cinsiyeti leave-one-out çapraz doğrulamada şans düzeyinin (%50) anlamlı olarak üzerinde sınıflandırdığından (tek yönlü binom sınaması, her iki model için p{"<0,001" if _pb < 0.001 else "=" + pf(_pb)}) H₂ hipotezi desteklenmiştir.')
@@ -268,12 +268,12 @@ rows = [['Cinsiyet ortalamaları arası Procrustes uzaklığı', v(H4.procrustes
         ['Büyüklük düzeltilmiş cinsiyet etkisi (%)', v(100 * H4.buyukluk_duzeltilmis_cinsiyet_SS_orani, 1), '<0,001'],
         ['PC1–10 ile diskriminant, toplam doğruluk (%)', v(H4.LDA_PC10_LOO, 1), ''], ['   erkek (%)', v(H4.LDA_E, 1), ''], ['   kadın (%)', v(H4.LDA_K, 1), '']]
 TB('gm', 'Biçimde cinsiyet farkına ilişkin geometrik morfometrik bulgular', ['Ölçüt', 'Değer', 'p'], rows, 'p değerleri 10 000 permütasyonla, doğruluklar leave-one-out çapraz doğrulamayla hesaplanmıştır.')
-SK('ortbicim', 'sekil_ortalama_bicim.png', '12 landmarkın Procrustes ortalama biçimi: (a) önden, (b) sağdan görünüm. Dolu daire sağ, boş daire sol taraf noktası.')
-SK('pca', 'sekil_pca.png', 'Temel bileşen analizi: (a) ilk on bileşenin açıkladığı biçim varyansı, (b) PC1 ve PC2 skorları.')
-SK('pcacins', 'sekil_pca_cinsiyet.png', 'PC1 ve PC3 skorlarının cinsiyete göre dağılımı. Boş daire kadın, gri üçgen erkek.', 9)
-SK('cinsbicim', 'sekil_cinsiyet_bicim.png', 'Kadın ve erkek ortalama biçimleri, önden görünüm. Oklar kadın ortalamasından erkek ortalamasına yer değişimini, görünür olması için 3 kat büyütülmüş olarak gösterir.')
-SK('allo', 'sekil_allometri.png', 'Allometri: biçimin centroid büyüklüğüne regresyon skoru. Boş daire kadın, gri üçgen erkek.', 9)
-SK('tps', 'sekil_ince_plaka_spline.png', 'PC1 ve PC2 boyunca ortalama biçimden ±3 standart sapmadaki uç biçimlere ince plaka spline deformasyon ızgarası (önden görünüm).')
+SK('ortbicim', 'sekil_ortalama_bicim.png', '12 landmarkın Procrustes ortalama biçimi: (a) önden, (b) sağdan görünüm. Koyu mavi dolu daireler sağ, mavi boş daireler sol taraf noktalarını; açık mavi çizgiler orbita kenarını izleyen nokta sırasını gösterir.')
+SK('pca', 'sekil_pca.png', 'Temel bileşen analizi: (a) ilk on bileşenin açıkladığı biçim varyansı (koyu mavi: PC1–PC3, açık mavi: diğerleri), (b) 393 bireyin PC1 ve PC2 skorları.')
+SK('pcacins', 'sekil_pca_cinsiyet.png', 'PC1 ve PC3 skorlarının cinsiyete göre dağılımı. Mavi üçgenler erkek, turuncu boş daireler kadın bireyleri gösterir.', 9)
+SK('cinsbicim', 'sekil_cinsiyet_bicim.png', 'Kadın ve erkek ortalama biçimleri, önden görünüm. Turuncu daireler kadın, mavi üçgenler erkek ortalamasıdır; koyu mavi oklar kadın ortalamasından erkek ortalamasına yer değişimini, görünür olması için 3 kat büyütülmüş olarak gösterir.')
+SK('allo', 'sekil_allometri.png', 'Allometri: biçimin centroid büyüklüğüne regresyon skoru. Mavi üçgenler erkek, turuncu boş daireler kadın bireyleri gösterir.', 9)
+SK('tps', 'sekil_ince_plaka_spline.png', 'PC1 ve PC2 boyunca ortalama biçimden ±3 standart sapmadaki uç biçimlere ince plaka spline deformasyon ızgarası (önden görünüm). Açık mavi ızgara deformasyonu, mavi boş halkalar ortalama biçimi, koyu mavi noktalar uç biçimi gösterir.')
 P(f'Kadın ve erkek orbitalarının biçimi Procrustes uzayında permütasyon testiyle anlamlı olarak farklı bulunduğundan (p<0,001) H₄ hipotezi desteklenmiştir.')
 
 
@@ -281,13 +281,13 @@ Hd('4.9.4. Landmark Düzeyinde Cinsiyet Farkı', 3)
 lm = LMF.sort_values('uzaklik', ascending=False); ns = LMF[LMF.q >= 0.05]
 P(f'Erkek ve kadın ortalama biçimleri arasındaki fark landmarklara eşit dağılmamaktadır ({{S:lmfark}}). En büyük konum farkı {nad(lm.iloc[0].nokta)} ve {nad(lm.iloc[1].nokta)} noktalarında bulunmuş; bu iki noktanın toplam farka katkısı sırasıyla %{v(lm.iloc[0].yuzde_toplam,1)} ve %{v(lm.iloc[1].yuzde_toplam,1)} olmuştur. '
   f'Medial kenardaki dacryon ve maksillofrontale noktalarının toplam farka birlikte katkısı %{v(LMF[LMF.nokta.str[:2].isin(["d-","mf"])].yuzde_toplam.sum(),1)} düzeyindedir. ' + cap(liste(nad(a) for a in ns.nokta)) + ' noktalarında cinsiyet farkı anlamlı değildir; diğer on noktada fark permütasyon testinde anlamlıdır (q<0,05).')
-SK('lmfark', 'sekil_landmark_fark.png', 'Landmark başına erkek ve kadın ortalama konumları arasındaki Procrustes uzaklığı. Siyah sütun q<0,05, gri sütun anlamlı değil (ö.d.); 10 000 permütasyon, Benjamini–Hochberg düzeltmesi.')
+SK('lmfark', 'sekil_landmark_fark.png', 'Landmark başına erkek ve kadın ortalama konumları arasındaki Procrustes uzaklığı. Koyu mavi sütunlarda fark anlamlı (q<0,05), açık turuncu sütunlarda anlamlı değildir (ö.d.); 10 000 permütasyon, Benjamini–Hochberg düzeltmesi.')
 Hd('4.9.5. Landmarklar Arası Mesafe Matrisi', 3)
 ok = EDM[EDM.oran_q < 0.05]; eb = EDM.sort_values('d', ascending=False).iloc[0]; kb = EDM.sort_values('oran_d').iloc[0]
 P(f'12 landmark arasındaki 66 doğrusal mesafeden {int((EDM.q < 0.05).sum())} tanesi erkeklerde anlamlı olarak büyüktür ({{S:edma}}). En büyük etki {nad(eb.a)} ile {nad(eb.b)} arasındaki mesafede bulunmuştur (d={v(eb.d)}). '
   f'Mesafeler centroid büyüklüğüne bölünerek büyüklüğün etkisi giderildiğinde {len(ok)} mesafede fark sürmüştür; bu mesafelerden {int((ok.oran_d > 0).sum())} tanesi erkeklerde, {int((ok.oran_d < 0).sum())} tanesi kadınlarda oransal olarak büyüktür. '
   f'Kadınlarda oransal olarak büyük mesafeler superior kenar orta noktasını medial kenara bağlayan mesafelerde yoğunlaşmıştır (en büyük: {nad(kb.a)}–{nad(kb.b)}, d={v(kb.oran_d)}). Bu bulgu, kadın orbitasının büyüklüğüne göre daha yüksek ve daha yuvarlak olduğunu göstermektedir.')
-SK('edma', 'sekil_edma_matris.png', 'Landmarklar arası 66 mesafede cinsiyet etkisi (Cohen d). Alt üçgen ham mesafe (mm), üst üçgen centroid büyüklüğüne oranlanmış mesafe. Pozitif değer erkekte büyük; ° işaretli hücreler Benjamini–Hochberg düzeltmesi sonrası anlamlı değil.')
+SK('edma', 'sekil_edma_matris.png', 'Landmarklar arası 66 mesafede cinsiyet etkisi (Cohen d). Alt üçgen ham mesafe (mm), üst üçgen centroid büyüklüğüne oranlanmış mesafedir. Mavi hücreler mesafenin erkekte, turuncu hücreler kadında büyük olduğunu gösterir; renk koyulaştıkça etki büyür. ° işaretli hücreler Benjamini–Hochberg düzeltmesi sonrası anlamlı değildir.')
 Hd('4.9.6. Sağ–Sol Biçim Asimetrisi ve Temel Bileşen Yükleri', 3)
 P(f'Sol orbita konfigürasyonu aynalanarak sağ orbitayla çakıştırıldığında ortalama sağ–sol farkı (yönlü asimetri) {v(ASB.yonlu_asimetri,4)} Procrustes birimi bulunmuş ve permütasyon testinde anlamlıdır (p<0,001). '
   f'Yönlü asimetriye en çok frontomalare orbitale, dacryon ve orbitale noktaları katkıda bulunmuştur. Bireysel asimetri büyüklüğü erkeklerde (ortanca {v(ASB.bireysel_med_E,4)}) kadınlardan (ortanca {v(ASB.bireysel_med_K,4)}) büyüktür (Mann–Whitney U, p={pf(ASB.p_cins)}).')
@@ -321,7 +321,7 @@ P(f'Türk çalışmalarından alınan ölçütlerin toplam doğruluğu %{v(tr.to
 rows = [[r.kaynak, r['pop'], r.olcum, f'{v(r.K)} / {v(r.E)}', f'{v(r.bizim_K)} / {v(r.bizim_E)}', v(r.kesim), v(r.erkek_dogru, 1), v(r.kadin_dogru, 1), v(r.toplam, 1)] for _, r in LKD.iterrows()]
 TB('lit', f'Yayımlanmış ölçütlerin bu örneklemde doğruluğu (n={len(T)})', ['Kaynak', 'Popülasyon', 'Ölçüm', 'Kaynak K / E ort', 'Bu çalışma K / E ort', 'Kesim', 'Erkek %', 'Kadın %', 'Toplam %'], rows,
    'Can ve ark. (89) için yayımlanmış diskriminant fonksiyonları (D>0 erkek), diğerleri için kaynaktaki kadın ve erkek ortalamalarının orta noktası kullanılmıştır. Sigron ve ark. (100) iki orbitanın toplam hacmini bildirdiğinden değer ikiye bölünmüştür. K: kadın, E: erkek.', oran=[2.3, 1.5, 2.0, 1.5, 1.5, 1.1, 1.2, 1.2, 1.4])
-SK('lit', 'sekil_literatur_dogruluk.png', 'Yayımlanmış ölçütlerin bu örneklemde erkeklerde, kadınlarda ve toplamda doğruluğu. Noktalı çizgi şans düzeyi (%50), kesikli çizgi bu çalışmanın çok değişkenli diskriminant fonksiyonunun doğruluğudur.')
+SK('lit', 'sekil_literatur_dogruluk.png', 'Yayımlanmış ölçütlerin bu örneklemde doğruluğu. Mavi üçgen erkeklerde, turuncu daire kadınlarda, koyu mavi kare toplamda doğru sınıflama oranıdır. Mavi noktalı dikey çizgi şans düzeyi (%50), koyu mavi kesikli çizgi bu çalışmanın çok değişkenli diskriminant fonksiyonunun doğruluğudur (%80,9).')
 
 P(f'Farklı popülasyonlarda bilgisayarlı tomografiyle yapılan ve bu çalışmanın ölçüm tanımıyla uyumlu ya da kısmen uyumlu ölçüm bildiren yeni kaynaklardan türetilen {len(BTU)} kesim noktası da bu örnekleme uygulanmıştır ({{T:btyeni}}). '
   f'Doğruluk %{v(BTU.toplam.min(),1)}–%{v(BTU.toplam.max(),1)} arasında kalmıştır. En yüksek doğruluk Çin örnekleminden türetilen orbital hacim (%{v(BTU.sort_values("toplam").iloc[-1].toplam,1)}) ve biorbital genişlik kesimleriyle elde edilmiştir. '

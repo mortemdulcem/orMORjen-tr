@@ -10,7 +10,7 @@ for(const b of K){
  else if(b.t==='p'){ch.push(new Paragraph({alignment:AlignmentType.JUSTIFIED,indent:{firstLine:Math.round(1.25*CM)},spacing:{line:360,after:0},children:[run(b.x)]}));}
  else if(b.t==='tablo'){
   ch.push(new Paragraph({spacing:{before:240,after:60,line:240},keepNext:true,children:[run(b.baslik,{size:20})]}));
-  const n=b.bas.length; const w0=Math.round(TW*(n>6?0.24:0.30)); const wr=Math.floor((TW-w0)/(n-1)); const cw=[w0,...Array(n-1).fill(wr)];
+  const n=b.bas.length; const w0=Math.round(TW*(n>6?0.24:0.30)); const wr=Math.floor((TW-w0)/(n-1)); let cw=[w0,...Array(n-1).fill(wr)]; if(b.oran){const t=b.oran.reduce((a,c)=>a+c,0); cw=b.oran.map(r=>Math.floor(TW*r/t)); cw[0]+=TW-cw.reduce((a,c)=>a+c,0);}
   const bd={style:BorderStyle.SINGLE,size:4,color:'000000'}, no={style:BorderStyle.NONE,size:0,color:'FFFFFF'};
   const cell=(t,i,h,last)=>new TableCell({width:{size:cw[i],type:WidthType.DXA},margins:{top:30,bottom:30,left:60,right:60},
      borders:{top:h?bd:no,bottom:(h||last)?bd:no,left:no,right:no},

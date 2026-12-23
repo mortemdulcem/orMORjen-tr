@@ -72,7 +72,8 @@
 "100,0"
 ]
 ],
-"not": null
+"not": null,
+"oran": null
 },
 {
 "t": "h",
@@ -313,7 +314,8 @@
 "0,378"
 ]
 ],
-"not": "Ort: ortalama; SS: standart sapma; Ç1–Ç3: birinci ve üçüncü çeyrek."
+"not": "Ort: ortalama; SS: standart sapma; Ç1–Ç3: birinci ve üçüncü çeyrek.",
+"oran": null
 },
 {
 "t": "h",
@@ -486,7 +488,8 @@
 "1,00"
 ]
 ],
-"not": "İki taraflı ölçülen parametrelerde sağ ve sol ortalaması kullanılmıştır. Biorbital: ek–ek; interorbital: mf–mf."
+"not": "İki taraflı ölçülen parametrelerde sağ ve sol ortalaması kullanılmıştır. Biorbital: ek–ek; interorbital: mf–mf.",
+"oran": null
 },
 {
 "t": "h",
@@ -620,7 +623,8 @@
 "0,455"
 ]
 ],
-"not": "Bonferroni eşiği 0,0042. BH: Benjamini–Hochberg; GA: güven aralığı."
+"not": "Bonferroni eşiği 0,0042. BH: Benjamini–Hochberg; GA: güven aralığı.",
+"oran": null
 },
 {
 "t": "sekil",
@@ -720,7 +724,8 @@
 "Sağ büyük"
 ]
 ],
-"not": "Pozitif değer sağın, negatif değer solun büyük olduğunu gösterir. Bonferroni eşiği 0,05/7 = 0,0071."
+"not": "Pozitif değer sağın, negatif değer solun büyük olduğunu gösterir. Bonferroni eşiği 0,05/7 = 0,0071.",
+"oran": null
 },
 {
 "t": "sekil",
@@ -1028,7 +1033,8 @@
 "0,131"
 ]
 ],
-"not": "q: Benjamini–Hochberg düzeltilmiş p değeri. Normal dağılmayan parametrelerde Spearman sıra korelasyonu kullanılmıştır."
+"not": "q: Benjamini–Hochberg düzeltilmiş p değeri. Normal dağılmayan parametrelerde Spearman sıra korelasyonu kullanılmıştır.",
+"oran": null
 },
 {
 "t": "tablo",
@@ -1108,7 +1114,8 @@
 "0,047"
 ]
 ],
-"not": "Cinsiyet farkı erkek − kadın olarak verilmiştir."
+"not": "Cinsiyet farkı erkek − kadın olarak verilmiştir.",
+"oran": null
 },
 {
 "t": "sekil",
@@ -1557,7 +1564,8 @@
 "<0,001"
 ]
 ],
-"not": "Normal dağılan değişkenler ort ± SS, diğerleri ortanca (en küçük–en büyük). Pozitif d erkekte büyük değeri gösterir. Son sütun kalite uyarılı bireyler çıkarıldığında elde edilen düzeltilmiş p değeridir."
+"not": "Normal dağılan değişkenler ort ± SS, diğerleri ortanca (en küçük–en büyük). Pozitif d erkekte büyük değeri gösterir. Son sütun kalite uyarılı bireyler çıkarıldığında elde edilen düzeltilmiş p değeridir.",
+"oran": null
 },
 {
 "t": "sekil",
@@ -1908,7 +1916,8 @@
 "1,24"
 ]
 ],
-"not": "D = katsayı × ölçüm + sabit; D>0 erkek. Doğruluklar leave-one-out çapraz doğrulamayla hesaplanmıştır. EAA: eğri altında kalan alan."
+"not": "D = katsayı × ölçüm + sabit; D>0 erkek. Doğruluklar leave-one-out çapraz doğrulamayla hesaplanmıştır. EAA: eğri altında kalan alan.",
+"oran": null
 },
 {
 "t": "h",
@@ -1990,7 +1999,8 @@
 ""
 ]
 ],
-"not": "Grup merkezleri: erkek 0,907, kadın −0,903; kesim noktası 0,002. D = Σ(ham katsayı × ölçüm) + sabit; D > kesim noktası → erkek."
+"not": "Grup merkezleri: erkek 0,907, kadın −0,903; kesim noktası 0,002. D = Σ(ham katsayı × ölçüm) + sabit; D > kesim noktası → erkek.",
+"oran": null
 },
 {
 "t": "h",
@@ -2079,7 +2089,8 @@
 "1,008–1,373"
 ]
 ],
-"not": "SH: standart hata; OR: odds oranı."
+"not": "SH: standart hata; OR: odds oranı.",
+"oran": null
 },
 {
 "t": "tablo",
@@ -2136,7 +2147,8 @@
 "81,4"
 ]
 ],
-"not": null
+"not": null,
+"oran": null
 },
 {
 "t": "sekil",
@@ -2246,7 +2258,8 @@
 ""
 ]
 ],
-"not": "p değerleri 10 000 permütasyonla, doğruluklar leave-one-out çapraz doğrulamayla hesaplanmıştır."
+"not": "p değerleri 10 000 permütasyonla, doğruluklar leave-one-out çapraz doğrulamayla hesaplanmıştır.",
+"oran": null
 },
 {
 "t": "sekil",
@@ -2296,12 +2309,127 @@
 },
 {
 "t": "h",
-"x": "4.10. YAYIMLANMIŞ ÖLÇÜTLERİN BU ÖRNEKLEMDE DOĞRULUĞU",
+"x": "4.10. STANDART TANIMLI NOKTALARLA DUYARLILIK ANALİZİ",
 "l": 2
 },
 {
 "t": "p",
-"x": "Orbita ölçümleri için Türk ve diğer popülasyonlarda yayımlanmış kadın ve erkek ortalamaları ile diskriminant fonksiyonları bu çalışmanın aynı adlı ölçümlerine uygulanmıştır (Tablo 4.14, Şekil 4.15). Yayımlanmış fonksiyonu olan çalışmada (89) kaynakta bildirilen katsayılar, diğerlerinde kadın ve erkek ortalamalarının orta noktası kesim noktası olarak kullanılmıştır. Uygulanan 29 ölçütün 21 tanesi Türk, 8 tanesi diğer popülasyonlardan alınmıştır."
+"x": "Ana sonuçların standart kraniyometri kılavuzlarında tanımlı olmayan iki noktaya (superior kenar orta noktası ve orbita apeksi) ve orbitaya özgü olarak doğrulanmamış kenar kalınlığı ölçümüne bağlı olup olmadığı, analizler bu noktalardan türetilen ölçümler çıkarılarak yinelenerek sınanmıştır (Tablo 4.14). Model S1’de orbital yükseklik, orbital indeks, orbital derinlik, kenar kalınlıkları ve 12 noktalı centroid büyüklüğü aday havuzundan çıkarılmış, centroid büyüklüğü 10 standart noktadan yeniden hesaplanmıştır; Model S2’de bunlara ek olarak orbital hacim çıkarılmıştır."
+},
+{
+"t": "p",
+"x": "Model S1’de aşamalı diskriminant analizi 4 değişken seçmiş (Wilks λ=0,579) ve leave-one-out doğruluğu %80,9 (erkek %78,6, kadın %83,2) olarak ana modelle aynı bulunmuştur; lojistik regresyonun doğruluğu %81,2 olmuştur. Orbital hacim de çıkarıldığında (Model S2) doğruluk %74,0 düzeyine inmiştir. Superior kenar orta noktası çıkarılarak 10 standart noktayla yinelenen biçim analizinde cinsiyet ortalama biçimleri arasındaki Procrustes uzaklığı 0,0224 (permütasyon p<0,001), Goodall F 22,58, cinsiyetin açıkladığı biçim varyansı %5,46 ve temel bileşen skorlarıyla sınıflama doğruluğu %78,6 bulunmuştur."
+},
+{
+"t": "p",
+"x": "Önceden belirlenen ölçüte göre (doğrulukta en çok 3 puanlık düşüş ve anlamlılığın korunması) cinsiyet tahmini ve biçimdeki cinsiyet farkı, standart dışı noktalara ve kenar kalınlığı ölçümüne bağlı değildir. Orbital hacim çıkarıldığında doğruluğun 6,9 puan düşmesi, ayrımın önemli bir bölümünün orbital hacimden geldiğini göstermektedir."
+},
+{
+"t": "tablo",
+"k": "duy",
+"baslik": "Tablo 4.14. Standart tanımlı noktalarla sınırlı modellerde cinsiyet tahmini (leave-one-out doğruluk, %)",
+"bas": [
+"Model",
+"Yöntem",
+"Seçilen değişkenler / biçim istatistikleri",
+"Wilks λ",
+"Toplam",
+"Erkek",
+"Kadın"
+],
+"sat": [
+[
+"Ana model",
+"Aşamalı diskriminant",
+"Orbital hacim sol; orbital genişlik sol; superior kenar kalınlığı sol; inferior kenar kalınlığı sol; apertür alanı sol; orbital yükseklik sağ",
+"0,548",
+"80,9",
+"79,6",
+"82,2"
+],
+[
+"Ana model",
+"İleri aşamalı lojistik regresyon",
+"Orbital hacim sol; orbital genişlik sol; superior kenar kalınlığı sol; inferior kenar kalınlığı sol; apertür alanı sol; orbital yükseklik sağ; orbital derinlik sağ",
+"–",
+"81,4",
+"81,1",
+"81,7"
+],
+[
+"Model S1",
+"Aşamalı diskriminant",
+"Orbital hacim sol; orbital genişlik sol; apertür alanı sol; orbital genişlik sağ",
+"0,579",
+"80,9",
+"78,6",
+"83,2"
+],
+[
+"Model S1",
+"İleri aşamalı lojistik regresyon",
+"Orbital hacim sol; orbital genişlik sol; apertür alanı sol; orbital genişlik sağ",
+"–",
+"81,2",
+"79,6",
+"82,7"
+],
+[
+"Model S2",
+"Aşamalı diskriminant",
+"Orbital genişlik sol; interorbital mesafe, mf–mf; apertür alanı sol; apertür çevresi sol; centroid büyüklüğü (10 nokta)",
+"0,674",
+"74,0",
+"72,4",
+"75,6"
+],
+[
+"Model S2",
+"İleri aşamalı lojistik regresyon",
+"Orbital genişlik sol; interorbital mesafe, mf–mf; apertür alanı sol; interorbital mesafe, d–d; apertür çevresi sol",
+"–",
+"74,0",
+"73,0",
+"75,1"
+],
+[
+"Ana biçim modeli (12 nokta)",
+"PC1–PC10 üzerinde diskriminant",
+"Goodall F=23,39; Procrustes uzaklığı 0,0243 (p<0,001)",
+"–",
+"80,4",
+"80,1",
+"80,7"
+],
+[
+"Model G10 (10 nokta)",
+"PC1–PC10 üzerinde diskriminant",
+"Goodall F=22,58; Procrustes uzaklığı 0,0224 (p<0,001)",
+"–",
+"78,6",
+"80,1",
+"77,2"
+]
+],
+"not": "Model S1: superior kenar orta noktası, orbita apeksi ve kenar kalınlığına dayanan ölçümler çıkarılmıştır. Model S2: S1’e ek olarak orbital hacim çıkarılmıştır. Model G10: geometrik morfometrik analiz superior kenar orta noktası olmadan 10 standart noktayla yinelenmiştir. Biçim analizlerinde anlamlılık 10 000 permütasyonla sınanmıştır.",
+"oran": [
+1.7,
+1.8,
+5.2,
+1.2,
+1.3,
+1.2,
+1.2
+]
+},
+{
+"t": "h",
+"x": "4.11. YAYIMLANMIŞ ÖLÇÜTLERİN BU ÖRNEKLEMDE DOĞRULUĞU",
+"l": 2
+},
+{
+"t": "p",
+"x": "Orbita ölçümleri için Türk ve diğer popülasyonlarda yayımlanmış kadın ve erkek ortalamaları ile diskriminant fonksiyonları bu çalışmanın aynı adlı ölçümlerine uygulanmıştır (Tablo 4.15, Şekil 4.15). Yayımlanmış fonksiyonu olan çalışmada (89) kaynakta bildirilen katsayılar, diğerlerinde kadın ve erkek ortalamalarının orta noktası kesim noktası olarak kullanılmıştır. Uygulanan 29 ölçütün 21 tanesi Türk, 8 tanesi diğer popülasyonlardan alınmıştır."
 },
 {
 "t": "p",
@@ -2310,7 +2438,7 @@
 {
 "t": "tablo",
 "k": "lit",
-"baslik": "Tablo 4.14. Yayımlanmış ölçütlerin bu örneklemde doğruluğu (n=393)",
+"baslik": "Tablo 4.15. Yayımlanmış ölçütlerin bu örneklemde doğruluğu (n=393)",
 "bas": [
 "Kaynak",
 "Popülasyon",
@@ -2643,7 +2771,18 @@
 "38,9"
 ]
 ],
-"not": "Can ve ark. (89) için yayımlanmış diskriminant fonksiyonları (D>0 erkek), diğerleri için kaynaktaki kadın ve erkek ortalamalarının orta noktası kullanılmıştır. Sigron ve ark. (100) iki orbitanın toplam hacmini bildirdiğinden değer ikiye bölünmüştür. K: kadın, E: erkek."
+"not": "Can ve ark. (89) için yayımlanmış diskriminant fonksiyonları (D>0 erkek), diğerleri için kaynaktaki kadın ve erkek ortalamalarının orta noktası kullanılmıştır. Sigron ve ark. (100) iki orbitanın toplam hacmini bildirdiğinden değer ikiye bölünmüştür. K: kadın, E: erkek.",
+"oran": [
+2.3,
+1.5,
+2.0,
+1.5,
+1.5,
+1.1,
+1.2,
+1.2,
+1.4
+]
 },
 {
 "t": "sekil",

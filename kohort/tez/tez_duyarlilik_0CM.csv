@@ -1,0 +1,7 @@
+model,yontem,degiskenler,k,wilks,LOO,LOO_E,LOO_K
+Ana model (0CK),asamali LDA,"hacimK_sol, OW_sol, kal_sup_sol, kal_inf_sol, APalan_sol, OH_sag",6,0.548,80.9,79.6,82.2
+Ana model (0CK),ileri asamali LR,"hacimK_sol, OW_sol, kal_sup_sol, kal_inf_sol, APalan_sol, OH_sag, derinlik_sag",7,,81.4,81.1,81.7
+S1: ad hoc nokta ve kalinlik yok,asamali LDA,"hacimK_sol, OW_sol, APalan_sol, OW_sag",4,0.579,80.9,78.6,83.2
+S1: ad hoc nokta ve kalinlik yok,ileri asamali LR,"hacimK_sol, OW_sol, APalan_sol, OW_sag",4,,81.2,79.6,82.7
+S2: S1 + hacim yok,asamali LDA,"OW_sol, IOD_mf, APalan_sol, APcevre_sol, centroid10",5,0.674,74.0,72.4,75.6
+S2: S1 + hacim yok,ileri asamali LR,"OW_sol, IOD_mf, APalan_sol, IOD_d, APcevre_sol",5,,74.0,73.0,75.1

@@ -28,7 +28,7 @@ OL = ['OW', 'OH', 'derinlik', 'hacimK', 'OI', 'APalan', 'APcevre', 'kal_sup', 'k
 K = []
 P = lambda t: K.append({'t': 'p', 'x': t})
 Hd = lambda t, l=2: K.append({'t': 'h', 'x': t, 'l': l})
-def TB(k, baslik, bas, sat, not_=None): K.append({'t': 'tablo', 'k': k, 'baslik': baslik, 'bas': bas, 'sat': sat, 'not': not_})
+def TB(k, baslik, bas, sat, not_=None, oran=None): K.append({'t': 'tablo', 'k': k, 'baslik': baslik, 'bas': bas, 'sat': sat, 'not': not_, 'oran': oran})
 def SK(k, dosya, alt, gen=15.5): K.append({'t': 'sekil', 'k': k, 'dosya': dosya, 'alt': alt, 'gen': gen})
 
 T = pd.read_csv(B + 'kohort393_43parametre.csv')
@@ -242,7 +242,21 @@ SK('allo', 'sekil_allometri.png', 'Allometri: biçimin centroid büyüklüğüne
 SK('tps', 'sekil_ince_plaka_spline.png', 'PC1 ve PC2 boyunca ortalama biçimden ±3 standart sapmadaki uç biçimlere ince plaka spline deformasyon ızgarası (önden görünüm).')
 P(f'Kadın ve erkek orbitalarının biçimi Procrustes uzayında permütasyon testiyle anlamlı olarak farklı bulunduğundan (p<0,001) H₄ hipotezi desteklenmiştir.')
 
-Hd('4.10. YAYIMLANMIŞ ÖLÇÜTLERİN BU ÖRNEKLEMDE DOĞRULUĞU')
+Hd('4.10. STANDART TANIMLI NOKTALARLA DUYARLILIK ANALİZİ')
+DA = pd.read_csv(B + 'tez_duyarlilik_0CM.csv'); DG = pd.read_csv(B + 'tez_duyarlilik_0CM_bicim.csv')
+def kd(c): return 'centroid büyüklüğü (10 nokta)' if c == 'centroid10' else kisa(c)
+def sat_(r, ad_): return [ad_, 'Aşamalı diskriminant' if 'LDA' in r.yontem else 'İleri aşamalı lojistik regresyon', cap('; '.join(kd(c) for c in r.degiskenler.split(', '))), v(r.wilks, 3) if r.yontem.endswith('LDA') else '–', v(r.LOO, 1), v(r.LOO_E, 1), v(r.LOO_K, 1)]
+ADM = {'Ana model (0CK)': 'Ana model', 'S1: ad hoc nokta ve kalinlik yok': 'Model S1', 'S2: S1 + hacim yok': 'Model S2'}
+rows = [sat_(r, ADM[r.model]) for r in DA.itertuples()]
+for r, ad_ in zip(DG.itertuples(), ['Ana biçim modeli (12 nokta)', 'Model G10 (10 nokta)']):
+    rows.append([ad_, 'PC1–PC10 üzerinde diskriminant', f'Goodall F={v(r.goodall_F, 2)}; Procrustes uzaklığı {v(r.procrustes_uzaklik, 4)} (p<0,001)', '–', v(r.PC1_10_LDA_LOO, 1), v(r.LOO_E, 1), v(r.LOO_K, 1)])
+a, s1, s1r, s2 = DA.iloc[0], DA.iloc[2], DA.iloc[3], DA.iloc[4]; g12, g10 = DG.iloc[0], DG.iloc[1]
+P(f'Ana sonuçların standart kraniyometri kılavuzlarında tanımlı olmayan iki noktaya (superior kenar orta noktası ve orbita apeksi) ve orbitaya özgü olarak doğrulanmamış kenar kalınlığı ölçümüne bağlı olup olmadığı, analizler bu noktalardan türetilen ölçümler çıkarılarak yinelenerek sınanmıştır ({{T:duy}}). Model S1’de orbital yükseklik, orbital indeks, orbital derinlik, kenar kalınlıkları ve 12 noktalı centroid büyüklüğü aday havuzundan çıkarılmış, centroid büyüklüğü 10 standart noktadan yeniden hesaplanmıştır; Model S2’de bunlara ek olarak orbital hacim çıkarılmıştır.')
+P(f'Model S1’de aşamalı diskriminant analizi {int(s1.k)} değişken seçmiş (Wilks λ={v(s1.wilks, 3)}) ve leave-one-out doğruluğu %{v(s1.LOO, 1)} (erkek %{v(s1.LOO_E, 1)}, kadın %{v(s1.LOO_K, 1)}) olarak ana modelle aynı bulunmuştur; lojistik regresyonun doğruluğu %{v(s1r.LOO, 1)} olmuştur. Orbital hacim de çıkarıldığında (Model S2) doğruluk %{v(s2.LOO, 1)} düzeyine inmiştir. Superior kenar orta noktası çıkarılarak 10 standart noktayla yinelenen biçim analizinde cinsiyet ortalama biçimleri arasındaki Procrustes uzaklığı {v(g10.procrustes_uzaklik, 4)} (permütasyon p<0,001), Goodall F {v(g10.goodall_F, 2)}, cinsiyetin açıkladığı biçim varyansı %{v(g10.cinsiyet_varyans_yuzde, 2)} ve temel bileşen skorlarıyla sınıflama doğruluğu %{v(g10.PC1_10_LDA_LOO, 1)} bulunmuştur.')
+P(f'Önceden belirlenen ölçüte göre (doğrulukta en çok 3 puanlık düşüş ve anlamlılığın korunması) cinsiyet tahmini ve biçimdeki cinsiyet farkı, standart dışı noktalara ve kenar kalınlığı ölçümüne bağlı değildir. Orbital hacim çıkarıldığında doğruluğun {v(a.LOO - s2.LOO, 1)} puan düşmesi, ayrımın önemli bir bölümünün orbital hacimden geldiğini göstermektedir.')
+TB('duy', 'Standart tanımlı noktalarla sınırlı modellerde cinsiyet tahmini (leave-one-out doğruluk, %)', ['Model', 'Yöntem', 'Seçilen değişkenler / biçim istatistikleri', 'Wilks λ', 'Toplam', 'Erkek', 'Kadın'], rows,
+   'Model S1: superior kenar orta noktası, orbita apeksi ve kenar kalınlığına dayanan ölçümler çıkarılmıştır. Model S2: S1’e ek olarak orbital hacim çıkarılmıştır. Model G10: geometrik morfometrik analiz superior kenar orta noktası olmadan 10 standart noktayla yinelenmiştir. Biçim analizlerinde anlamlılık 10 000 permütasyonla sınanmıştır.', oran=[1.7, 1.8, 5.2, 1.2, 1.3, 1.2, 1.2])
+Hd('4.11. YAYIMLANMIŞ ÖLÇÜTLERİN BU ÖRNEKLEMDE DOĞRULUĞU')
 tr = LKD[LKD['pop'].str.startswith('Türkiye')]; yb = LKD[~LKD['pop'].str.startswith('Türkiye')]
 best = LKD.sort_values('toplam').iloc[-1]; worst = LKD.sort_values('toplam').iloc[0]; nE70 = int((LKD.erkek_dedigi > 70).sum())
 P(f'Orbita ölçümleri için Türk ve diğer popülasyonlarda yayımlanmış kadın ve erkek ortalamaları ile diskriminant fonksiyonları bu çalışmanın aynı adlı ölçümlerine uygulanmıştır ({{T:lit}}, {{S:lit}}). Yayımlanmış fonksiyonu olan çalışmada (89) kaynakta bildirilen katsayılar, '
@@ -252,7 +266,7 @@ P(f'Türk çalışmalarından alınan ölçütlerin toplam doğruluğu %{v(tr.to
   f'Kaynak çalışmanın kadın ve erkek ortalamaları bu örneklemin ortalamalarından küçük olduğunda sınıflama erkeğe, büyük olduğunda kadına kaymıştır. Hiçbir yayımlanmış ölçüt bu örneklemde aynı ölçümlerle elde edilen çok değişkenli fonksiyonun doğruluğuna (%{v(loos[0]["LOO"],1)}) ulaşmamıştır.')
 rows = [[r.kaynak, r['pop'], r.olcum, f'{v(r.K)} / {v(r.E)}', f'{v(r.bizim_K)} / {v(r.bizim_E)}', v(r.kesim), v(r.erkek_dogru, 1), v(r.kadin_dogru, 1), v(r.toplam, 1)] for _, r in LKD.iterrows()]
 TB('lit', f'Yayımlanmış ölçütlerin bu örneklemde doğruluğu (n={len(T)})', ['Kaynak', 'Popülasyon', 'Ölçüm', 'Kaynak K / E ort', 'Bu çalışma K / E ort', 'Kesim', 'Erkek %', 'Kadın %', 'Toplam %'], rows,
-   'Can ve ark. (89) için yayımlanmış diskriminant fonksiyonları (D>0 erkek), diğerleri için kaynaktaki kadın ve erkek ortalamalarının orta noktası kullanılmıştır. Sigron ve ark. (100) iki orbitanın toplam hacmini bildirdiğinden değer ikiye bölünmüştür. K: kadın, E: erkek.')
+   'Can ve ark. (89) için yayımlanmış diskriminant fonksiyonları (D>0 erkek), diğerleri için kaynaktaki kadın ve erkek ortalamalarının orta noktası kullanılmıştır. Sigron ve ark. (100) iki orbitanın toplam hacmini bildirdiğinden değer ikiye bölünmüştür. K: kadın, E: erkek.', oran=[2.3, 1.5, 2.0, 1.5, 1.5, 1.1, 1.2, 1.2, 1.4])
 SK('lit', 'sekil_literatur_dogruluk.png', 'Yayımlanmış ölçütlerin bu örneklemde erkeklerde, kadınlarda ve toplamda doğruluğu. Noktalı çizgi şans düzeyi (%50), kesikli çizgi bu çalışmanın çok değişkenli diskriminant fonksiyonunun doğruluğudur.')
 
 tn, sn = {}, {}

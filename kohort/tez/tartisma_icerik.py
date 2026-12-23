@@ -76,6 +76,17 @@ s2 = D0.iloc[4]; ana = D0.iloc[0]
 pq = int((PT.q < 0.05).sum()); pn = len(PT)
 ji_iod = PT[(PT.kaynak.str.startswith('Ji')) & (PT.olcum.str.startswith('İnterorbital'))]
 tr_er = PT[PT.kaynak.str.startswith('Erdem')]
+H0 = pd.read_csv('/home/claude/results/Ham_veri_400_denek.csv', encoding='utf-8-sig'); K0 = pd.read_csv(B + 'kohort393_43parametre.csv'); H0 = H0[H0.denek.isin(K0.denek)]
+H0['E'] = H0.cinsiyet.str.strip().str[0].str.upper() == 'E'
+hE, hK = H0[H0.E].hacimK_ort.mean(), H0[~H0.E].hacimK_ort.mean()
+md = open(B + 'tez_H2_cok_degiskenli.md', encoding='utf-8').read()
+kat = dict((a_, float(b_)) for a_, b_ in re.findall(r'(\w+) (-?[\d.]+)', re.search(r'Ham katsayılar: (.*?); sabit', md).group(1)))
+sab = float(re.search(r'sabit (-?[\d.]+)', md).group(1)); cE, cK = map(float, re.search(r'E (-?[\d.]+), K (-?[\d.]+)', md).groups()); kes = (cE + cK) / 2
+def Dx(row): return sum(kat[k_] * row[k_] for k_ in kat) + sab
+def post(Dv): return 1 / (1 + np.exp(-(cE - cK) * (Dv - kes)))
+mE = H0[H0.E][list(kat)].mean().round(2); mK = H0[~H0.E][list(kat)].mean().round(2)
+YDi = YD.set_index('grup')
+ADD = {'hacimK_sol': 'sol orbital hacim, cm³', 'OW_sol': 'sol orbital genişlik, mm', 'kal_sup_sol': 'sol superior kenar kalınlığı, mm', 'kal_inf_sol': 'sol inferior kenar kalınlığı, mm', 'APalan_sol': 'sol apertür alanı, mm²', 'OH_sag': 'sağ orbital yükseklik, mm'}
 
 # --- metin -------------------------------------------------------------------
 Hd('5. TARTIŞMA', 1)
@@ -109,7 +120,31 @@ P('Türk çalışmalarındaki bulgular cinsiyet farkının yönü ve büyüklü�
 P('Türk örnekleminde orbita biçiminin Procrustes temelli geometrik morfometri ya da Öklid uzaklık matrisi analiziyle cinsiyete göre incelendiği bir çalışmaya rastlanmamıştır. '
   'Bu çalışma, Türk popülasyonunda orbita ölçümlerini hacim, kenar kalınlığı ve asimetri indeksleriyle birlikte, aynı bireylerde landmark temelli biçim analiziyle bir arada değerlendirmektedir.')
 
-Hd('5.3. DİĞER POPÜLASYONLARLA KARŞILAŞTIRMA')
+Hd('5.3. ORBİTAL HACİM')
+P(f'Bu çalışmada cinsiyetler arasındaki en büyük fark orbital hacimde bulunmuş (Cohen d sağda {v(H1.loc["hacimK_sag","cohen_d"],2)}, solda {v(H1.loc["hacimK_sol","cohen_d"],2)}) ve tek değişkenli analizde en yüksek doğruluk sol orbital hacimle elde edilmiştir (%{v(U.loc["hacimK_sol","LOO_toplam"])}). '
+  f'İki tarafın ortalaması erkeklerde {v(hE,2)} cm³, kadınlarda {v(hK,2)} cm³ olup aradaki fark {v(hE-hK,2)} cm³’tür.')
+P('Erkek orbital hacminin kadınlardan büyük olduğu farklı popülasyonlarda tutarlı olarak gösterilmiştir. Ukrayna’dan 174 erişkinde otomatik segmentasyonla ölçülen hacim erkeklerde sağda 29,02, solda 28,95 mL, kadınlarda 25,48 ve 25,39 mL bulunmuş ve erkek orbitaları ortalama %14 daha büyük bildirilmiştir (21). '
+  'Tayvan’da 94 erişkinde konik ışınlı bilgisayarlı tomografiyle ölçülen hacim erkeklerde 25,67 ± 1,89 cm³, kadınlarda 22,21 ± 1,23 cm³ olarak bulunmuştur (31); İngiltere’de 100 erişkinde ise ortalama hacim erkeklerde 24,8 cm³, kadınlarda 21,6 cm³ olup fark 3,2 cm³’tür (53). '
+  'İsviçre’de 186 hastada iki orbitanın toplam hacmi kadınlarda 54 mL, erkeklerde 62 mL bulunmuştur (100). '
+  'Hacmin yaşla arttığını gösteren çalışmada da hacim her iki yaş grubunda erkeklerde anlamlı olarak büyüktür (56). '
+  'Buna karşılık Hindistan’da 49 bireyde konik ışınlı bilgisayarlı tomografiyle yapılan çalışmada hacimde cinsiyet farkı bulunmamıştır (97).')
+P(f'Bu çalışmada bulunan {v(hE-hK,2)} cm³’lük cinsiyet farkı bu çalışmalardaki 3–4 cm³’lük farklarla uyumludur (21,31,53). Mutlak hacim değerleri ise çalışmalar arasında farklıdır; '
+  'orbital hacim ölçümünde kullanılan araç ve yöntemlerin çalışmalar arasında farklılık gösterdiği (45) ve elle, yarı otomatik ve otomatik segmentasyon yöntemleriyle elde edilen hacimlerin birbirinden farklı olabildiği bildirilmiştir (119). '
+  'Bu nedenle başka çalışmalarda bildirilen mutlak hacim değerleri kesim noktası olarak kullanılmamalı; hacme dayalı cinsiyet tahmini aynı ön sınır tanımı ve aynı segmentasyon yöntemiyle elde edilen değerlerle yapılmalıdır. '
+  f'Bu çalışmada hacmin ön sınırı orbita kenarı konturundan kurulan yüzeyle tanımlanmış ve bu yüzeyin 1 mm önünde kalan vokseller çıkarılmıştır (bkz. 3.6); kırpılmamış hacimle elde edilen doğruluğun (%{v(U.loc["hacim_sol","LOO_toplam"])}) kırpılmış hacimle aynı düzeyde olması, sonucun bu tanıma bağlı olmadığını göstermektedir.')
+
+Hd('5.4. KENAR KALINLIĞI VE ORBİTAL İNDEKS')
+P(f'Bu çalışmada superior kenar kalınlığı kadınlarda erkeklerden büyük bulunmuştur (Cohen d sağda {v(H1.loc["kal_sup_sag","cohen_d"],2)}, solda {v(H1.loc["kal_sup_sol","cohen_d"],2)}); inferior, medial ve lateral kenar kalınlıklarında ise anlamlı cinsiyet farkı bulunmamıştır. '
+  'Kraniyal cinsiyet tahmininde görsel olarak değerlendirilen beş özellikten biri orbita kenarıdır (67). '
+  'Ancak bu çalışmada ölçülen kalınlık, kenarın görsel olarak değerlendirilen biçimini değil, ışın izleme yöntemiyle yüzey normali boyunca ölçülen kemik kalınlığını ifade etmektedir (bkz. 3.7.3); bu nedenle iki bulgu doğrudan karşılaştırılamaz. '
+  'Bilgisayarlı tomografide milimetre altı kalınlıkların tarayıcının nokta yayılım fonksiyonu nedeniyle olduğundan büyük ölçüldüğü bilinmektedir (22,124); bu çalışmadaki kalınlık değerleri bu nedenle mutlak kemik kalınlığı olarak değil, aynı yöntemle ölçülen bireyler arasında karşılaştırılabilir göreli değerler olarak yorumlanmalıdır. '
+  'Orbita kenar kalınlığını bilgisayarlı tomografiyle cinsiyete göre ölçen karşılaştırılabilir bir çalışma bulunamamıştır. '
+  'Superior kenar kalınlığı aşamalı diskriminant fonksiyonuna orbital hacim ve genişlikten sonra giren üçüncü değişken olmuş ve fonksiyona bağımsız bir katkı yapmıştır.')
+P(f'Orbital indeks kadınlarda erkeklerden büyük bulunmuştur (Cohen d sağda {v(H1.loc["OI_sag","cohen_d"],2)}, solda {v(H1.loc["OI_sol","cohen_d"],2)}); yani kadın orbitaları genişliklerine göre görece daha yüksektir. '
+  'Ganalı 350 bireyde orbital indeks kadınlarda büyük bulunmuş (94), 240 Türk erişkinde de orbital yükseklik kadınlarda büyük bulunmuştur (27). '
+  'Bu çalışmada orbital genişlikteki cinsiyet farkının yükseklikteki farktan belirgin olarak büyük olması, indeksin kadınlarda yüksek çıkmasını açıklamaktadır.')
+
+Hd('5.5. DİĞER POPÜLASYONLARLA KARŞILAŞTIRMA')
 P('Orbita boyutlarının ve biçiminin popülasyonlar arasında farklılık gösterdiği bilinmektedir. Asya, Afrika ve Avrupa örneklemlerinde orbita konturunun geometrik morfometriyle karşılaştırıldığı çalışmada bölgesel biçim farkları saptanmış; Asya örnekleminde orbita konturu uzun ve yuvarlak, Avrupa örnekleminde kareye yakın ve eğimli, Afrika örnekleminde ise daha kısa bulunmuştur ' + c('xing') + '. '
   'Bu çalışmada popülasyonlar, adli antropolojide güncel standartların önerdiği biçimde coğrafi köken ve popülasyon yakınlığı kavramıyla adlandırılmıştır ' + c('asb132') + '; soy kavramının sosyal ırkın yerine kullanılmasının eleştirildiği dikkate alınarak tarihsel ırk sınıflamaları kullanılmamıştır ' + c('ross') + '.')
 P(f'Bu çalışmanın ölçüm tanımıyla uyumlu ya da kısmen uyumlu ölçüm bildiren bilgisayarlı tomografi çalışmalarıyla yapılan {pn} karşılaştırmanın {pq} tanesinde Türk örneklemiyle kaynak örneklem arasında Benjamini–Hochberg düzeltmesi sonrası anlamlı fark bulunmuştur ({{T:pop}}, {{S:orman}}). '
@@ -121,7 +156,7 @@ P(f'Aynı ülkeden bildirilen değerlerle de anlamlı farklar bulunmuştur: Adan
   'Hırvatistan’ın iki bölgesi arasında da dört orbita ölçümünün anlamlı olarak farklı bulunması ' + c('kresic') + ', popülasyon içi bölgesel farkların ve ölçüm yöntemindeki farklılıkların aynı ülkeden elde edilen standartları bile etkileyebileceğini göstermektedir. '
   'Bu nedenle {T:pop}’deki farklar yalnız popülasyon farkı olarak değil, landmark tanımı, görüntüleme yöntemi ve örneklem yaş yapısındaki farklılıkların birlikte etkisi olarak yorumlanmalıdır.')
 
-Hd('5.4. YAYIMLANMIŞ ÖLÇÜTLERİN BAŞKA POPÜLASYONA AKTARILMASI')
+Hd('5.6. YAYIMLANMIŞ ÖLÇÜTLERİN BAŞKA POPÜLASYONA AKTARILMASI')
 P(f'Türk ve diğer popülasyonlarda yayımlanmış {len(lit_all)} kesim noktası ve diskriminant fonksiyonu bu çalışmanın örneklemine uygulandığında doğruluk %{v(lit_all.min())}–{v(lit_all.max())} arasında kalmış ve hiçbiri bu örneklemde kurulan çok değişkenli fonksiyonun doğruluğuna ulaşmamıştır. '
   f'Bu ölçütlerin {nE70} tanesinde bireylerin %70’inden fazlası erkek, {nK70} tanesinde %70’inden fazlası kadın olarak sınıflanmıştır. ')
 P('Başka popülasyonlardan türetilen standartların uygulandığı çalışmalar benzer sonuçlar bildirmiştir. Güncel Avustralya örnekleminde 771 bilgisayarlı tomografide beş kraniyal yöntemin 35 modeli sınandığında doğruluk ortalama %21,2 azalmış, ortalama cinsiyet yanlılığı %29,6’ya ulaşmış ve kadınlar aşırı oranda yanlış sınıflanmıştır ' + c('swift') + '. '
@@ -129,7 +164,7 @@ P('Başka popülasyonlardan türetilen standartların uygulandığı çalışmal
   'Çek örneklemine başka popülasyonların tibia fonksiyonları uygulandığında doğruluk %53,6–69,7’ye düşmüş ve yazarlar bunu büyük olasılıkla seküler değişime bağlamıştır ' + c('koterova') + '. '
   'Bu çalışmanın bulguları, orbita ölçümleriyle cinsiyet tahmininde de popülasyona özgü ve güncel standartların gerekli olduğunu göstermektedir. Başka bir popülasyondan alınan bir kesim noktasının uygulanması, sınıflamayı kaynak örneklemin ortalamasının bu örneklemin ortalamasından küçük ya da büyük olmasına göre tek bir cinsiyete kaydırmaktadır.')
 
-Hd('5.5. BİÇİM VE BÜYÜKLÜK')
+Hd('5.7. BİÇİM VE BÜYÜKLÜK')
 P(f'Geometrik morfometrik analizde kadın ve erkek ortalama orbita biçimleri arasındaki fark anlamlı bulunmuş (Procrustes uzaklığı {v(H4.procrustes_uzakligi,4)}, Goodall F {v(H4.Goodall_F,2)}, permütasyon p<0,001), ancak cinsiyet biçim varyansının yalnız %{v(H4.R2_cinsiyet*100)}’ini açıklamıştır. '
   f'Öklid uzaklık matrisi analizinde 66 landmark mesafesinin {ed_ham} tanesi ham değer olarak cinsiyete göre farklıyken, mesafeler centroid büyüklüğüne oranlandığında bu sayı {ed_oran}’ye inmiştir. '
   'Bu bulgu, orbital cinsiyet farkının büyük bölümünün büyüklükten, daha küçük bir bölümünün biçimden kaynaklandığını göstermektedir.')
@@ -141,7 +176,7 @@ P(f'Landmark düzeyindeki analizde cinsiyet farkı medial orbita kenarındaki no
   'Literatürde orbita cinsiyet farkının landmark düzeyinde hangi bölgede yoğunlaştığını gösteren karşılaştırılabilir bir veri bulunamamıştır. '
   'İnterorbital mesafenin erkeklerde büyük olduğunu gösteren çalışmalar ' + c('erdem23', 'kaplanoglu', 'balaban') + ' bu bulguyla aynı yöndedir.')
 
-Hd('5.6. ASİMETRİ')
+Hd('5.8. ASİMETRİ')
 P(f'Bu çalışmada orbita biçiminde anlamlı yönlü asimetri bulunmuş (yönlü asimetri büyüklüğü {v(AS.yonlu_asimetri,4)}, permütasyon p<0,001) ve bireysel asimetri erkeklerde kadınlardan büyük bulunmuştur (p={v(AS.p_cins,3)}). '
   'Geometrik morfometride yönlü asimetri bütün bireylerde aynı tarafa doğru olan sistematik farkı, bireysel ya da dalgalı asimetri ise bireylerin bu ortalamadan sapmasını ifade eder ' + c('klmc', 'klbm', 'klingenberg15') + '.')
 P('Orbitada taraf farkının yönü çalışmalar arasında tutarlı değildir. Ankara’da 280 bireyde sağ orbita soldan geniş bulunmuş ' + c('kaplanoglu') + ', Bosna-Hersek’te de sağ orbitanın daha geniş olduğu ve orbital hacmin simetrik olduğu bildirilmiştir ' + c('balaban') + '. '
@@ -149,7 +184,7 @@ P('Orbitada taraf farkının yönü çalışmalar arasında tutarlı değildir. 
   'Bu çalışmanın yönlü asimetri bulgusu, orbitada taraf farkı bildiren çalışmalarla uyumludur; ancak asimetrinin yönünün popülasyona ve ölçüm yöntemine göre değiştiği görülmektedir. '
   'Erişkin insan orbitasında bireysel asimetrinin cinsiyete göre farkını inceleyen karşılaştırılabilir bir çalışma bulunamamıştır.')
 
-Hd('5.7. YAŞIN ETKİSİ')
+Hd('5.9. YAŞIN ETKİSİ')
 hk, kl = YK.loc['hacimK_sol'], (YK.loc['kal_lat_sol'] if 'kal_lat_sol' in YK.index else None)
 P(f'Bu çalışmada orbital hacim yaşla zayıf ancak anlamlı bir pozitif ilişki göstermiştir (sol orbita r={v(hk.r,2)}). '
   'Üç boyutlu bilgisayarlı tomografi çalışmalarında orbital apertür genişliği ve alanının her iki cinsiyette yaşla arttığı, süperior kenarın medialde, inferior kenarın ise kadınlarda lateralde, erkeklerde tüm uzunluğu boyunca geri çekildiği gösterilmiştir ' + c('kahn') + '. '
@@ -158,10 +193,20 @@ P(f'Bu çalışmada orbital hacim yaşla zayıf ancak anlamlı bir pozitif iliş
 P('Buna karşılık Ankara’da 280 bireyde orbita parametreleriyle yaş arasında ilişki bulunmamıştır ' + c('kaplanoglu') + '; bu çalışmada 2 mm kesit kalınlığı kullanılmış ve orbital hacim ölçülmemiştir. '
   '240 Türk erişkinde ise yaş arttıkça orbital oranların azaldığı bildirilmiştir ' + c('erdem25') + '. '
   f'Bu çalışmada lateral kenar kalınlığı yaşla orta düzeyde (sol r={v(YK.loc["kal_lat_sol","r"],2)}), superior kenar kalınlığı ise zayıf düzeyde (sol r={v(YK.loc["kal_sup_sol","r"],2)}) azalmıştır; orbita kenar kalınlığının yaşla değişimini doğrudan ölçen karşılaştırılabilir bir çalışma bulunamamıştır.')
+P(f'18–24 yaş grubunda diskriminant fonksiyonunun doğruluğu kadınlarda %{v(YDi.loc["18–24","dogru_K"])}, erkeklerde %{v(YDi.loc["18–24","dogru_E"])} olmuştur; bu grupta erkeklerin bir bölümü kadın olarak sınıflanmıştır. '
+  f'Ancak bu grup {int(YDi.loc["18–24","n"])} bireyle en küçük gruptur ve gruplar arasındaki doğruluk farkı anlamlı değildir. '
+  'Bu yaş grubundaki erkek doğruluğunun daha geniş bir örneklemde ayrıca sınanması gerekir.')
 P(f'Cinsiyet ile yaş grubu arasında hiçbir parametrede düzeltme sonrası anlamlı etkileşim bulunmamış ve diskriminant fonksiyonunun doğruluğu yaş gruplarında %{v(YD.dogru_top.min())}–{v(YD.dogru_top.max())} arasında kalmıştır. '
   'Bu bulgu, yaşla ilişkili değişikliklerin her iki cinsiyette görüldüğünü bildiren çalışmalarla uyumludur ' + c('kahn', 'shaw') + '; fonksiyonun doğruluğu 18–65 yaş aralığında yaş grubuna göre anlamlı farklılık göstermemiştir.')
 
-Hd('5.8. ADLİ UYGULAMA AÇISINDAN DEĞERLENDİRME')
+Hd('5.10. STANDART TANIMLI NOKTALARLA DUYARLILIK')
+P('Bu çalışmada kullanılan noktalardan superior kenar orta noktası ve orbita apeksi standart kraniyometri kılavuzlarında tanımlı değildir; kenar kalınlığı ölçümü de orbitaya özgü olarak doğrulanmamıştır. '
+  f'Bu nedenle analizler, bu noktalardan türetilen ölçümler çıkarılarak, analizden önce belirlenen bir ölçütle yinelenmiştir. Bu ölçümler çıkarıldığında diskriminant fonksiyonunun doğruluğu %{v(D0.iloc[2].LOO)} olmuş ve ana modelle aynı kalmıştır; '
+  'superior kenar orta noktası olmadan 10 standart noktayla yinelenen biçim analizinde de cinsiyet farkı anlamlı kalmıştır. '
+  f'Orbital hacim de çıkarıldığında doğruluk %{v(s2.LOO)}’a düşmüştür. Bu bulgular, sonuçların standart dışı noktalara bağlı olmadığını, ayrımın önemli bölümünün ise orbital hacimden geldiğini göstermektedir. '
+  'Standart kraniyometrik noktalar kullanılarak yapılan çalışmalarla karşılaştırma yapılırken bu model esas alınabilir.')
+
+Hd('5.11. ADLİ UYGULAMA AÇISINDAN DEĞERLENDİRME')
 P('Adli bilimlerde bir yöntemin bilinen ya da beklenen hata oranının belirlenmesi ve bildirilmesi, bilimsel kanıtın kabul edilebilirliğinde temel ölçütlerden biridir ' + c('daubert', 'christensen') + '. '
   'Kraniyal özelliklerin değerlendirildiği çalışmada gözlemci içi hatası %10 ve altında, doğruluğu %80 ve üzerinde olan özellikler yüksek nitelikli olarak tanımlanmıştır ' + c('williams') + '. '
   'Ancak Daubert kararının belirli bir asgari doğruluk oranı öngörmediği ve adli antropoloji yayınlarında bu kararın böyle bir eşik gerektiriyormuş gibi yorumlandığı vurgulanmıştır ' + c('lesciotto') + '. '
@@ -174,6 +219,17 @@ P(f'Bu çalışmada lojistik regresyon ve diskriminant analizi neredeyse aynı d
   'Humerus ölçümlerinde iki yöntemin leave-one-out doğruluklarının çok yakın olduğu gösterilmiş, ancak lojistik regresyonun olasılık vermesi ve katı ikili sınıflamadan kaçınması nedeniyle tercih edilmesi önerilmiştir ' + c('bartholdy') + '. '
   '497 bireyde kulak ölçümleriyle yapılan çalışmada da iki yöntem eşdeğer bulunmuştur (%76,3 ve %76,2) ' + c('rani') + '. '
   f'Bu çalışmada Box M sınamasında kovaryans matrislerinin homojen olmaması diskriminant analizinin bir varsayımının karşılanmadığını göstermektedir; bu varsayımı gerektirmeyen lojistik regresyonun aynı doğruluğu vermesi (%{v(br.dogru_LOO)}) ve Hosmer–Lemeshow sınamasıyla veriye uyumlu bulunması, sonucun bu varsayıma bağlı olmadığını göstermektedir.')
+
+P('Fonksiyonun bilinmeyen bir olguya uygulanması şu adımlarla yapılır. Önce olgunun bilgisayarlı tomografisinde bu çalışmadaki tanımlarla altı ölçüm alınır: sol orbital hacim, sol orbital genişlik, sol superior ve inferior kenar kalınlıkları, sol apertür alanı ve sağ orbital yükseklik. '
+  'Ardından diskriminant skoru D = ' + ' + '.join(f'({v(kat[k_],4)} × {ADD[k_]})' for k_ in kat) + f' + ({v(sab,4)}) formülüyle hesaplanır ve kesim noktasıyla ({v(kes,3)}) karşılaştırılır; D bu değerden büyükse olgu erkek, küçükse kadın olarak sınıflanır. '
+  f'Örneğin ölçümleri bu çalışmadaki erkek ortalamalarına eşit bir olguda D={v(Dx(mE),2)} ve erkek olma olasılığı {v(post(Dx(mE)),3)}, kadın ortalamalarına eşit bir olguda ise D={v(Dx(mK),2)} ve erkek olma olasılığı {v(post(Dx(mK)),3)}’tür. '
+  'Ortalama değerlerdeki bir olguda bile olasılığın 0,95 eşiğine ulaşmaması, orbita fonksiyonunun tek başına kesin karar için değil, olasılığın bildirildiği destekleyici bir bulgu olarak kullanılması gerektiğini göstermektedir.')
+
+Hd('5.12. HİPOTEZLERİN DEĞERLENDİRİLMESİ')
+P(f'H₁ hipotezi (doğrusal ölçümler, hacim ve kenar kalınlığının cinsiyetler arasında farklılık gösterdiği) büyük ölçüde desteklenmiştir: karşılaştırılan {len(H1)} değişkenin {int((H1.p_BH<0.05).sum())} tanesinde Benjamini–Hochberg düzeltmesi sonrası anlamlı fark bulunmuştur. '
+  'İnferior, medial ve lateral kenar kalınlıkları ile asimetri indekslerinin çoğunda fark bulunmamış; superior kenar kalınlığı ve orbital indeks ise kadınlarda büyük bulunmuştur.')
+P(f'H₂ hipotezi (orbital parametrelerin birleşiminin cinsiyeti şans düzeyinin anlamlı olarak üzerinde doğrulukla sınıflandırdığı) desteklenmiştir: diskriminant fonksiyonu %{v(bl.dogru_LOO)}, lojistik regresyon %{v(br.dogru_LOO)} doğruluk vermiş ve her iki model şans düzeyinin anlamlı olarak üzerinde bulunmuştur.')
+P(f'H₄ hipotezi (orbita biçiminin Procrustes uzayında cinsiyetler arasında farklılık gösterdiği) desteklenmiştir: ortalama biçimler arasındaki fark permütasyon testiyle anlamlı bulunmuş, büyüklük modelde tutulduğunda da anlamlı kalmış ve biçim skorlarıyla %{v(H4.LDA_PC10_LOO)} doğruluk elde edilmiştir.')
 
 # --- tablo ve şekil -----------------------------------------------------------
 yer_ad = {'Türkiye (Adana)': 'Türkiye', 'Çin': 'Çin', 'Gana': 'Gana', 'Güney Afrika (Siyah)': 'Güney Afrika, Sahra altı kökenli', 'Güney Afrika (Beyaz)': 'Güney Afrika, Avrupa kökenli'}
@@ -192,7 +248,7 @@ SK('orman', 'sekil_populasyon_orman.png', 'Bu çalışmanın ortalamaları ile d
    'Pozitif değer Türk örnekleminde büyük, negatif değer kaynak örneklemde büyük. Mavi dolu daireler erkekleri, turuncu boş daireler kadınları gösterir; gri dikey çizgi farkın sıfır olduğu düzeydir. †: ölçüm tanımı kısmen uyumlu.')
 
 _tb = [b for b in K if b['t'] in ('tablo', 'sekil')]; K = [b for b in K if b['t'] not in ('tablo', 'sekil')]
-_i = next(i for i, b in enumerate(K) if b['t'] == 'h' and b['x'].startswith('5.4.')); K = K[:_i] + _tb + K[_i:]
+_i = next(i for i, b in enumerate(K) if b['t'] == 'h' and b['x'].startswith('5.6.')); K = K[:_i] + _tb + K[_i:]
 # --- numaralama ---------------------------------------------------------------
 tn, sn = {}, {}
 for b in K:

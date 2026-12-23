@@ -27,16 +27,312 @@
 },
 {
 "t": "h",
-"x": "5.2. TÜRK POPÜLASYONUNDAKİ ÇALIŞMALARLA KARŞILAŞTIRMA",
+"x": "5.2. ÖRNEKLEM VE GÖRÜNTÜLEME PROTOKOLÜNÜN LİTERATÜRLE KARŞILAŞTIRILMASI",
 "l": 2
 },
 {
 "t": "p",
-"x": "Türk popülasyonunda orbita ölçümleriyle yapılan cinsiyet tahmini çalışmaları doğrusal ölçümler ve diskriminant ya da lojistik regresyon analizleriyle sınırlı kalmıştır. 21–50 yaş arası 600 Türk erişkinin bilgisayarlı tomografisinde orbital genişlik, orbital yükseklik, biorbital ve interoküler genişlik ölçülerek diskriminant analiziyle %73 doğruluk elde edilmiş ve yazarlar orbita ölçümlerinin adli değerini sınırlı bulmuştur (29). 13–86 yaş arası 112 bireyin üç boyutlu bilgisayarlı tomografi anjiyografisinde en iyi tek değişken erkekler için sol orbital genişlik (%71,7), kadınlar için sol orbital yükseklik (%69,2) olmuş; sol genişlik ve yüksekliğin birlikte kullanıldığı model erkeklerde %80,0, kadınlarda %69,2 doğruluk vermiştir (170). Bursa’da 414 bireyde 3D Slicer ile yapılan çalışmada aşamalı lojistik regresyonla %78,3 doğruluk bildirilmiştir (52). Bu çalışmanın %80,9–81,4 düzeyindeki doğruluğu, Türk popülasyonunda yalnız orbita ölçümleriyle bildirilen değerlerin üzerindedir."
+"x": "Bu çalışmanın örneklemi, 18–65 yaş arasındaki 196 erkek ve 197 kadından oluşmaktadır. Orbita ölçümleriyle cinsiyet tahmini yapan bilgisayarlı tomografi çalışmalarında örneklem büyüklüğü ve yaş aralığı geniş bir dağılım göstermektedir (Tablo 5.1). Türk popülasyonunda en büyük örneklem 21–50 yaş arasındaki 600 bireyle Meral ve arkadaşlarına aittir (29); Bursa’da 23–65 yaş arasındaki 414 birey (52), Ankara’da 280 birey (170) ve İzmir’de 18–45 yaş arasındaki 400 birey (75) incelenmiştir. Bazı Türk çalışmalarında yaş aralığı geniştir: Konya’da 3 ay ile 90 yaş arasındaki 200 bireyi kapsayan çalışmanın örnekleminde çocuklar da yer almaktadır (20), İzmir’deki bilgisayarlı tomografi anjiyografisi çalışmasında ise 13–86 yaş arasındaki bireyler incelenmiştir (171). Bu çalışmada yaş aralığı 18–65 yıl ile sınırlandırılmış; 18 yaşından küçük ve 65 yaşından büyük bireyler örnekleme alınmamıştır."
 },
 {
 "t": "p",
-"x": "Türk çalışmalarındaki bulgular cinsiyet farkının yönü ve büyüklüğü bakımından tümüyle tutarlı değildir. Adana’da 126 bireyde 3D Slicer ile oluşturulan modellerde orbitanın transvers çapı erkeklerde büyük bulunurken vertikal çap cinsiyete göre farklı bulunmamış (51); 240 bireyde yapılan başka bir çalışmada orbital genişlik erkeklerde, orbital yükseklik ise kadınlarda büyük bulunmuştur (27). Ankara’da 280 bireyde ise hem orbital genişlik hem de orbital yükseklik erkeklerde büyük bulunmuştur (171). Bu çalışmada orbital yükseklik erkeklerde anlamlı olarak büyük bulunmuş, ancak etki büyüklüğü (Cohen d sağda 0,50, solda 0,39) orbital genişliğe (sol 1,25) ve orbital hacme (sol 1,54) göre küçük kalmıştır. Orbital yüksekliğin cinsiyet ayrımındaki zayıflığı meta-analizde (166), Batı Avustralya örnekleminde (169) ve Bosna-Hersek’te 77 bireyde yapılan bilgisayarlı tomografi çalışmasında da gösterilmiştir (172). Çalışmalar arasındaki bu farklılıklar, yükseklik ölçümünün uç noktalarının tanımındaki farklılıkla ilişkili olabilir; orbital bölge ölçümlerinin tekrarlanabilirliğinin düşük olduğu ve tanımlarının netleştirilmesi gerektiği bildirilmiştir (112,173)."
+"x": "Görüntüleme protokolleri de çalışmalar arasında farklıdır. Türk çalışmalarında kesit kalınlığı Adana’da 0,5 mm (51), Konya’da 0,625 mm (101), Ankara’da 2 mm (170), İstanbul’da 3 mm’dir (92); son çalışmada orbita hacmi segmentasyonla değil elipsoid formülüyle hesaplanmıştır (92). Hırvatistan’da kesit kalınlığı 1 mm’nin altında tutulmuş (90), Bosna’daki geometrik morfometri çalışmasında ise bilgisayarlı tomografi yerine kuru kafataslarının yapılandırılmış ışıkla taranmasından elde edilen modeller kullanılmıştır (24). Çok kesitli bilgisayarlı tomografi çalışmalarının çoğunda uygun teknik parametrelerin yayımlanmadığı, bunun tekrarlanabilirliği azalttığı ve çalışmalar arası karşılaştırmayı sınırladığı belirtilmiştir (107). Bu çalışmada tüm olgular aynı kesit kalınlığı (1,25 mm) ve aynı rekonstrüksiyon kerneliyle incelenmiş, görüntüleme parametreleri Gereç ve Yöntem bölümünde ayrıntılı olarak verilmiştir."
+},
+{
+"t": "tablo",
+"k": "litcal",
+"baslik": "Tablo 5.1. Orbita ölçümleriyle cinsiyet farkını inceleyen bilgisayarlı tomografi ve üç boyutlu model çalışmalarının özellikleri",
+"bas": [
+"Çalışma",
+"Popülasyon",
+"n (E/K)",
+"Yaş (yıl)",
+"Görüntüleme",
+"Cinsiyet tahmini doğruluğu"
+],
+"sat": [
+[
+"Bu çalışma",
+"Türkiye (Ankara)",
+"393 (196/197)",
+"18–65",
+"ÇKBT, 1,25 mm; 3D Slicer",
+"ADA %80,9; LR %81,4 (LOO)"
+],
+[
+"Meral ve ark. (29)",
+"Türkiye",
+"600 (300/300)",
+"21–50",
+"BT",
+"ADA %73"
+],
+[
+"Kocaman Aslantürk (52)",
+"Türkiye (Bursa)",
+"414 (198/216)",
+"23–65",
+"ÇKBT; 3D Slicer",
+"LR %78,3"
+],
+[
+"Dursun Kalkan ve ark. (28)",
+"Türkiye",
+"200 (100/100)",
+"20–75",
+"ÇKBT, 0,5–0,625 mm",
+"QDA %86 (7 kraniyal ölçüm)"
+],
+[
+"Ekizoglu ve ark. (75)",
+"Türkiye (İzmir)",
+"400",
+"18–45",
+"Kraniyal BT",
+"LR %87,0–87,5 (4 kraniyal ölçüm)"
+],
+[
+"Kaya ve ark. (171)",
+"Türkiye (İzmir)",
+"112 (60/52)",
+"13–86",
+"3B BT anjiyografi, 0,6 mm",
+"E %80,0; K %69,2"
+],
+[
+"Erdem ve ark. (51)",
+"Türkiye (Adana)",
+"126 (56/70)",
+"18–85",
+"ÇKBT, 0,5 mm; 3D Slicer",
+"–"
+],
+[
+"Erdem (27)",
+"Türkiye (Adana)",
+"240 (120/120)",
+"Erişkin",
+"ÇKBT, 3B model",
+"–"
+],
+[
+"Kaplanoglu ve ark. (170)",
+"Türkiye (Ankara)",
+"280",
+"≥20",
+"3B BT, 2 mm",
+"–"
+],
+[
+"Pirinç ve ark. (20)",
+"Türkiye (Konya)",
+"200 (94/106)",
+"3 ay–90",
+"ÇKBT, 0,625 mm kolimasyon",
+"–"
+],
+[
+"Otu ve ark. (30)",
+"Türkiye (İstanbul)",
+"150 (75/75)",
+"≥20",
+"3B BT",
+"–"
+],
+[
+"Ozdikici ve ark. (92)",
+"Türkiye (İstanbul)",
+"302 (158/144)",
+"20–76",
+"BT, 3 mm",
+"–"
+],
+[
+"Krešić ve ark. (90)",
+"Hırvatistan",
+"414 (214/200)",
+"Erişkin",
+"ÇKBT, <1 mm",
+"ADA %73,45"
+],
+[
+"Scarlat ve Curca (167)",
+"Romanya",
+"163 (78/85)",
+"Erişkin",
+"BT; 10 landmark",
+"%76,7 (biçim + büyüklük, LOO)"
+],
+[
+"Ajanović ve ark. (24)",
+"Bosna",
+"211 kafatası (139/72)",
+"Erişkin",
+"Kuru kafatası, 3B tarama",
+"E %86,33; K %88,89 (biçim)"
+],
+[
+"Balaban Djurević ve ark. (172)",
+"Bosna-Hersek",
+"77 (51/26)",
+"24–86",
+"ÇKBT (64 kesit)",
+"–"
+],
+[
+"Graillon ve ark. (95)",
+"Fransa",
+"75 (33/42)",
+"–",
+"3B orbita modeli",
+"%77,3"
+],
+[
+"Kontio ve ark. (21)",
+"Ukrayna",
+"174 (91/83)",
+"18–74",
+"BT, 0,68 mm; otomatik",
+"–"
+],
+[
+"Triantafyllou ve ark. (81)",
+"Yunanistan",
+"92 kafatası (35/57)",
+"Bilinmiyor",
+"Kuru kafatası",
+"Rastgele orman %68"
+],
+[
+"Packirisamy ve ark. (91)",
+"Suudi Arabistan",
+"456 (228/228)",
+"18–58",
+"3B BT",
+"ADA %92,1"
+],
+[
+"Adel ve ark. (173)",
+"Mısır",
+"150 (80/70)",
+"18–60",
+"ÇKBT",
+"ADA %80 (6 kraniyal ölçüm)"
+],
+[
+"Mustafa ve ark. (174)",
+"Ürdün",
+"500 (240/260)",
+"–",
+"BT",
+"%58,8"
+],
+[
+"Botwe ve ark. (94)",
+"Gana",
+"350 (183/167)",
+"18–93",
+"3B BT (640 kesit)",
+"–"
+]
+],
+"not": "ÇKBT: çok kesitli bilgisayarlı tomografi; ADA: diskriminant analizi; LR: lojistik regresyon; QDA: kuadratik diskriminant analizi; LOO: leave-one-out çapraz doğrulama. “–”: kaynakta sınıflama doğruluğu bildirilmemiş. Doğruluk değerleri kaynakların bildirdiği biçimde verilmiştir; çapraz doğrulama yapılıp yapılmadığı çalışmalar arasında farklıdır.",
+"oran": [
+2.6,
+1.6,
+1.4,
+0.9,
+2.0,
+2.2
+]
+},
+{
+"t": "h",
+"x": "5.3. YÖNTEMİN DEĞERLENDİRİLMESİ",
+"l": 2
+},
+{
+"t": "h",
+"x": "5.3.1. Bilgisayarlı Tomografi ve Sanal Antropoloji",
+"l": 3
+},
+{
+"t": "p",
+"x": "Sanal antropoloji, anatomik yapıların fiziksel olarak erişilemeyen iç kısımlarındaki bilgiyi görünür ve ölçülebilir kılan bir yaklaşım olarak tanımlanmıştır; gizli yapılar dahil tüm yapılara erişim, sanal nesnelerin kalıcı olarak saklanabilmesi, ölçümlerin doğruluğu ve tekrarlanabilirliği ile ileri morfometrik analiz için veri sağlaması bu yaklaşımın üstünlükleri olarak sayılmıştır (110). Sayısal görüntülerin kalıcılığı, yöntemlerin tekrarlanabilirliği ve verinin daha nesnel incelemeler için paylaşılabilmesi de sanal incelemenin üstünlükleri arasında gösterilmiştir (107). Bilgisayarlı tomografi temassız ve invaziv olmayan bir yöntem olduğundan kalıntıların paketten çıkarılmasını, temizlenmesini ya da maserasyonunu gerektirmez (111)."
+},
+{
+"t": "p",
+"x": "Avrupa ülkelerinin neredeyse tamamında adli antropolojik yöntemleri geliştirmek ve doğrulamak için çağdaş iskelet koleksiyonu bulunmadığı, yasal, etik ve pratik nedenlerin bu koleksiyonların oluşturulmasını engellediği belirtilmiştir (25). Aynı çalışmada hastalardan elde edilen anonim bilgisayarlı tomografi görüntülerinin bol olduğu ve büyük, temsil gücü yüksek bir sanal iskelet koleksiyonunun görece kısa sürede oluşturulabileceği vurgulanmış; farklı segmentasyon ve görüntüleme koşullarında pelvisin %97’den fazla noktasında noktadan noktaya uzaklık değişiminin 2 mm’nin altında kaldığı gösterilmiştir (25). Bu çalışma da hastane arşivindeki klinik bilgisayarlı tomografi görüntülerinden 393 bireylik çağdaş bir sanal referans örneklemi oluşturmuştur."
+},
+{
+"t": "p",
+"x": "Bilgisayarlı tomografi ölçümlerinin kuru kemik ölçümleriyle uyumu farklı çalışmalarda sınanmıştır. Kuru iskelet elemanlarından ve yumuşak dokulu ya da dokusuz bilgisayarlı tomografi görüntülerinden alınan osteometrik ölçümlerin genellikle 2 mm içinde uyumlu olduğu ve bilgisayarlı tomografi görüntülerinin osteometrik veri toplamak için kabul edilebilir bir kaynak olduğu bildirilmiştir (112). Aynı çalışmada kraniometrik değişkenlerde gözlemci içi teknik ölçüm hatası 0,46–0,77 mm bulunmuş, en yüksek hata oranları ise orbital yükseklik, orbital genişlik ve interorbital genişlikte görülmüştür (112). Kuru kemik ve çok kesitli bilgisayarlı tomografi görüntüleri üzerinde yapılan cinsiyet sınıflamalarının anlamlı farklılık göstermediği (175), bilgisayarlı tomografiden üretilen sanal modellerin kaynak kemiklere göre ortalama −0,4 ile 1,2 mm arasında fark gösterdiği bildirilmiştir (111). Buna karşılık klinik bilgisayarlı tomografi modellerinin optik tarayıcıyla elde edilen altın standart modellerden 0,64–0,88 mm büyük olduğunu ve segmentasyon ile landmark tanıma hatalarının toplamının önemli olabileceğini gösteren bir çalışma da bulunmaktadır (113). Bu nedenle bu çalışmanın ölçüm değerleri kuru kafatası ölçümleriyle doğrudan değil, bilgisayarlı tomografi ile yapılan çalışmalarla karşılaştırılmıştır."
+},
+{
+"t": "h",
+"x": "5.3.2. Görüntüleme Parametrelerinin Ölçümlere Etkisi",
+"l": 3
+},
+{
+"t": "p",
+"x": "Bilgisayarlı tomografide vokselin z boyutu kesit kalınlığına karşılık gelir; x ve y boyutları ise tarama alanına ve matris büyüklüğüne bağlıdır (103). İnce kesitler kısmi hacim çizgilenmelerini azaltır ve kesit içi çözünürlüğe denk, yüksek kaliteli üç boyutlu rekonstrüksiyonlar elde edilmesini sağlar (106). Kısmi hacim etkisinde iki farklı malzeme içeren bir voksel, bu malzemelerin katkı oranına göre ağırlıklandırılmış ara bir yoğunluk değeri alır (104). Kemik gibi kenarları ve küçük ayrıntıları olan yapılarda bulanıklık gürültüden daha çok sorun yarattığı için keskin rekonstrüksiyon filtreleri tercih edilmektedir (105)."
+},
+{
+"t": "p",
+"x": "Kesit kalınlığı ve pencere ayarı orbita ölçümlerini doğrudan etkileyebilmektedir. Otomatik orbita segmentasyonunda 1 mm veya daha ince kesitlerin 2 mm ve üzeri kesitlere göre anlamlı olarak daha iyi tekrarlanabilirlik sağladığı (120), kemik penceresinden yapılan rekonstrüksiyonun aynı görüntünün yumuşak doku penceresinden yapılana göre ortalama 1 mL daha büyük hacim verdiği gösterilmiştir (100). Farklı eşiklerle üretilen kafa tabanı yüzey modelleri arasındaki uzaklığın eşikler arasındaki fark büyüdükçe arttığı da bildirilmiştir (108). Bu çalışmada tüm olgularda aynı kesit kalınlığı, aynı rekonstrüksiyon kerneli ve sabit pencere ayarı kullanılmış; böylece bu kaynaklardan gelebilecek farklılıklar olgular arasında eşit tutulmuştur."
+},
+{
+"t": "h",
+"x": "5.3.3. Landmark İşaretleme",
+"l": 3
+},
+{
+"t": "p",
+"x": "Landmark verisi toplamada altın standardın hâlâ eğitimli bir uzmanın elle işaretlemesi olduğu, ancak elle işaretlemenin zaman ve emek gerektirdiği ve gözlemci içi ve gözlemciler arası yanlılığa açık olduğu belirtilmiştir (122). Tarayıcılarla elde edilen landmark verilerinde hata kaynakları (59) ve üç boyutlu landmarklarda operatörler arası yanlılığın büyük veri setlerindeki etkisi ayrıca incelenmiştir (60). Bu çalışmada tüm landmarklar tek bir araştırmacı tarafından, her olguda aynı yazılım, aynı görüntüleme ayarları ve aynı işaretleme sırasıyla elle işaretlenmiştir. Böylece operatörler arası yanlılık ortadan kaldırılmış, işaretleme ölçütleri olgular arasında sabit tutulmuştur."
+},
+{
+"t": "p",
+"x": "3D Slicer, tıbbi görüntü hesaplama için geliştirilmiş, ücretsiz ve açık kaynaklı bir yazılımdır ve belirli bir donanıma bağlı değildir (114). Yazılımın eklentisi olan SlicerMorph, üç boyutlu landmark işaretleme ve landmark tabanlı geometrik morfometri modülleri sunmaktadır (115). Türk popülasyonunda orbita ölçümlerinin 3D Slicer ile yapıldığı başka çalışmalar da bulunmaktadır (51,52). Açık kaynaklı bir yazılımın kullanılması, bu çalışmanın yönteminin başka merkezlerde ek maliyet olmaksızın yinelenebilmesini sağlamaktadır."
+},
+{
+"t": "h",
+"x": "5.3.4. Segmentasyon ve Hacim Sınırları",
+"l": 3
+},
+{
+"t": "p",
+"x": "Orbita hacminin belirlenmesinde en çok bilgisayarlı tomografi görüntülerinin elle segmentasyonu kullanılmakta ve bu yöntem altın standart kabul edilmekle birlikte zaman alıcı ve operatör hatalarına duyarlı bulunmaktadır (45). Kemik orbitanın çok sayıda delik ve fissür içeren, duvarları çok ince bir piramit olması tekrarlanabilirliği özellikle elle yapılan yöntemlerde azaltabilmektedir (45). Orbitanın anatomik bir ön sınırı yoktur, arka sınırı ise optik kanal ve fissürler nedeniyle karmaşıktır (48); ön sınırın nasıl belirleneceği araştırmacıya bağlıdır (45). Orbitanın ön kısmı en geniş çapa sahip olduğundan, bu bölgedeki küçük farklar bile hacim ölçümünde en büyük sapmaya yol açar (48)."
+},
+{
+"t": "p",
+"x": "Ön sınır tanımının hacmi ne ölçüde değiştirdiği Tayvanlı erişkinlerde gösterilmiştir: medial ve lateral kenar noktalarından kurulan sınırla erkeklerde sol ve sağ hacim 24,3 ve 24,7 mL, kadınlarda 21,0 ve 21,1 mL bulunurken, yalnız iki lateral kenarı birleştiren çizgiyle değerler erkeklerde 19,0 ve 19,1 mL, kadınlarda 16,0 ve 16,1 mL olmuştur (118). Orbita kenarı boyunca işaretlenen landmarklardan bir ön yüzey oluşturan yöntemde iki gözlemcinin kurduğu ön yüzeylerle kesilen hacimler arasındaki uyum çok yüksek bulunmuştur (48). Bu çalışmada da ön sınır, orbita kenarı konturundan kurulan bir yüzeyle tanımlanmıştır. Kuru kafatasında yazılımla ölçülen hacmin su yer değiştirme yöntemiyle ölçülen hacimle uyumlu olduğu deneysel bir çalışmada gösterilmiştir (54). Otomatik segmentasyonun güvenilir ve tekrarlanabilir olmakla birlikte elle segmentasyonla uyumunun zayıf olduğu (120), derin öğrenmeyle yapılan kemik orbita segmentasyonunun elle segmentasyonla yüksek uyum gösterdiği de bildirilmiştir (121)."
+},
+{
+"t": "h",
+"x": "5.3.5. Kenar Kalınlığının Ölçümü",
+"l": 3
+},
+{
+"t": "p",
+"x": "Klinik bilgisayarlı tomografinin kortikal kalınlığı ölçme yeteneği, özellikle günümüz tarayıcılarının nokta yayılım fonksiyonu içinde kalan milimetre altı aralıkta sınırlıdır (22). Sabit eşik ve %50 göreli eşik gibi basit yöntemler, yapı görüntüleme sisteminin nokta yayılım fonksiyonuna göre ince olduğunda güvenilir değildir; yarı maksimum yöntemi 3 mm’nin altındaki kalınlıkları fazla tahmin etmektedir (22). Çok ince kortekslerde yarı maksimum yöntemiyle ölçülen kalınlığın aslında görüntüleme bulanıklığının genişliği olduğu da gösterilmiştir (125). Bu çalışmada kenar kalınlığı, yüzey normali boyunca ilerleyen ışınlarla tüm olgularda aynı yöntemle ölçülmüştür. Bu nedenle değerler mutlak kemik kalınlığı olarak değil, aynı yöntemle ölçülen bireyler arasında karşılaştırılabilir göreli büyüklükler olarak yorumlanmış; kalınlık ölçümleri çıkarıldığında da sonuçların değişmediği duyarlılık analiziyle gösterilmiştir."
+},
+{
+"t": "h",
+"x": "5.4. PARAMETRELERİN LİTERATÜRLE KARŞILAŞTIRILMASI",
+"l": 2
+},
+{
+"t": "h",
+"x": "5.4.1. Türk Popülasyonunda Yapılan Çalışmalar",
+"l": 3
+},
+{
+"t": "p",
+"x": "Türk popülasyonunda orbita ölçümleriyle yapılan cinsiyet tahmini çalışmaları doğrusal ölçümler ve diskriminant ya da lojistik regresyon analizleriyle sınırlı kalmıştır. 21–50 yaş arası 600 Türk erişkinin bilgisayarlı tomografisinde orbital genişlik, orbital yükseklik, biorbital ve interoküler genişlik ölçülerek diskriminant analiziyle %73 doğruluk elde edilmiş ve yazarlar orbita ölçümlerinin adli değerini sınırlı bulmuştur (29). 13–86 yaş arası 112 bireyin üç boyutlu bilgisayarlı tomografi anjiyografisinde en iyi tek değişken erkekler için sol orbital genişlik (%71,7), kadınlar için sol orbital yükseklik (%69,2) olmuş; sol genişlik ve yüksekliğin birlikte kullanıldığı model erkeklerde %80,0, kadınlarda %69,2 doğruluk vermiştir (171). Bursa’da 414 bireyde 3D Slicer ile yapılan çalışmada aşamalı lojistik regresyonla %78,3 doğruluk bildirilmiştir (52). Bu çalışmanın %80,9–81,4 düzeyindeki doğruluğu, Türk popülasyonunda yalnız orbita ölçümleriyle bildirilen değerlerin üzerindedir."
+},
+{
+"t": "p",
+"x": "Türk çalışmalarındaki bulgular cinsiyet farkının yönü ve büyüklüğü bakımından tümüyle tutarlı değildir. Adana’da 126 bireyde 3D Slicer ile oluşturulan modellerde orbitanın transvers çapı erkeklerde büyük bulunurken vertikal çap cinsiyete göre farklı bulunmamış (51); 240 bireyde yapılan başka bir çalışmada orbital genişlik erkeklerde, orbital yükseklik ise kadınlarda büyük bulunmuştur (27). Ankara’da 280 bireyde ise hem orbital genişlik hem de orbital yükseklik erkeklerde büyük bulunmuştur (170). Bu çalışmada orbital yükseklik erkeklerde anlamlı olarak büyük bulunmuş, ancak etki büyüklüğü (Cohen d sağda 0,50, solda 0,39) orbital genişliğe (sol 1,25) ve orbital hacme (sol 1,54) göre küçük kalmıştır. Orbital yüksekliğin cinsiyet ayrımındaki zayıflığı meta-analizde (166), Batı Avustralya örnekleminde (169) ve Bosna-Hersek’te 77 bireyde yapılan bilgisayarlı tomografi çalışmasında da gösterilmiştir (172). Çalışmalar arasındaki bu farklılıklar, yükseklik ölçümünün uç noktalarının tanımındaki farklılıkla ilişkili olabilir; orbital bölge ölçümlerinin tekrarlanabilirliğinin düşük olduğu ve tanımlarının netleştirilmesi gerektiği bildirilmiştir (112,175)."
 },
 {
 "t": "p",
@@ -44,8 +340,29 @@
 },
 {
 "t": "h",
-"x": "5.3. ORBİTAL HACİM",
-"l": 2
+"x": "5.4.2. Orbital Genişlik, Yükseklik ve Derinlik",
+"l": 3
+},
+{
+"t": "p",
+"x": "Bu çalışmada orbital genişlik (mf–ek) erkeklerde 43,09 mm, kadınlarda 40,84 mm; orbital yükseklik erkeklerde 37,33 mm, kadınlarda 36,36 mm bulunmuştur (iki taraf ortalaması). Genişlikteki cinsiyet farkı (Cohen d sol 1,25) yükseklikteki farktan (sol 0,39) belirgin olarak büyüktür."
+},
+{
+"t": "p",
+"x": "Orbital genişliğin erkeklerde büyük olduğu Türk popülasyonunda tutarlı olarak gösterilmiştir. Konya’da genişlik ve yükseklik her iki tarafta erkeklerde anlamlı olarak büyük bulunmuş (20), Adana’da transvers çap erkeklerde 41,34 ± 2,32 mm, kadınlarda 39,34 ± 1,44 mm olarak ölçülmüştür (51). Bursa’daki çalışmada sağ orbital genişlik erkeklerde 40,95 ± 1,74 mm, kadınlarda 39,00 ± 1,61 mm; sağ orbital yükseklik erkeklerde 34,77 ± 2,13 mm, kadınlarda 33,85 ± 1,90 mm bulunmuştur (52). Konya’da 100 hastada yapılan başka bir çalışmada da tüm doğrusal ölçümler erkeklerde büyük bulunmuştur (101). Diğer popülasyonlarda da genişlik çoğunlukla erkeklerde büyüktür (90,91,94); ancak Yunanistan’da 92 kuru kafatasında sol orbital genişlik kadınlarda büyük bulunmuş (81), Kosova’da ise genişlik ve yükseklik cinsiyete göre farklı bulunmamıştır (93)."
+},
+{
+"t": "p",
+"x": "Mutlak değerler çalışmalar arasında ölçüm tanımına bağlı olarak farklılık göstermektedir. Konya’daki çalışmada genişlik ve yükseklik iki boyutlu koronal ve aksiyel kesitlerde ölçülmüş (20), bu çalışmada ise üç boyutlu landmarklar arasındaki uzaklık olarak hesaplanmıştır. Bu nedenle çalışmalar arasında yalnızca aynı tanımla yapılan ölçümler sayısal olarak karşılaştırılmış, diğerlerinde farkın yönü değerlendirilmiştir."
+},
+{
+"t": "p",
+"x": "Orbital derinlik bu çalışmada erkeklerde 44,45 mm, kadınlarda 42,76 mm bulunmuş ve erkeklerde anlamlı olarak büyüktür. Konya’da derinlik yalnız sol tarafta erkeklerde anlamlı olarak büyük bulunmuş (20), Ukrayna örnekleminde ise derinlik erkeklerde her iki tarafta büyük bulunmuştur (21). Aynı çalışmada orbital hacimdeki cinsiyet farkının derinlikle açıklandığı, derinlik modele alındığında cinsiyetin hacim üzerinde anlamlı bir yordayıcı olmadığı gösterilmiştir (21)."
+},
+{
+"t": "h",
+"x": "5.4.3. Orbital Hacim",
+"l": 3
 },
 {
 "t": "p",
@@ -61,8 +378,30 @@
 },
 {
 "t": "h",
-"x": "5.4. KENAR KALINLIĞI VE ORBİTAL İNDEKS",
-"l": 2
+"x": "5.4.4. Apertür Alanı ve Çevresi",
+"l": 3
+},
+{
+"t": "p",
+"x": "Bu çalışmada apertür çevresi erkeklerde 130,27 mm, kadınlarda 126,13 mm; apertür alanı erkeklerde 1203 mm², kadınlarda 1143 mm² bulunmuştur. Apertür çevresinin tek değişkenli doğruluğu (sol %67,2) apertür alanınınkinden (sol %64,1) yüksektir. Adana’da orbita çevresi erkeklerde 127,81 mm, kadınlarda 124,73 mm (51), Bursa’da sağ orbita çevresi erkeklerde 128,93 mm, kadınlarda 123,82 mm bulunmuştur (52). Konya’da apertür alanı erkeklerde sağda 1055,26 ± 117,82 mm², kadınlarda 994,74 ± 144,17 mm² (20), başka bir Konya çalışmasında erkeklerde 1258 ± 67 mm², kadınlarda 1205 ± 66 mm² olarak ölçülmüştür (101). Bu çalışmada alan, orbita kenarı konturunun Newell yöntemiyle hesaplanan düzlemsel alanıdır; alanın ölçüm yöntemi farklı olduğunda mutlak değerler karşılaştırılamaz."
+},
+{
+"t": "h",
+"x": "5.4.5. İnterorbital ve Biorbital Mesafeler",
+"l": 3
+},
+{
+"t": "p",
+"x": "Bu çalışmada biorbital genişlik (ek–ek) erkeklerde 99,04 mm, kadınlarda 94,98 mm; interorbital mesafe (mf–mf) erkeklerde 20,70 mm, kadınlarda 20,08 mm bulunmuştur. Biorbital genişliğin cinsiyet farkı (Cohen d 1,09) interorbital mesafeninkinden (d 0,27) belirgin olarak büyüktür."
+},
+{
+"t": "p",
+"x": "Türk popülasyonunda 200 erişkinde biorbital genişlik erkeklerde 95,18 ± 3,84 mm, kadınlarda 91,45 ± 3,78 mm, interorbital genişlik erkeklerde 20,67 ± 2,23 mm, kadınlarda 20,05 ± 2,67 mm bulunmuş; interorbital genişlikteki fark sınırda anlamlı kalmıştır (p=0,047) (28). Adana’da da ekstraorbital mesafe erkeklerde 96,15, kadınlarda 92,44 mm, interorbital mesafe erkeklerde 20,14, kadınlarda 19,22 mm olarak bildirilmiştir (51). Biorbital genişliğin interorbital mesafeye göre daha güçlü bir cinsiyet ayırıcısı olması bu çalışmalarla uyumludur. Meta-analizde de biorbital genişlik, havuzlanmış doğruluğu hesaplanabilen iki parametreden biri olmuş ve %68,14 doğruluk vermiştir (166)."
+},
+{
+"t": "h",
+"x": "5.4.6. Kenar Kalınlığı ve Orbital İndeks",
+"l": 3
 },
 {
 "t": "p",
@@ -74,16 +413,33 @@
 },
 {
 "t": "h",
-"x": "5.5. DİĞER POPÜLASYONLARLA KARŞILAŞTIRMA",
+"x": "5.5. TEK VE ÇOK DEĞİŞKENLİ MODELLERİN DEĞERLENDİRİLMESİ",
 "l": 2
 },
 {
 "t": "p",
-"x": "Orbita boyutlarının ve biçiminin popülasyonlar arasında farklılık gösterdiği bilinmektedir. Asya, Afrika ve Avrupa örneklemlerinde orbita konturunun geometrik morfometriyle karşılaştırıldığı çalışmada bölgesel biçim farkları saptanmış; Asya örnekleminde orbita konturu uzun ve yuvarlak, Avrupa örnekleminde kareye yakın ve eğimli, Afrika örnekleminde ise daha kısa bulunmuştur (174). Bu çalışmada popülasyonlar, adli antropolojide güncel standartların önerdiği biçimde coğrafi köken ve popülasyon yakınlığı kavramıyla adlandırılmıştır (175); soy kavramının sosyal ırkın yerine kullanılmasının eleştirildiği dikkate alınarak tarihsel ırk sınıflamaları kullanılmamıştır (176)."
+"x": "Bu çalışmada 48 parametrenin 11 tanesi tek başına %70 ve üzerinde doğruluk vermiş, en iyi tek parametre olan sol orbital hacmin doğruluğu çok değişkenli fonksiyonun doğruluğundan 4,1 puan düşük kalmıştır. Çok değişkenli modellerin tek değişkenli ölçümlerden daha yüksek doğruluk verdiği meta-analizde de belirtilmiştir (166). Hırvatistan’da tek değişkenli doğruluk %53,43–71,88, çok değişkenli doğruluk %73,45 (90); Suudi Arabistan’da tek değişkenli doğruluk %70–83,8, çok değişkenli doğruluk %92,1 bulunmuştur (91). Mısır’da orbital yüksekliğin de yer aldığı altı kraniyal ölçümle %80 doğruluk elde edilmiş (173), Ürdün’de ise çok değişkenli model %58,8’de kalmıştır (174)."
 },
 {
 "t": "p",
-"x": "Bu çalışmanın ölçüm tanımıyla uyumlu ya da kısmen uyumlu ölçüm bildiren bilgisayarlı tomografi çalışmalarıyla yapılan 52 karşılaştırmanın 41 tanesinde Türk örneklemiyle kaynak örneklem arasında Benjamini–Hochberg düzeltmesi sonrası anlamlı fark bulunmuştur (Tablo 5.1, Şekil 5.1). Karşılaştırmada kullanılan çalışmalar Adana’dan Türk erişkinler (51), 64 Çinli erişkin (163), 103 Çinli erişkin (164), 350 Ganalı birey (94) ve konik ışınlı bilgisayarlı tomografiyle incelenen 197 Güney Afrikalı erişkindir (165)."
+"x": "Bildirilen doğrulukların karşılaştırılmasında doğrulamanın nasıl yapıldığı önemlidir. Türkiye’de yedi kraniyal ölçümle %86 doğruluk bildiren çalışmada çapraz doğrulama ya da ayrı bir sınama kümesi tanımlanmamıştır (28); Bursa’daki lojistik regresyon modelinde de çapraz doğrulama bildirilmemiştir (52). Romanya’daki çalışmada ise leave-one-out çapraz doğrulaması kullanılmıştır (167). Bu çalışmada yeniden yerine koyma doğruluğu (%81,9) ile leave-one-out doğruluğu (%80,9) arasındaki fark yalnızca 1,0 puandır."
+},
+{
+"t": "p",
+"x": "Son yıllarda orbita ölçümleriyle cinsiyet tahmininde makine öğrenmesi yöntemleri de kullanılmaktadır. Yunanistan’da 92 kuru kafatasında rastgele orman sınıflandırıcısıyla sınama kümesinde %68 doğruluk ve 0,72 eğri altında kalan alan bildirilmiş (81), Türkiye’de orbita yapılarının değişkenleriyle makine öğrenmesi algoritmaları sınanmıştır (83). Tayland’da orbita, mastoid çıkıntı ve foramen magnumun birlikte değerlendirildiği yapay zekâ tabanlı nesne tanıma modelinde bağımsız sınama kümesinde %95,05 doğruluk bildirilmiş; aynı çalışmada geleneksel morfometrik analizin doğruluğu %34,11 olarak verilmiştir (82). Kafatasından cinsiyet tahmini yöntemlerini inceleyen kapsam derlemesinde diskriminant analizi ve lojistik regresyon istatistiksel öğrenme yöntemleri arasında yer almaktadır (65). Bu çalışmada tahmin, yorumlanabilir katsayılara sahip diskriminant analizi ve lojistik regresyonla yapılmış ve çapraz doğrulamada %80,9–81,4 doğruluk elde edilmiştir."
+},
+{
+"t": "h",
+"x": "5.6. DİĞER POPÜLASYONLARLA KARŞILAŞTIRMA",
+"l": 2
+},
+{
+"t": "p",
+"x": "Orbita boyutlarının ve biçiminin popülasyonlar arasında farklılık gösterdiği bilinmektedir. Asya, Afrika ve Avrupa örneklemlerinde orbita konturunun geometrik morfometriyle karşılaştırıldığı çalışmada bölgesel biçim farkları saptanmış; Asya örnekleminde orbita konturu uzun ve yuvarlak, Avrupa örnekleminde kareye yakın ve eğimli, Afrika örnekleminde ise daha kısa bulunmuştur (176). Bu çalışmada popülasyonlar, adli antropolojide güncel standartların önerdiği biçimde coğrafi köken ve popülasyon yakınlığı kavramıyla adlandırılmıştır (177); soy kavramının sosyal ırkın yerine kullanılmasının eleştirildiği dikkate alınarak tarihsel ırk sınıflamaları kullanılmamıştır (178)."
+},
+{
+"t": "p",
+"x": "Bu çalışmanın ölçüm tanımıyla uyumlu ya da kısmen uyumlu ölçüm bildiren bilgisayarlı tomografi çalışmalarıyla yapılan 52 karşılaştırmanın 41 tanesinde Türk örneklemiyle kaynak örneklem arasında Benjamini–Hochberg düzeltmesi sonrası anlamlı fark bulunmuştur (Tablo 5.2, Şekil 5.1). Karşılaştırmada kullanılan çalışmalar Adana’dan Türk erişkinler (51), 64 Çinli erişkin (163), 103 Çinli erişkin (164), 350 Ganalı birey (94) ve konik ışınlı bilgisayarlı tomografiyle incelenen 197 Güney Afrikalı erişkindir (165)."
 },
 {
 "t": "p",
@@ -91,12 +447,12 @@
 },
 {
 "t": "p",
-"x": "Aynı ülkeden bildirilen değerlerle de anlamlı farklar bulunmuştur: Adana örneklemiyle yapılan 10 karşılaştırmanın 8 tanesinde fark anlamlıdır (51). Hırvatistan’ın iki bölgesi arasında da dört orbita ölçümünün anlamlı olarak farklı bulunması (90), popülasyon içi bölgesel farkların ve ölçüm yöntemindeki farklılıkların aynı ülkeden elde edilen standartları bile etkileyebileceğini göstermektedir. Bu nedenle Tablo 5.1’deki farklar yalnız popülasyon farkı olarak değil, landmark tanımı, görüntüleme yöntemi ve örneklem yaş yapısındaki farklılıkların birlikte etkisi olarak yorumlanmalıdır."
+"x": "Aynı ülkeden bildirilen değerlerle de anlamlı farklar bulunmuştur: Adana örneklemiyle yapılan 10 karşılaştırmanın 8 tanesinde fark anlamlıdır (51). Hırvatistan’ın iki bölgesi arasında da dört orbita ölçümünün anlamlı olarak farklı bulunması (90), popülasyon içi bölgesel farkların ve ölçüm yöntemindeki farklılıkların aynı ülkeden elde edilen standartları bile etkileyebileceğini göstermektedir. Bu nedenle Tablo 5.2’deki farklar yalnız popülasyon farkı olarak değil, landmark tanımı, görüntüleme yöntemi ve örneklem yaş yapısındaki farklılıkların birlikte etkisi olarak yorumlanmalıdır."
 },
 {
 "t": "tablo",
 "k": "pop",
-"baslik": "Tablo 5.1. Bu çalışmanın ortalamalarının bilgisayarlı tomografi ile ölçüm yapan diğer çalışmalarla karşılaştırılması (52 karşılaştırma)",
+"baslik": "Tablo 5.2. Bu çalışmanın ortalamalarının bilgisayarlı tomografi ile ölçüm yapan diğer çalışmalarla karşılaştırılması (52 karşılaştırma)",
 "bas": [
 "Kaynak popülasyon",
 "Ölçüm",
@@ -596,7 +952,7 @@
 },
 {
 "t": "h",
-"x": "5.6. YAYIMLANMIŞ ÖLÇÜTLERİN BAŞKA POPÜLASYONA AKTARILMASI",
+"x": "5.7. YAYIMLANMIŞ ÖLÇÜTLERİN BAŞKA POPÜLASYONA AKTARILMASI",
 "l": 2
 },
 {
@@ -605,11 +961,11 @@
 },
 {
 "t": "p",
-"x": "Başka popülasyonlardan türetilen standartların uygulandığı çalışmalar benzer sonuçlar bildirmiştir. Güncel Avustralya örnekleminde 771 bilgisayarlı tomografide beş kraniyal yöntemin 35 modeli sınandığında doğruluk ortalama %21,2 azalmış, ortalama cinsiyet yanlılığı %29,6’ya ulaşmış ve kadınlar aşırı oranda yanlış sınıflanmıştır (177). Batı Avustralya’da da yabancı standartlar uygulandığında kadınların sıklıkla yanlış sınıflandığı bildirilmiştir (169). Çek örneklemine başka popülasyonların tibia fonksiyonları uygulandığında doğruluk %53,6–69,7’ye düşmüş ve yazarlar bunu büyük olasılıkla seküler değişime bağlamıştır (178). Bu çalışmanın bulguları, orbita ölçümleriyle cinsiyet tahmininde de popülasyona özgü ve güncel standartların gerekli olduğunu göstermektedir. Başka bir popülasyondan alınan bir kesim noktasının uygulanması, sınıflamayı kaynak örneklemin ortalamasının bu örneklemin ortalamasından küçük ya da büyük olmasına göre tek bir cinsiyete kaydırmaktadır."
+"x": "Başka popülasyonlardan türetilen standartların uygulandığı çalışmalar benzer sonuçlar bildirmiştir. Güncel Avustralya örnekleminde 771 bilgisayarlı tomografide beş kraniyal yöntemin 35 modeli sınandığında doğruluk ortalama %21,2 azalmış, ortalama cinsiyet yanlılığı %29,6’ya ulaşmış ve kadınlar aşırı oranda yanlış sınıflanmıştır (179). Batı Avustralya’da da yabancı standartlar uygulandığında kadınların sıklıkla yanlış sınıflandığı bildirilmiştir (169). Çek örneklemine başka popülasyonların tibia fonksiyonları uygulandığında doğruluk %53,6–69,7’ye düşmüş ve yazarlar bunu büyük olasılıkla seküler değişime bağlamıştır (180). Bu çalışmanın bulguları, orbita ölçümleriyle cinsiyet tahmininde de popülasyona özgü ve güncel standartların gerekli olduğunu göstermektedir. Başka bir popülasyondan alınan bir kesim noktasının uygulanması, sınıflamayı kaynak örneklemin ortalamasının bu örneklemin ortalamasından küçük ya da büyük olmasına göre tek bir cinsiyete kaydırmaktadır."
 },
 {
 "t": "h",
-"x": "5.7. BİÇİM VE BÜYÜKLÜK",
+"x": "5.8. BİÇİM VE BÜYÜKLÜK",
 "l": 2
 },
 {
@@ -618,15 +974,23 @@
 },
 {
 "t": "p",
-"x": "340 bireyin (156 erkek, 184 kadın) bilgisayarlı tomografisinde 31 landmarkla viserokranyumu inceleyen çalışmada büyüklüğün biçimden daha iyi bir cinsiyet ayırıcısı olduğu sonucuna varılmış; yalnız biçime dayalı en yüksek doğruluk ise orbital bölgede elde edilmiştir (179). Bosna popülasyonunda 211 kafatasının üç boyutlu modelinde 12 orbital landmarkla yapılan çalışmada biçim ve büyüklüğün birlikte kullanıldığı diskriminant analizi erkeklerde %86,33, kadınlarda %88,89 doğruluk vermiş; büyüklük etkisi çıkarıldığında doğruluk erkeklerde %82,01, kadınlarda %80,55’e düşmüş ve orbita büyüklüğünün biçimdeki cinsiyet farkını anlamlı olarak etkilediği gösterilmiştir (24). Romanya örnekleminde de allometri düzeltmesinin biçime dayalı doğruluğu %71,2’den %74,2’ye çıkardığı bildirilmiştir (167). Bu çalışmada biçim varyansının %5,2’i centroid büyüklüğüyle açıklanmış, büyüklük modelde tutulduğunda da cinsiyetin biçim üzerindeki etkisi anlamlı kalmıştır (permütasyon p<0,001); ilk on temel bileşen skoruyla kurulan diskriminant fonksiyonunun doğruluğu %80,4 olmuştur. Biçim ve büyüklük arasındaki bu ilişki, allometrinin geometrik morfometrideki kavramsal çerçevesiyle uyumludur (80)."
+"x": "340 bireyin (156 erkek, 184 kadın) bilgisayarlı tomografisinde 31 landmarkla viserokranyumu inceleyen çalışmada büyüklüğün biçimden daha iyi bir cinsiyet ayırıcısı olduğu sonucuna varılmış; yalnız biçime dayalı en yüksek doğruluk ise orbital bölgede elde edilmiştir (181). Bosna popülasyonunda 211 kafatasının üç boyutlu modelinde 12 orbital landmarkla yapılan çalışmada biçim ve büyüklüğün birlikte kullanıldığı diskriminant analizi erkeklerde %86,33, kadınlarda %88,89 doğruluk vermiş; büyüklük etkisi çıkarıldığında doğruluk erkeklerde %82,01, kadınlarda %80,55’e düşmüş ve orbita büyüklüğünün biçimdeki cinsiyet farkını anlamlı olarak etkilediği gösterilmiştir (24). Romanya örnekleminde de allometri düzeltmesinin biçime dayalı doğruluğu %71,2’den %74,2’ye çıkardığı bildirilmiştir (167). Bu çalışmada biçim varyansının %5,2’i centroid büyüklüğüyle açıklanmış, büyüklük modelde tutulduğunda da cinsiyetin biçim üzerindeki etkisi anlamlı kalmıştır (permütasyon p<0,001); ilk on temel bileşen skoruyla kurulan diskriminant fonksiyonunun doğruluğu %80,4 olmuştur. Biçim ve büyüklük arasındaki bu ilişki, allometrinin geometrik morfometrideki kavramsal çerçevesiyle uyumludur (80)."
 },
 {
 "t": "p",
-"x": "Landmark düzeyindeki analizde cinsiyet farkı medial orbita kenarındaki noktalarda yoğunlaşmış; dakriyon ve maksillofrontale noktaları iki tarafta birlikte toplam farkın %57,0’ini oluşturmuş, orbitale noktasında ise iki tarafta da anlamlı fark bulunmamıştır. Literatürde orbita cinsiyet farkının landmark düzeyinde hangi bölgede yoğunlaştığını gösteren karşılaştırılabilir bir veri bulunamamıştır. İnterorbital mesafenin erkeklerde büyük olduğunu gösteren çalışmalar (51,171,172) bu bulguyla aynı yöndedir."
+"x": "Landmark düzeyindeki analizde cinsiyet farkı medial orbita kenarındaki noktalarda yoğunlaşmış; dakriyon ve maksillofrontale noktaları iki tarafta birlikte toplam farkın %57,0’ini oluşturmuş, orbitale noktasında ise iki tarafta da anlamlı fark bulunmamıştır. Literatürde orbita cinsiyet farkının landmark düzeyinde hangi bölgede yoğunlaştığını gösteren karşılaştırılabilir bir veri bulunamamıştır. İnterorbital mesafenin erkeklerde büyük olduğunu gösteren çalışmalar (51,170,172) bu bulguyla aynı yöndedir."
+},
+{
+"t": "p",
+"x": "Orbita biçiminin cinsiyet tahminindeki değerine ilişkin karşıt bulgular da bulunmaktadır. Hamann-Todd koleksiyonunda orbita apertürü üzerinde yapılan çalışmada ölçüm farklarının gözlemci içi hatadan küçük olduğu, geometrik morfometrik analizde biçim varyasyonunun yalnızca küçük bir yüzdesinin grup farklarına bağlı olduğu bulunmuş ve bu tekniklerin cinsiyet tahmininde kullanılmaması önerilmiştir (96). Bu çalışmada da cinsiyet biçim varyansının yalnızca %5,6’ini açıklamıştır; ancak bu küçük pay, 393 bireyde permütasyon testiyle güçlü biçimde anlamlı bulunmuş ve biçim skorlarıyla %80,4 doğruluk elde edilmiştir."
+},
+{
+"t": "p",
+"x": "Büyüklüğün orbital cinsiyet farkındaki payı hacim çalışmalarında da görülmektedir. Fransa’da 75 bireyde sağ, sol ve toplam orbital hacmin kafatası centroid büyüklüğüne oranlandığında da erkeklerde anlamlı olarak büyük kaldığı gösterilmiş (95), Tayvan örnekleminde orbital hacmin boyla güçlü bir ilişki gösterdiği bildirilmiştir (r=0,718) (31). Ukrayna örnekleminde ise hacimdeki cinsiyet farkının orbital derinlikle açıklandığı bulunmuştur (21). Bu çalışmada da Öklid uzaklık matrisi analizinde ham mesafelerin 59/66’sı, büyüklüğe oranlanmış mesafelerin ise 32/66’sı cinsiyete göre farklıdır; bu bulgu orbital cinsiyet farkının büyük bölümünün genel büyüklükten kaynaklandığını desteklemektedir."
 },
 {
 "t": "h",
-"x": "5.8. ASİMETRİ",
+"x": "5.9. ASİMETRİ",
 "l": 2
 },
 {
@@ -635,20 +999,28 @@
 },
 {
 "t": "p",
-"x": "Orbitada taraf farkının yönü çalışmalar arasında tutarlı değildir. Ankara’da 280 bireyde sağ orbita soldan geniş bulunmuş (171), Bosna-Hersek’te de sağ orbitanın daha geniş olduğu ve orbital hacmin simetrik olduğu bildirilmiştir (172). Buna karşılık 240 Türk erişkinde her iki cinsiyette sol orbital ölçümler sağdan büyük bulunmuş (27), İzmir’de ise taraf farkı kadınlarda hem genişlikte hem yükseklikte, erkeklerde yalnız yükseklikte görülmüştür (170). Bu çalışmanın yönlü asimetri bulgusu, orbitada taraf farkı bildiren çalışmalarla uyumludur; ancak asimetrinin yönünün popülasyona ve ölçüm yöntemine göre değiştiği görülmektedir. Erişkin insan orbitasında bireysel asimetrinin cinsiyete göre farkını inceleyen karşılaştırılabilir bir çalışma bulunamamıştır."
+"x": "Orbitada taraf farkının yönü çalışmalar arasında tutarlı değildir. Ankara’da 280 bireyde sağ orbita soldan geniş bulunmuş (170), Bosna-Hersek’te de sağ orbitanın daha geniş olduğu ve orbital hacmin simetrik olduğu bildirilmiştir (172). Buna karşılık 240 Türk erişkinde her iki cinsiyette sol orbital ölçümler sağdan büyük bulunmuş (27), İzmir’de ise taraf farkı kadınlarda hem genişlikte hem yükseklikte, erkeklerde yalnız yükseklikte görülmüştür (171). Bu çalışmanın yönlü asimetri bulgusu, orbitada taraf farkı bildiren çalışmalarla uyumludur; ancak asimetrinin yönünün popülasyona ve ölçüm yöntemine göre değiştiği görülmektedir. Erişkin insan orbitasında bireysel asimetrinin cinsiyete göre farkını inceleyen karşılaştırılabilir bir çalışma bulunamamıştır."
+},
+{
+"t": "p",
+"x": "Orbita simetrisi klinik açıdan da önemlidir. Orbital hacimdeki 1 cm³’lük artışın ortalama 1 mm enoftalmusa yol açtığı ve 2 cm³’lük artışın klinik olarak anlamlı kabul edildiği belirtilmiştir (48). Sağlam orbitalarda kemik orbita hacminin simetrisi İngiltere’de 100 erişkinde incelenmiş (53), Şili’de 199 hastanın 398 orbitasında sağ ve sol hacim arasında fark bulunmamıştır (p=0,73) (182). Segmentasyon yöntemlerinin aynı hastanın iki orbitası arasındaki hacim farkını aynı doğrulukla değerlendirdiği, ancak mutlak hacimlerde aynı doğruluğun sağlanamadığı bildirilmiştir (100). Bu çalışmada hacim asimetri indeksinin cinsiyete göre farklı olmaması ve tek başına ayırıcı değerinin bulunmaması (leave-one-out doğruluğu %50,6), iki orbita arasındaki hacim farkının her iki cinsiyette benzer olduğunu göstermektedir."
+},
+{
+"t": "p",
+"x": "İzmir’de 315 bireyde orbito-zigomatik bölgede yaşa ve cinsiyete bağlı değişiklikler ile asimetri incelenmiş ve ölçümlerin çoğu tüm yaş gruplarında erkeklerde büyük bulunmuştur (57). Bu çalışmada yönlü asimetri en çok frontomalare orbitale, dakriyon ve orbitale noktalarında belirgin bulunmuştur; bu noktalar sırasıyla orbitanın lateral, medial ve inferior kenarında yer almaktadır."
 },
 {
 "t": "h",
-"x": "5.9. YAŞIN ETKİSİ",
+"x": "5.10. YAŞIN ETKİSİ",
 "l": 2
 },
 {
 "t": "p",
-"x": "Bu çalışmada orbital hacim yaşla zayıf ancak anlamlı bir pozitif ilişki göstermiştir (sol orbita r=0,16). Üç boyutlu bilgisayarlı tomografi çalışmalarında orbital apertür genişliği ve alanının her iki cinsiyette yaşla arttığı, süperior kenarın medialde, inferior kenarın ise kadınlarda lateralde, erkeklerde tüm uzunluğu boyunca geri çekildiği gösterilmiştir (180). 120 bireyde yapılan bir başka çalışmada apertür genişlemesinin süperomedial ve inferolateral orbita kenarlarındaki değişikliklerle birlikte olduğu bildirilmiş (181), yüz iskeletinde orbita kenarının süperomedial ve inferolateral bölümlerinin yaşla rezorpsiyona yatkın bölgeler olduğu belirtilmiştir (58). Orbital hacmin yaşla arttığı bilgisayarlı tomografiyle yapılan hacim çalışmasında da gösterilmiştir (56)."
+"x": "Bu çalışmada orbital hacim yaşla zayıf ancak anlamlı bir pozitif ilişki göstermiştir (sol orbita r=0,16). Üç boyutlu bilgisayarlı tomografi çalışmalarında orbital apertür genişliği ve alanının her iki cinsiyette yaşla arttığı, süperior kenarın medialde, inferior kenarın ise kadınlarda lateralde, erkeklerde tüm uzunluğu boyunca geri çekildiği gösterilmiştir (183). 120 bireyde yapılan bir başka çalışmada apertür genişlemesinin süperomedial ve inferolateral orbita kenarlarındaki değişikliklerle birlikte olduğu bildirilmiş (184), yüz iskeletinde orbita kenarının süperomedial ve inferolateral bölümlerinin yaşla rezorpsiyona yatkın bölgeler olduğu belirtilmiştir (58). Orbital hacmin yaşla arttığı bilgisayarlı tomografiyle yapılan hacim çalışmasında da gösterilmiştir (56)."
 },
 {
 "t": "p",
-"x": "Buna karşılık Ankara’da 280 bireyde orbita parametreleriyle yaş arasında ilişki bulunmamıştır (171); bu çalışmada 2 mm kesit kalınlığı kullanılmış ve orbital hacim ölçülmemiştir. 240 Türk erişkinde ise yaş arttıkça orbital oranların azaldığı bildirilmiştir (27). Bu çalışmada lateral kenar kalınlığı yaşla orta düzeyde (sol r=−0,41), superior kenar kalınlığı ise zayıf düzeyde (sol r=−0,16) azalmıştır; orbita kenar kalınlığının yaşla değişimini doğrudan ölçen karşılaştırılabilir bir çalışma bulunamamıştır."
+"x": "Buna karşılık Ankara’da 280 bireyde orbita parametreleriyle yaş arasında ilişki bulunmamıştır (170); bu çalışmada 2 mm kesit kalınlığı kullanılmış ve orbital hacim ölçülmemiştir. 240 Türk erişkinde ise yaş arttıkça orbital oranların azaldığı bildirilmiştir (27). Bu çalışmada lateral kenar kalınlığı yaşla orta düzeyde (sol r=−0,41), superior kenar kalınlığı ise zayıf düzeyde (sol r=−0,16) azalmıştır; orbita kenar kalınlığının yaşla değişimini doğrudan ölçen karşılaştırılabilir bir çalışma bulunamamıştır."
 },
 {
 "t": "p",
@@ -656,11 +1028,15 @@
 },
 {
 "t": "p",
-"x": "Cinsiyet ile yaş grubu arasında hiçbir parametrede düzeltme sonrası anlamlı etkileşim bulunmamış ve diskriminant fonksiyonunun doğruluğu yaş gruplarında %78,0–81,9 arasında kalmıştır. Bu bulgu, yaşla ilişkili değişikliklerin her iki cinsiyette görüldüğünü bildiren çalışmalarla uyumludur (180,181); fonksiyonun doğruluğu 18–65 yaş aralığında yaş grubuna göre anlamlı farklılık göstermemiştir."
+"x": "Cinsiyet ile yaş grubu arasında hiçbir parametrede düzeltme sonrası anlamlı etkileşim bulunmamış ve diskriminant fonksiyonunun doğruluğu yaş gruplarında %78,0–81,9 arasında kalmıştır. Bu bulgu, yaşla ilişkili değişikliklerin her iki cinsiyette görüldüğünü bildiren çalışmalarla uyumludur (183,184); fonksiyonun doğruluğu 18–65 yaş aralığında yaş grubuna göre anlamlı farklılık göstermemiştir."
+},
+{
+"t": "p",
+"x": "Yaşın orbita ölçümleri üzerindeki etkisi diğer popülasyonlarda da gösterilmiştir. İstanbul’da 150 erişkinde kemik orbita hacmi tüm yaş gruplarında erkeklerde büyük bulunmuş, yaşın hacim üzerindeki doğrudan etkisi ise yalnızca kadınlarda anlamlı olmuştur (30). Ürdün’de minimum frontal genişlik, orbital yükseklik ve orbital indekste yaşla ilişkili değişiklikler bildirilmiş (174), İzmir’de interorbital mesafenin yaşla zayıf negatif ilişki gösterdiği bulunmuştur (r=−0,11) (57). Türk erişkinlerde interorbital genişliğin yaş gruplarına göre anlamlı farklılık gösteren tek parametre olduğu (28), Hindistan’da orbital hacmin 40 yaşın altı ve üstü arasında anlamlı olarak farklı olduğu bildirilmiştir (97). Çin popülasyonunda kemik orbitanın yaşlanması otomatik segmentasyonla ayrıca incelenmiştir (55). Bu çalışmada hacmin yaşla ilişkisi kadınlarda (r=0,28) erkeklerden (r=0,18) güçlüdür; bu bulgu yaşın hacim üzerindeki etkisinin kadınlarda belirgin olduğunu bildiren çalışmayla uyumludur (30)."
 },
 {
 "t": "h",
-"x": "5.10. STANDART TANIMLI NOKTALARLA DUYARLILIK",
+"x": "5.11. STANDART TANIMLI NOKTALARLA DUYARLILIK",
 "l": 2
 },
 {
@@ -669,20 +1045,28 @@
 },
 {
 "t": "h",
-"x": "5.11. ADLİ UYGULAMA AÇISINDAN DEĞERLENDİRME",
+"x": "5.12. ADLİ UYGULAMA AÇISINDAN DEĞERLENDİRME",
 "l": 2
 },
 {
 "t": "p",
-"x": "Adli bilimlerde bir yöntemin bilinen ya da beklenen hata oranının belirlenmesi ve bildirilmesi, bilimsel kanıtın kabul edilebilirliğinde temel ölçütlerden biridir (16,18). Kraniyal özelliklerin değerlendirildiği çalışmada gözlemci içi hatası %10 ve altında, doğruluğu %80 ve üzerinde olan özellikler yüksek nitelikli olarak tanımlanmıştır (182). Ancak Daubert kararının belirli bir asgari doğruluk oranı öngörmediği ve adli antropoloji yayınlarında bu kararın böyle bir eşik gerektiriyormuş gibi yorumlandığı vurgulanmıştır (183). Bu çalışmanın %80,9 ve %81,4 doğrulukları bu metodolojik ölçütün üzerindedir; ancak bu değer yasal bir eşik olarak değil, yöntemin beklenen hata oranı olarak raporlanmalıdır."
+"x": "Bilinmeyen iskelet kalıntılarında cinsiyet tahmini, adli antropolojik incelemenin temel basamaklarından biridir (10). Kitlesel afetlerde adli antropolojinin kimliklendirmedeki rolü (14,41) ve uluslararası kimliklendirme uygulamaları (5) ayrıca tanımlanmıştır. Türkiye’de afetzede kimliklendirmesinde kullanılan yöntemler ve ülkedeki durum (38), Türkiye Afet Müdahale Planı kapsamında afetzede kimliklendirmesinin adli bilimler açısından değerlendirilmesi (39) ve 6 Şubat 2023 Kahramanmaraş merkezli depremlerde Malatya’daki ölümler (4) incelenmiştir. Bu bağlamda Türk popülasyonuna özgü, güncel ve bilgisayarlı tomografiyle uygulanabilir cinsiyet tahmini standartları, hem parçalı kalıntılarda hem de ölüm sonrası bilgisayarlı tomografinin kullanıldığı olgularda uygulama değeri taşımaktadır."
 },
 {
 "t": "p",
-"x": "Posterior olasılığa dayalı eşiklerin kullanılması, kesim noktasına dayalı ikili sınıflamaya göre doğruluğu artırmaktadır; MorphoPASSE çalışmasında 0,85 ve 0,95 posterior olasılık eşikleri 0,50 eşiğine göre doğruluğu yükseltmiştir (183). Olasılıklı yaklaşım, tahminin güvenilirliğinin her olgu için ayrı bildirilmesine de olanak tanır (76). Bu çalışmada 0,95 eşiği uygulandığında diskriminant fonksiyonuyla bireylerin %24,9’ine cinsiyet atanmış ve bu bireylerde doğruluk %96,9 olmuştur; lojistik regresyonda bu değerler sırasıyla %22,4 ve %98,9’dir. Uygulamada orbita fonksiyonu, olasılığı 0,95’i aşan olgularda yüksek güvenle, diğer olgularda ise yalnızca diğer bulgularla birlikte değerlendirilecek bir destekleyici bulgu olarak kullanılabilir."
+"x": "Başka popülasyonlardan alınan denklemlerin uygulanmasında cinsiyete göre yönlü yanlılık sık görülmektedir; İtalyan örnekleminde Walker denklemleri erkeklerde %90–96, kadınlarda ise yalnızca %56–78 doğruluk vermiştir (15). Bu çalışmanın fonksiyonunda erkek (%79,6) ve kadın (%82,2) doğrulukları arasındaki fark 2,6 puanla sınırlı kalmıştır; yani fonksiyon iki cinsiyeti dengeli olarak sınıflamaktadır."
 },
 {
 "t": "p",
-"x": "Bu çalışmada lojistik regresyon ve diskriminant analizi neredeyse aynı doğruluğu vermiştir (fark 0,5 puan). Humerus ölçümlerinde iki yöntemin leave-one-out doğruluklarının çok yakın olduğu gösterilmiş, ancak lojistik regresyonun olasılık vermesi ve katı ikili sınıflamadan kaçınması nedeniyle tercih edilmesi önerilmiştir (184). 497 bireyde kulak ölçümleriyle yapılan çalışmada da iki yöntem eşdeğer bulunmuştur (%76,3 ve %76,2) (185). Bu çalışmada Box M sınamasında kovaryans matrislerinin homojen olmaması diskriminant analizinin bir varsayımının karşılanmadığını göstermektedir; bu varsayımı gerektirmeyen lojistik regresyonun aynı doğruluğu vermesi (%81,4) ve Hosmer–Lemeshow sınamasıyla veriye uyumlu bulunması, sonucun bu varsayıma bağlı olmadığını göstermektedir."
+"x": "Adli bilimlerde bir yöntemin bilinen ya da beklenen hata oranının belirlenmesi ve bildirilmesi, bilimsel kanıtın kabul edilebilirliğinde temel ölçütlerden biridir (16,18). Kraniyal özelliklerin değerlendirildiği çalışmada gözlemci içi hatası %10 ve altında, doğruluğu %80 ve üzerinde olan özellikler yüksek nitelikli olarak tanımlanmıştır (185). Ancak Daubert kararının belirli bir asgari doğruluk oranı öngörmediği ve adli antropoloji yayınlarında bu kararın böyle bir eşik gerektiriyormuş gibi yorumlandığı vurgulanmıştır (186). Bu çalışmanın %80,9 ve %81,4 doğrulukları bu metodolojik ölçütün üzerindedir; ancak bu değer yasal bir eşik olarak değil, yöntemin beklenen hata oranı olarak raporlanmalıdır."
+},
+{
+"t": "p",
+"x": "Posterior olasılığa dayalı eşiklerin kullanılması, kesim noktasına dayalı ikili sınıflamaya göre doğruluğu artırmaktadır; MorphoPASSE çalışmasında 0,85 ve 0,95 posterior olasılık eşikleri 0,50 eşiğine göre doğruluğu yükseltmiştir (186). Olasılıklı yaklaşım, tahminin güvenilirliğinin her olgu için ayrı bildirilmesine de olanak tanır (76). Bu çalışmada 0,95 eşiği uygulandığında diskriminant fonksiyonuyla bireylerin %24,9’ine cinsiyet atanmış ve bu bireylerde doğruluk %96,9 olmuştur; lojistik regresyonda bu değerler sırasıyla %22,4 ve %98,9’dir. Uygulamada orbita fonksiyonu, olasılığı 0,95’i aşan olgularda yüksek güvenle, diğer olgularda ise yalnızca diğer bulgularla birlikte değerlendirilecek bir destekleyici bulgu olarak kullanılabilir."
+},
+{
+"t": "p",
+"x": "Bu çalışmada lojistik regresyon ve diskriminant analizi neredeyse aynı doğruluğu vermiştir (fark 0,5 puan). Humerus ölçümlerinde iki yöntemin leave-one-out doğruluklarının çok yakın olduğu gösterilmiş, ancak lojistik regresyonun olasılık vermesi ve katı ikili sınıflamadan kaçınması nedeniyle tercih edilmesi önerilmiştir (187). 497 bireyde kulak ölçümleriyle yapılan çalışmada da iki yöntem eşdeğer bulunmuştur (%76,3 ve %76,2) (188). Bu çalışmada Box M sınamasında kovaryans matrislerinin homojen olmaması diskriminant analizinin bir varsayımının karşılanmadığını göstermektedir; bu varsayımı gerektirmeyen lojistik regresyonun aynı doğruluğu vermesi (%81,4) ve Hosmer–Lemeshow sınamasıyla veriye uyumlu bulunması, sonucun bu varsayıma bağlı olmadığını göstermektedir."
 },
 {
 "t": "p",
@@ -690,7 +1074,42 @@
 },
 {
 "t": "h",
-"x": "5.12. HİPOTEZLERİN DEĞERLENDİRİLMESİ",
+"x": "5.13. BULGULARIN DİĞER ALANLARA YANSIMASI",
+"l": 2
+},
+{
+"t": "p",
+"x": "Orbita boyutlarına ilişkin popülasyona ve cinsiyete özgü veriler adli yüz yaklaştırma çalışmalarında da kullanılmaktadır. Güney Afrikalı erişkinlerde göz ve orbita boyutları ile gözün orbita kenarına göre konumu yüz yaklaştırması için incelenmiş (165), bilgisayarlı tomografiyle göz küresinin konumu ve kraniyofasiyal kimliklendirme için tahmin modelleri geliştirilmiştir (102). Bu çalışmanın Türk erişkinlere ait orbita genişliği, yüksekliği ve hacmi değerleri bu tür yaklaştırma çalışmaları için referans olarak kullanılabilir."
+},
+{
+"t": "p",
+"x": "Orbita hacmi ve simetrisi orbita cerrahisinde de önemlidir. Blow-out kırıklarının rekonstrüksiyon endikasyonları radyolojik ölçütlerle değerlendirilmekte (99), kırıklarda hacimsel değerlendirme otomatik segmentasyonla yapılmaktadır (120). Endokrin orbitopatide orbita ölçümleri üç boyutlu sefalometriyle incelenmiş ve erkeklerde orbita boyutlarının anlamlı olarak büyük olduğu gösterilmiştir (98). Çinli erişkinlerde orbita yumuşak doku hacimleri de üç boyutlu bilgisayarlı tomografi rekonstrüksiyonuyla ölçülmüştür (164). Bu çalışmada sağlıklı Türk erişkinlerde cinsiyete göre verilen orbital hacim ve asimetri değerleri, bu klinik değerlendirmelerde normal referans olarak kullanılabilir."
+},
+{
+"t": "h",
+"x": "5.14. ÇALIŞMANIN GÜÇLÜ YÖNLERİ VE ÖZGÜN KATKISI",
+"l": 2
+},
+{
+"t": "p",
+"x": "Bu çalışmanın başlıca güçlü yönleri şunlardır. Birincisi, örneklem 393 bireyle Türk popülasyonundaki orbita çalışmalarının büyükleri arasındadır ve cinsiyet dağılımı dengelidir (196 erkek, 197 kadın). İkincisi, tüm olgular aynı tarayıcı protokolü, aynı kesit kalınlığı ve aynı rekonstrüksiyon kerneliyle incelenmiş, tüm ölçümler tek bir araştırmacı tarafından aynı yazılımda elle yapılmıştır. Üçüncüsü, her analizden önce yöntem, değişkenler ve karar ölçütleri yazılı olarak kayda geçirilmiş, sonuçlar görüldükten sonra analiz değiştirilmemiştir. Dördüncüsü, tüm doğruluk değerleri leave-one-out çapraz doğrulamasıyla hesaplanmış ve yeniden yerine koyma doğruluğuyla birlikte raporlanmıştır."
+},
+{
+"t": "p",
+"x": "Çalışmanın özgün katkıları şunlardır: Türk popülasyonunda orbita hacmi, kenar kalınlığı, apertür alanı ve çevresi, asimetri indeksleri ve 12 landmarklı geometrik morfometri aynı bireylerde bir arada değerlendirilmiştir; erişilebilen literatürde bu değerlendirmeleri bir arada yapan bir Türk çalışmasına rastlanmamıştır. Orbita biçimindeki cinsiyet farkı Procrustes analizi ve Öklid uzaklık matrisi analiziyle landmark düzeyinde gösterilmiş, farkın medial orbita kenarında yoğunlaştığı bulunmuştur. Yayımlanmış ölçütlerin Türk örneklemine aktarılabilirliği aynı bireylerde doğrudan sınanmış ve popülasyona özgü standart gereği sayısal olarak gösterilmiştir. Ayrıca fonksiyonun yaş gruplarında ve standart dışı noktalar çıkarıldığında da aynı doğruluğu koruduğu gösterilmiştir."
+},
+{
+"t": "h",
+"x": "5.15. GELECEK ÇALIŞMALAR İÇİN ÖNERİLER",
+"l": 2
+},
+{
+"t": "p",
+"x": "Bu çalışmanın fonksiyonlarının Türkiye’nin farklı bölgelerinden, farklı merkezlerden ve farklı tarayıcılarla elde edilen bağımsız örneklemlerde sınanması gerekmektedir; Hırvatistan’da aynı ülkenin iki bölgesi arasında bile orbita ölçümlerinde fark bulunmuştur (90). Ölçümlerin farklı gözlemciler tarafından yinelenerek gözlemciler arası uyumun belirlenmesi, yöntemin başka merkezlere aktarılmasını kolaylaştıracaktır; landmark tabanlı verilerde operatörler arası yanlılığın etkisi literatürde gösterilmiştir (60). Orbitanın kafatasının daha ayırt edici bölgeleriyle birlikte kullanıldığı modellerin geliştirilmesi önerilir; tüm kafatasıyla elde edilen doğruluk yalnız orbitayla elde edilenden yüksektir (168,169). Ölüm sonrası bilgisayarlı tomografi görüntülerinde ve parçalı kalıntılarda fonksiyonun uygulanabilirliğinin sınanması, 18–24 yaş grubunda daha geniş örneklemlerle değerlendirme yapılması ve kenar kalınlığının yüksek çözünürlüklü yöntemlerle doğrulanması da önerilmektedir."
+},
+{
+"t": "h",
+"x": "5.16. HİPOTEZLERİN DEĞERLENDİRİLMESİ",
 "l": 2
 },
 {

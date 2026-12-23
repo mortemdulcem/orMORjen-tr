@@ -3717,5 +3717,458 @@
 1.0,
 1.0
 ]
+},
+{
+"t": "h",
+"x": "4.12. ADLİ RAPORLAMAYA YÖNELİK EK ANALİZLER",
+"l": 2
+},
+{
+"t": "p",
+"x": "Bu bölümdeki analizler, çok değişkenli modellerin adli raporlamada nasıl kullanılabileceğini göstermek amacıyla, hesaplamadan önce ayrı bir ön kayıtla tanımlanmıştır. Tüm analizlerde 393 bireyin tamamı kullanılmış, değerine bakılarak hiçbir olgu dışlanmamıştır. Diskriminant fonksiyonu altı değişkenli, lojistik regresyon yedi değişkenli modeldir (Bölüm 4.8); olasılıklar birini dışarıda bırak çapraz doğrulamasından alınmıştır."
+},
+{
+"t": "h",
+"x": "4.12.1. Sonsal Olasılık Eşikleri ve Belirsiz Bölge",
+"l": 3
+},
+{
+"t": "p",
+"x": "Bir birey, erkek ya da kadın olma olasılığının büyük olanı belirli bir eşiği aştığında sınıflanmış, aşmadığında “belirlenemedi” olarak kabul edilmiştir (Tablo 4.20, Şekil 4.20A). Eşik yükseldikçe sınıflanan birey oranı azalmış, sınıflananlardaki doğruluk artmıştır. Diskriminant fonksiyonunda sınıflanan birey oranı ve doğruluk eşik 0,75’te sırasıyla %69,7 ve %88,3, 0,85’te %53,2 ve %91,9, 0,95’te %24,9 ve %96,9 bulunmuştur. Lojistik regresyonda aynı eşiklerde sınıflanan oran %70,7, %50,9 ve %22,4, doğruluk ise %87,8, %93,0 ve %98,9 olmuştur."
+},
+{
+"t": "p",
+"x": "Olasılık aralıklarına göre bakıldığında, diskriminant fonksiyonunda olasılığı 0,50–0,75 arasında kalan 119 bireyin (%30,3) doğruluğu %63,9, 0,75–0,85 arasında kalan 65 bireyinki %76,9, 0,85–0,95 arasında kalan 111 bireyinki %87,4, 0,95 ve üzerindeki 98 bireyinki %96,9 bulunmuştur. Lojistik regresyonda bu değerler sırasıyla %66,1, %74,4, %88,4 ve %98,9 bulunmuştur. Sınıflananlarda %95 doğruluğa ulaşmak için gereken en küçük eşik diskriminant fonksiyonunda 0,9 (sınıflanan %41,2, doğruluk %95,1), lojistik regresyonda ise 0,92 olarak hesaplanmıştır (sınıflanan %32,3, doğruluk %96,1)."
+},
+{
+"t": "p",
+"x": "Eşiklerin hiçbirinde sınıflama tek bir cinsiyete kaymamıştır. Diskriminant fonksiyonunda 0,95 eşiğinde sınıflanan oran erkeklerde %26,5, kadınlarda %23,4 olmuş; sınıflananlarda doğruluk erkeklerde %96,2, kadınlarda %97,8 olmuştur. Cinsiyet bilgisi kullanılmadan diskriminant skorlarına uydurulan iki bileşenli Gauss karışım modelinin bileşenleri cinsiyetle %80,9 uyum göstermiştir; yani verideki iki doğal küme büyük ölçüde iki cinsiyete karşılık gelmektedir."
+},
+{
+"t": "tablo",
+"k": "esik",
+"baslik": "Tablo 4.20. Sonsal olasılık eşiğine göre sınıflanan birey oranı ve doğruluk (leave-one-out, n=393)",
+"bas": [
+"Eşik",
+"ADA sınıflanan %",
+"ADA doğruluk %",
+"ADA E / K %",
+"LR sınıflanan %",
+"LR doğruluk %",
+"LR E / K %"
+],
+"sat": [
+[
+"0,50",
+"100,0",
+"80,9",
+"79,6 / 82,2",
+"100,0",
+"81,4",
+"81,1 / 81,7"
+],
+[
+"0,55",
+"94,1",
+"83,0",
+"81,9 / 84,0",
+"94,4",
+"83,0",
+"83,2 / 82,8"
+],
+[
+"0,60",
+"90,1",
+"83,6",
+"83,0 / 84,2",
+"88,3",
+"84,7",
+"84,3 / 85,1"
+],
+[
+"0,65",
+"83,2",
+"85,9",
+"84,9 / 86,9",
+"84,7",
+"85,3",
+"86,0 / 84,6"
+],
+[
+"0,70",
+"76,8",
+"86,8",
+"86,7 / 86,8",
+"78,9",
+"86,5",
+"86,8 / 86,1"
+],
+[
+"0,75",
+"69,7",
+"88,3",
+"88,4 / 88,2",
+"70,7",
+"87,8",
+"87,1 / 88,5"
+],
+[
+"0,80",
+"63,1",
+"89,9",
+"89,5 / 90,3",
+"61,1",
+"88,8",
+"87,7 / 89,8"
+],
+[
+"0,85",
+"53,2",
+"91,9",
+"90,7 / 93,1",
+"50,9",
+"93,0",
+"91,1 / 94,9"
+],
+[
+"0,90",
+"41,2",
+"95,1",
+"95,0 / 95,1",
+"38,7",
+"94,7",
+"96,1 / 93,3"
+],
+[
+"0,95",
+"24,9",
+"96,9",
+"96,2 / 97,8",
+"22,4",
+"98,9",
+"100,0 / 97,7"
+]
+],
+"not": "ADA: altı değişkenli diskriminant fonksiyonu; LR: yedi değişkenli lojistik regresyon; E / K: sınıflanan erkek ve kadınlarda doğruluk. Olasılığın büyük olanı eşiğin altında kalan bireyler “belirlenemedi” olarak sayılmış ve doğruluğa katılmamıştır.",
+"oran": [
+0.7,
+1.1,
+1.1,
+1.3,
+1.1,
+1.1,
+1.3
+]
+},
+{
+"t": "h",
+"x": "4.12.2. Kalibrasyon ve Olabilirlik Oranı",
+"l": 3
+},
+{
+"t": "p",
+"x": "Olasılıkların kalibrasyonu Şekil 4.20B’de gösterilmiştir. Diskriminant fonksiyonunda Brier skoru 0,136, kalibrasyon kesişimi 0,029 ve eğimi 0,899; lojistik regresyonda Brier skoru 0,136, kesişim −0,002 ve eğim 0,924 bulunmuştur. Kesişimin sıfıra, eğimin bire yakın olması, tahmin edilen olasılıkların gözlenen erkek oranlarıyla uyumlu olduğunu göstermektedir; eğimin birin biraz altında olması olasılıkların uçlarda hafifçe abartılı olduğuna işaret etmektedir. Lojistik regresyonun öğrenme örnekleminde hesaplanan EAA değeri 0,899, Brier skoru 0,128 iken, 1000 bootstrap örneklemiyle iyimserlik düzeltmesi yapıldıktan sonra EAA 0,891, Brier skoru 0,135 olmuştur."
+},
+{
+"t": "p",
+"x": "Eşit önsel olasılık altında her birey için olabilirlik oranı (erkek olma olasılığının kadın olma olasılığına oranı) hesaplanmıştır (Şekil 4.20C). Diskriminant fonksiyonunda olabilirlik oranının onluk logaritmasının ortancası erkeklerde 0,75, kadınlarda −0,74 bulunmuştur. Olabilirlik oranı 10’un üzerinde olan erkeklerin oranı %34,7, 0,1’in altında olan kadınların oranı %36,5 olarak hesaplanmıştır. Kanıtın yanlış cinsiyeti desteklediği (yanıltıcı) birey oranı erkeklerde %20,4, kadınlarda %17,8; yanlış cinsiyeti güçlü biçimde (olabilirlik oranı 10 kattan fazla) destekleyen birey oranı erkeklerde %1,5, kadınlarda %1,5 bulunmuştur. Log-olabilirlik oranı maliyeti (Cllr) diskriminant fonksiyonunda 0,608, lojistik regresyonda 0,608 bulunmuştur; bu ölçüt bilgi vermeyen bir sistemde 1’dir ve sıfıra yaklaştıkça kanıtın gücü artar."
+},
+{
+"t": "p",
+"x": "Tek değişkenli fonksiyonların Youden kesim noktalarında hesaplanan tanısal olabilirlik oranları 1,24 ile 14,58 arasında değişmiştir (Tablo 4.21). En yüksek değerler hacim ölçümlerinde elde edilmiştir; örneğin sol kemik sınırlı hacimde pozitif olabilirlik oranı 3,29, negatif olabilirlik oranı 0,26 olarak hesaplanmıştır."
+},
+{
+"t": "tablo",
+"k": "tekLR",
+"baslik": "Tablo 4.21. Tanısal olabilirlik oranı en yüksek on tek değişkenli ölçüm (Youden kesim noktası, n=393)",
+"bas": [
+"Ölçüm",
+"Duyarlılık %",
+"Özgüllük %",
+"LR+",
+"LR−",
+"TOO"
+],
+"sat": [
+[
+"Kırpılmamış orbital hacim sağ (cm³)",
+"86,7",
+"69,0",
+"2,80",
+"0,19",
+"14,58"
+],
+[
+"Kırpılmamış orbital hacim sol (cm³)",
+"74,0",
+"82,7",
+"4,29",
+"0,31",
+"13,63"
+],
+[
+"Orbital hacim sağ (cm³)",
+"85,2",
+"69,5",
+"2,80",
+"0,21",
+"13,15"
+],
+[
+"Kırpılmamış orbital hacim (cm³)",
+"82,7",
+"73,1",
+"3,07",
+"0,24",
+"12,95"
+],
+[
+"Orbital hacim (cm³)",
+"82,1",
+"73,1",
+"3,05",
+"0,24",
+"12,50"
+],
+[
+"Orbital hacim sol (cm³)",
+"80,1",
+"75,6",
+"3,29",
+"0,26",
+"12,50"
+],
+[
+"Orbital genişlik sol (mm)",
+"75,5",
+"76,6",
+"3,23",
+"0,32",
+"10,12"
+],
+[
+"Biorbital genişlik, ek–ek (mm)",
+"73,0",
+"75,1",
+"2,93",
+"0,36",
+"8,15"
+],
+[
+"Orbital genişlik (mm)",
+"74,5",
+"73,1",
+"2,77",
+"0,35",
+"7,93"
+],
+[
+"Centroid büyüklüğü",
+"66,8",
+"78,2",
+"3,06",
+"0,42",
+"7,22"
+]
+],
+"not": "Erkek pozitif sınıf olarak alınmıştır. LR+: pozitif olabilirlik oranı; LR−: negatif olabilirlik oranı; TOO: tanısal olasılık oranı (LR+ / LR−). Duyarlılık ve özgüllük Bölüm 4.7’deki kesim noktalarındandır.",
+"oran": [
+2.8,
+1,
+1,
+0.8,
+0.8,
+0.8
+]
+},
+{
+"t": "sekil",
+"k": "adli",
+"dosya": "sekil_adli_raporlama.png",
+"alt": "Şekil 4.20. Çok değişkenli modellerin adli raporlamaya yönelik başarımı (leave-one-out, n=393). (A) Sonsal olasılık eşiğine göre sınıflananlarda doğruluk (düz çizgi) ve sınıflanan birey oranı (kesikli çizgi). (B) Kalibrasyon: olasılığa göre eşit sayılı on dilimde ortalama tahmin edilen olasılık ve gözlenen erkek oranı, dikey çizgiler Wilson %95 güven aralığı, açık mavi köşegen kusursuz kalibrasyon. (C) Diskriminant fonksiyonu için Tippett grafiği: olabilirlik oranının onluk logaritması belirli bir değere (x) eşit ya da büyük olan erkek (düz mavi) ve kadın (kesikli turuncu) oranı; dikey çizgi olabilirlik oranının 1 olduğu noktadır. Koyu mavi üçgen diskriminant fonksiyonunu, turuncu daire lojistik regresyonu gösterir.",
+"gen": 15.5
+},
+{
+"t": "h",
+"x": "4.12.3. Ölçüm Hatasının Sınıflamaya Etkisi",
+"l": 3
+},
+{
+"t": "p",
+"x": "Ölçüm hatasının sınıflamaya etkisi, tüm örneklemde kurulan diskriminant fonksiyonu sabit tutularak ve altı değişkenin her birine ortalamasının %1, %2,5, %5 ve %10’u büyüklüğünde rastgele hata eklenerek 500 tekrarla incelenmiştir (Tablo 4.22). Hatasız ölçümlerde bu fonksiyonun doğruluğu %81,9 olup %1 hata düzeyinde %81,3, %2,5’te %79,5, %5’te %75,3 ve %10’da %67,4 olmuştur. 0,95 eşiğinde kesin karar verilen bireylerdeki doğruluk %2,5 hata düzeyine kadar %95’in üzerinde kalmış (%96,1), %5’te %90,8 ve %10’da %77,3 olmuştur. Bu analiz bir gözlemci güvenilirliği çalışması değildir; belirli bir ölçüm hatası düzeyinin sınıflamayı ne ölçüde etkileyeceğini gösteren bir duyarlılık analizidir."
+},
+{
+"t": "tablo",
+"k": "hata",
+"baslik": "Tablo 4.22. Ölçüm hatası senaryolarında diskriminant fonksiyonunun başarımı (500 tekrar, n=393)",
+"bas": [
+"Eklenen hata (ortalamanın %’si)",
+"Doğruluk % (2,5–97,5. yüzdelik)",
+"0,95 eşiğinde sınıflanan %",
+"0,95 eşiğinde doğruluk %"
+],
+"sat": [
+[
+"0,0",
+"81,9",
+"24,9",
+"–"
+],
+[
+"1,0",
+"81,3 (79,6–83,0)",
+"24,9",
+"97,7"
+],
+[
+"2,5",
+"79,5 (77,0–81,7)",
+"27,0",
+"96,1"
+],
+[
+"5,0",
+"75,3 (72,0–79,1)",
+"32,9",
+"90,8"
+],
+[
+"10,0",
+"67,4 (63,1–71,5)",
+"46,7",
+"77,3"
+]
+],
+"not": "Fonksiyon tüm örneklemde kurulmuş ve sabit tutulmuştur; bu nedenle hatasız satırdaki doğruluk leave-one-out değil öğrenme örneklemi doğruluğudur.",
+"oran": [
+1.6,
+1.6,
+1.2,
+1.2
+]
+},
+{
+"t": "h",
+"x": "4.12.4. Parçalı Kalıntılar İçin Alt Modeller",
+"l": 3
+},
+{
+"t": "p",
+"x": "Kafatasının yalnızca bir bölümünün bulunduğu durumlar için, belirli ölçüm gruplarının tümüyle kurulan diskriminant fonksiyonları Tablo 4.23’te verilmiştir. Yalnız sol orbitanın on ölçümüyle %81,2, yalnız sağ orbitanınkiyle %79,4 doğruluk elde edilmiştir. Hacim gerektirmeyen, kuru kemik üzerinde de alınabilecek on üç ölçümle doğruluk %79,4, yalnız apertür ölçümleriyle %72,8, yalnız mesafelerle %72,5, yalnız kenar kalınlıklarıyla %61,8 olmuştur. Kenar kalınlıklarıyla kurulan fonksiyon hiçbir bireyde 0,95 eşiğine ulaşmamıştır."
+},
+{
+"t": "tablo",
+"k": "altmodel",
+"baslik": "Tablo 4.23. Ölçüm gruplarına göre diskriminant fonksiyonlarının başarımı (leave-one-out, n=393)",
+"bas": [
+"Ölçüm grubu",
+"Doğruluk %",
+"Erkek %",
+"Kadın %",
+"EAA",
+"0,95 eşiğinde sınıflanan %",
+"0,95 eşiğinde doğruluk %"
+],
+"sat": [
+[
+"Yalnız sağ orbita (10 ölçüm)",
+"79,4",
+"78,6",
+"80,2",
+"0,861",
+"16,8",
+"92,4"
+],
+[
+"Yalnız sol orbita (10 ölçüm)",
+"81,2",
+"80,6",
+"81,7",
+"0,882",
+"23,4",
+"96,7"
+],
+[
+"Apertür ölçümleri (4)",
+"72,8",
+"68,9",
+"76,6",
+"0,801",
+"4,6",
+"94,4"
+],
+[
+"Kenar kalınlıkları (4)",
+"61,8",
+"66,8",
+"56,9",
+"0,661",
+"0,0",
+"–"
+],
+[
+"İnterorbital ve biorbital mesafeler (4)",
+"72,5",
+"71,4",
+"73,6",
+"0,786",
+"2,5",
+"80,0"
+],
+[
+"Hacim içermeyen ölçümler (13)",
+"79,4",
+"79,1",
+"79,7",
+"0,846",
+"14,2",
+"91,1"
+]
+],
+"not": "Her gruptaki tüm ölçümler (değişken seçimi yapılmadan) kullanılmıştır. Sağ ve sol gruplar genişlik, yükseklik, derinlik, kemik sınırlı hacim, apertür alanı ve çevresi ile dört kenar kalınlığını içerir; diğer gruplarda iki tarafın ortalaması kullanılmıştır.",
+"oran": [
+2.6,
+0.9,
+0.9,
+0.9,
+0.8,
+1.2,
+1.2
+]
+},
+{
+"t": "h",
+"x": "4.12.5. Tekrarlı Eğitim–Test Doğrulaması",
+"l": 3
+},
+{
+"t": "p",
+"x": "Örneklem 200 kez rastgele, cinsiyete göre tabakalanarak %70 eğitim ve %30 test kümesine ayrılmıştır. Altı değişkenli fonksiyon eğitim kümesinde yeniden kurulup test kümesine uygulandığında ortalama test doğruluğu %80,5 (2,5–97,5. yüzdelik %73,7–86,4) bulunmuştur. Değişken seçimi her eğitim kümesinde aşamalı yöntemle 40 aday ölçüm arasından baştan yapıldığında ortalama test doğruluğu %79,3 (%72,0–86,4) olmuş; her eğitim kümesinde ortalama 5,5 değişken (en az 3, en çok 8) seçilmiştir. En sık seçilen değişkenler sol orbital genişlik, sol inferior ve superior kenar kalınlıkları ile hacim ölçümleridir. Bu değerlerin leave-one-out doğruluğuna (%80,9) yakın olması, modelin örnekleme özgü bir uyumdan kaynaklanmadığını göstermektedir."
+},
+{
+"t": "h",
+"x": "4.12.6. Yaş ve Önsel Olasılığın Etkisi",
+"l": 3
+},
+{
+"t": "p",
+"x": "Lojistik regresyona yaş eklenmesi modeli anlamlı olarak iyileştirmiş (olabilirlik oranı testi χ²=9,07, sd=1, p=0,003), ancak leave-one-out doğruluğunu değiştirmemiştir (her iki modelde %81,4). Ölçümlerle yaş arasındaki etkileşim terimleri modele anlamlı katkı sağlamamıştır (χ²=6,88, sd=7, p=0,441); yani ölçümlerin cinsiyeti ayırt etme biçimi yaşla değişmemektedir. Yaş eklenmiş modelin doğruluğu 18–24 yaş grubunda %79,7, 25–44’te %82,6, 45–65’te %81,1; yaşsız modelinki sırasıyla %78,0, %81,9 ve %82,2 bulunmuştur."
+},
+{
+"t": "p",
+"x": "Önsel olasılığın etkisi, erkek olma önsel olasılığı 0,30, 0,50 ve 0,70 alınarak incelenmiştir. Diskriminant fonksiyonunda önsel 0,30’da toplam doğruluk %78,1 (erkek %66,3, kadın %89,8), 0,70’te %78,4 (erkek %89,8, kadın %67,0) olmuştur. Önsel olasılık değiştikçe sınıflama önselin yönüne kaymakta, eşit önselde iki cinsiyetin doğruluğu dengelenmektedir."
+},
+{
+"t": "h",
+"x": "4.12.7. Allometri Düzeltmeli Biçim ve Modülerlik",
+"l": 3
+},
+{
+"t": "p",
+"x": "Yalnız büyüklükle (log centroid büyüklüğü) kurulan diskriminant fonksiyonu %71,5, ilk on biçim bileşeniyle kurulan %80,4 doğruluk vermiştir. Biçimden cinsiyet içi havuzlanmış regresyonla büyüklüğe bağlı bileşen çıkarıldıktan sonra doğruluk %80,2 olmuş; biçim ve büyüklük birlikte (form) kullanıldığında doğruluk yükselerek %83,2 (EAA 0,900) olmuştur. Allometrik eğim iki cinsiyette farklı değildir (cinsiyet × log centroid büyüklüğü etkileşimi R²=0,0018, p=0,619; 999 kalıntı permütasyonu)."
+},
+{
+"t": "p",
+"x": "Kovaryans oranıyla yapılan modülerlik analizinde, medial noktalar (dakriyon ve maksillofrontale) ile lateral ve dikey noktalar (frontomalare orbitale, ektokonkiyon, superior ve inferior kenar orta noktaları) arasında anlamlı modülerlik bulunmuştur (CR=0,898, p=0,017; erkeklerde CR=0,917, p=0,026; kadınlarda CR=0,795, p=0,007). Üst ve alt noktalar arasında modülerlik bulunmamıştır (CR=1,008, p=0,175). Bu bulgu, orbita girişinin medial bölümünün lateral ve dikey bölümünden görece bağımsız değiştiğini göstermektedir."
 }
 ]

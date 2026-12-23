@@ -352,6 +352,8 @@ rows = [[r.ulke, r.olcum + (' †' if r.uyum == 'kısmen' else ''), v(r.kesim, 2
 TB('btyeni', 'Farklı popülasyonlardan türetilen kesim noktalarının bu örneklemdeki doğruluğu (n=393)', ['Kaynak popülasyon', 'Ölçüm', 'Kesim', 'Erkek %', 'Kadın %', 'Toplam %'], rows,
    'Kesim noktası kaynaktaki kadın ve erkek ortalamalarının orta noktasıdır. Kaynaklar: Çin, Ji ve ark. (163) ve Du ve ark. (164); Güney Afrika, Van der Walt ve Oettlé (165). d–ek genişliği ve buna dayalı indeks bu çalışmanın landmarklarından aynı tanımla hesaplanmıştır. †: kısmen uyumlu tanım.', oran=[2.0, 3.0, 1.0, 1.0, 1.0, 1.0])
 
+exec(open(B + 'bulgular_0CR.py', encoding='utf-8').read())
+
 tn, sn = {}, {}
 for b in K:
     if b['t'] == 'tablo': tn[b['k']] = len(tn) + 1; b['baslik'] = f'Tablo 4.{tn[b["k"]]}. ' + b['baslik']

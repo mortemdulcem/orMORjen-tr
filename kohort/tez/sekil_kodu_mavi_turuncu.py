@@ -174,7 +174,7 @@ ax.legend(frameon=False,loc='upper center',bbox_to_anchor=(0.45,-0.08),ncol=2); 
 # 1. Cohen d havuzlanmis SS ile, %95 GA normal yaklasimla (0CK); dolu daire BH q<0,05.
 SAVE(fig,'sekil_etki_buyuklugu.png',W_IN)
 # 9 literatur
-LR_=pd.read_csv('literatur_kesim_dogrulugu_393.csv'); D2=LR_.copy(); D2['et2']=(D2.kaynak.str.replace(r' \(\d+\)','',regex=True)+' – '+D2.olcum).str.replace(' ve ark.','',regex=False).str.replace(' (iki orbitanın yarısı)','',regex=False)
+LR_=pd.read_csv('literatur_kesim_dogrulugu_393.csv'); LR_=LR_[~LR_.kaynak.str.startswith('Scendoni')].reset_index(drop=True); D2=LR_.copy(); D2['et2']=(D2.kaynak.str.replace(r' \(\d+\)','',regex=True)+' – '+D2.olcum).str.replace(' ve ark.','',regex=False).str.replace(' (iki orbitanın yarısı)','',regex=False)
 D2=D2.sort_values('toplam'); fig,ax=plt.subplots(figsize=(3.3,7.0)); yy=np.arange(len(D2))
 ax.scatter(D2.erkek_dogru,yy,marker='^',c='#3A75AE',s=14,label='Erkek'); ax.scatter(D2.kadin_dogru,yy,marker='o',facecolors='#F8CBAD',edgecolors='#C55A11',s=14,label='Kadın'); ax.scatter(D2.toplam,yy,marker='s',c='#1F4E79',s=14,label='Toplam')
 ax.axvline(50,color='#6FA1D2',lw=.8,ls=':'); ax.axvline(80.9,color='#1F4E79',lw=.8,ls='--',label='Bu çalışma (%80,9)')

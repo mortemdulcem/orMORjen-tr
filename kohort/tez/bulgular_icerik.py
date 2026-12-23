@@ -44,6 +44,7 @@ U = pd.read_csv(B + 'tez_H2_tek_degiskenli.csv')
 H4 = pd.read_csv(B + 'tez_H4_bicim.csv').iloc[0]
 EK = json.load(open(R + 'bulgular_ek.json'))
 LKD = pd.read_csv(R + 'literatur_kesim_dogrulugu_393.csv')
+LKD = LKD[~LKD.kaynak.str.startswith('Scendoni')].reset_index(drop=True)  # 2B frontal goruntu, 3B BT ile karsilastirilmaz
 COR = pd.read_csv(R + 'korelasyon_matrisi.csv', index_col=0)
 YO = json.load(open(R + 'tez_yas_ozet.json')); YK = pd.read_csv(R + 'tez_yas_korelasyon.csv'); YN = pd.read_csv(R + 'tez_yas_ankova.csv')
 md = open(B + 'tez_H2_cok_degiskenli.md', encoding='utf-8').read()
@@ -320,7 +321,7 @@ P(f'Türk çalışmalarından alınan ölçütlerin toplam doğruluğu %{v(tr.to
   f'Kaynak çalışmanın kadın ve erkek ortalamaları bu örneklemin ortalamalarından küçük olduğunda sınıflama erkeğe, büyük olduğunda kadına kaymıştır. Hiçbir yayımlanmış ölçüt bu örneklemde aynı ölçümlerle elde edilen çok değişkenli fonksiyonun doğruluğuna (%{v(loos[0]["LOO"],1)}) ulaşmamıştır.')
 rows = [[r.kaynak, r['pop'], r.olcum, f'{v(r.K)} / {v(r.E)}', f'{v(r.bizim_K)} / {v(r.bizim_E)}', v(r.kesim), v(r.erkek_dogru, 1), v(r.kadin_dogru, 1), v(r.toplam, 1)] for _, r in LKD.iterrows()]
 TB('lit', f'Yayımlanmış ölçütlerin bu örneklemde doğruluğu (n={len(T)})', ['Kaynak', 'Popülasyon', 'Ölçüm', 'Kaynak K / E ort', 'Bu çalışma K / E ort', 'Kesim', 'Erkek %', 'Kadın %', 'Toplam %'], rows,
-   'Can ve ark. (89) için yayımlanmış diskriminant fonksiyonları (D>0 erkek), diğerleri için kaynaktaki kadın ve erkek ortalamalarının orta noktası kullanılmıştır. Sigron ve ark. (100) iki orbitanın toplam hacmini bildirdiğinden değer ikiye bölünmüştür. K: kadın, E: erkek.', oran=[2.3, 1.5, 2.0, 1.5, 1.5, 1.1, 1.2, 1.2, 1.4])
+   'Can ve ark. (89) için yayımlanmış diskriminant fonksiyonları (D>0 erkek), diğerleri için kaynaktaki kadın ve erkek ortalamalarının orta noktası kullanılmıştır. Sigron ve ark. (100) iki orbitanın toplam hacmini bildirdiğinden değer ikiye bölünmüştür. Scendoni ve ark. (93) ölçümlerini üç boyutlu rekonstrüksiyon yerine tek bir iki boyutlu frontal görüntü üzerinde yaptığından tabloya alınmamıştır. K: kadın, E: erkek.', oran=[2.3, 1.5, 2.0, 1.5, 1.5, 1.1, 1.2, 1.2, 1.4])
 SK('lit', 'sekil_literatur_dogruluk.png', 'Yayımlanmış ölçütlerin bu örneklemde doğruluğu. Mavi üçgen erkeklerde, turuncu daire kadınlarda, koyu mavi kare toplamda doğru sınıflama oranıdır. Mavi noktalı dikey çizgi şans düzeyi (%50), koyu mavi kesikli çizgi bu çalışmanın çok değişkenli diskriminant fonksiyonunun doğruluğudur (%80,9).')
 
 P(f'Farklı popülasyonlarda bilgisayarlı tomografiyle yapılan ve bu çalışmanın ölçüm tanımıyla uyumlu ya da kısmen uyumlu ölçüm bildiren yeni kaynaklardan türetilen {len(BTU)} kesim noktası da bu örnekleme uygulanmıştır ({{T:btyeni}}). '

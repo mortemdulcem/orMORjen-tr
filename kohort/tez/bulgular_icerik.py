@@ -40,7 +40,7 @@ D = pd.read_csv(B + 'istatistik_tanimlayici.csv'); D = D[D.kume == 'birincil'].s
 S = pd.read_csv(B + 'istatistik_sag_sol.csv'); S = S[S.kume == 'birincil']
 G = json.load(open(B + 'gm_25_43_ozet.json'))
 H1 = pd.read_csv(B + 'tez_H1_cinsiyet_karsilastirma.csv')
-U = pd.read_csv(B + 'tez_H2_tek_degiskenli.csv')
+U = pd.read_csv(B + 'tez_tek_degiskenli_48.csv').sort_values('LOO_toplam', ascending=False).reset_index(drop=True)  # 0CK'nin 27 degiskeni + 0CP genislemesi
 H4 = pd.read_csv(B + 'tez_H4_bicim.csv').iloc[0]
 EK = json.load(open(R + 'bulgular_ek.json'))
 LKD = pd.read_csv(R + 'literatur_kesim_dogrulugu_393.csv')
@@ -203,15 +203,24 @@ SK('korcins', 'sekil_korelasyon_cinsiyet.png', 'Orbital parametrelerin Pearson k
 
 Hd('4.7. TEK DEĞİŞKENLİ CİNSİYET TAHMİNİ')
 t3 = U.head(4)
-P('Her parametre için tek değişkenli diskriminant fonksiyonu, kesim noktası ve ROC analizi {T:tek}’de verilmiştir. Parametreler leave-one-out doğruluğuna göre sıralandığında en yüksek doğruluk ' +
-  liste(f'{kisa(r.degisken)} (%{v(r.LOO_toplam,1)}; EAA {v(r.AUC)})' for _, r in t3.iterrows()) + ' ile elde edilmiştir.')
+def ad48(c): return ad(c).replace(' (', ', iki taraf ortalaması (', 1) if c.endswith('_ort') else ad(c)
+AIs = U[U.degisken.str.startswith('AI_')]; hac = U[U.degisken.str.startswith('hacim')]; dig = U[~U.degisken.str.startswith('hacim')]
+ns = U[U.p >= 0.05]
+P(f'{len(U)} parametrenin her biri için tek değişkenli diskriminant fonksiyonu, kesim noktası, Wilks λ ve ROC analizi {{T:tek}}’de verilmiştir. Parametreler leave-one-out doğruluğuna göre sıralandığında en yüksek doğruluk ' +
+  liste(f'{kisa(r.degisken)}{" (iki taraf ortalaması)" if r.degisken.endswith("_ort") else ""} (%{v(r.LOO_toplam,1)}; EAA {v(r.AUC)})' for _, r in t3.iterrows()) + ' ile elde edilmiştir. '
+  f'{int((U.LOO_toplam >= 70).sum())} parametrenin doğruluğu %70 ve üzerinde, {int(((U.LOO_toplam >= 60) & (U.LOO_toplam < 70)).sum())} parametreninki %60–70 arasında, {int((U.LOO_toplam < 60).sum())} parametreninki %60’ın altında kalmıştır.')
 P(f'Orbital hacimde kesim noktası sağda {v(Ui.loc["hacimK_sag","kesim"])} cm³, solda {v(Ui.loc["hacimK_sol","kesim"])} cm³ bulunmuştur; bu değerin üzerindeki hacimler erkek, altındakiler kadın olarak sınıflanmaktadır. '
-  f'Sol hacimle erkeklerde %{v(Ui.loc["hacimK_sol","LOO_E"],1)}, kadınlarda %{v(Ui.loc["hacimK_sol","LOO_K"],1)} doğru sınıflama sağlanmıştır. '
+  f'Sol hacimle erkeklerde %{v(Ui.loc["hacimK_sol","LOO_E"],1)}, kadınlarda %{v(Ui.loc["hacimK_sol","LOO_K"],1)} doğru sınıflama sağlanmıştır. Kırpılmamış hacmin doğruluğu (sol %{v(Ui.loc["hacim_sol","LOO_toplam"],1)}) kırpılmış hacimle aynı düzeydedir. '
   f'Orbital genişlikte sol taraf (%{v(Ui.loc["OW_sol","LOO_toplam"],1)}) sağ taraftan (%{v(Ui.loc["OW_sag","LOO_toplam"],1)}) daha ayırt edicidir. İki biorbital tanım arasında ektokonşiyon tanımı (%{v(Ui.loc["BOW_ek","LOO_toplam"],1)}) frontomalare orbitale tanımından (%{v(Ui.loc["BOW_fmo","LOO_toplam"],1)}) daha yüksek doğruluk vermiştir.')
-P('EAA güven aralığı 0,5’i içeren, yani tek başına şans düzeyinden ayrılmayan parametreler şunlardır: ' + liste(kisa(c) for c in U.degisken[U.AUC_GA_alt <= 0.5]) + '.')
-rows = [[ad(r.degisken), v(r.katsayi, 4), v(r.sabit, 3), v(r.kesim), v(r.LOO_E, 1), v(r.LOO_K, 1), v(r.LOO_toplam, 1), f'{v(r.AUC)} ({v(r.AUC_GA_alt)}–{v(r.AUC_GA_ust)})', v(r.Youden_kesim)] for _, r in U.iterrows()]
-TB('tek', 'Tek değişkenli diskriminant fonksiyonları ve ROC analizi (doğruluk sırasına göre)', ['Parametre', 'Katsayı', 'Sabit', 'Kesim noktası', 'Erkek %', 'Kadın %', 'Toplam %', 'EAA (%95 GA)', 'Youden kesimi'], rows,
-   'D = katsayı × ölçüm + sabit; D>0 erkek. Doğruluklar leave-one-out çapraz doğrulamayla hesaplanmıştır. EAA: eğri altında kalan alan.')
+P(f'İki tarafın ortalaması, en iyi tek taraf ölçümünden daha yüksek doğruluk vermemiştir: orbital hacimde ortalama %{v(Ui.loc["hacimK_ort","LOO_toplam"],1)}, sol %{v(Ui.loc["hacimK_sol","LOO_toplam"],1)}; orbital genişlikte ortalama %{v(Ui.loc["OW_ort","LOO_toplam"],1)}, sol %{v(Ui.loc["OW_sol","LOO_toplam"],1)}; '
+  f'apertür çevresinde ortalama %{v(Ui.loc["APcevre_ort","LOO_toplam"],1)}, sol %{v(Ui.loc["APcevre_sol","LOO_toplam"],1)} olmuştur. '
+  f'Asimetri indekslerinin tek başına doğruluğu %{v(AIs.LOO_toplam.min(),1)}–{v(AIs.LOO_toplam.max(),1)} arasında kalmıştır; en yüksek değer {liste(kisa(c) for c in AIs.degisken[AIs.LOO_toplam == AIs.LOO_toplam.max()])} ile elde edilmiştir.')
+P(f'Posterior olasılığı 0,95 ve üzerinde ya da 0,05 ve altında olan, yani kesin karar verilebilen bireylerin oranı yalnız hacim parametrelerinde %10’u aşmıştır (%{v(hac.post95_oran.min(),1)}–{v(hac.post95_oran.max(),1)}); bu bireylerde doğruluk %{v(hac.post95_dogru.min(),1)}–{v(hac.post95_dogru.max(),1)} olmuştur. '
+  f'Diğer parametrelerde bu oran en çok %{v(dig.post95_oran.max(),1)} olup bireylerin büyük çoğunluğu tek bir ölçümle kesin olarak sınıflanamamıştır. '
+  f'Tek değişkenli diskriminant analizinde cinsiyet farkı anlamlı olmayan {len(ns)} parametrede (Wilks λ için p≥0,05) leave-one-out doğruluğu %{v(ns.LOO_toplam.min(),1)}–{v(ns.LOO_toplam.max(),1)} arasında, yani şans düzeyinde ya da altında kalmıştır; bu parametrelerin tek başına ayırıcı değeri yoktur.')
+rows = [[ad48(r.degisken), v(r.katsayi, 4), v(r.sabit, 3), v(r.kesim), v(r.wilks, 3), v(r.LOO_E, 1), v(r.LOO_K, 1), v(r.LOO_toplam, 1), f'{v(r.AUC)} ({v(r.AUC_GA_alt)}–{v(r.AUC_GA_ust)})', v(r.Youden_kesim)] for _, r in U.iterrows()]
+TB('tek', f'{len(U)} parametrenin her biri için tek değişkenli diskriminant fonksiyonu ve ROC analizi (doğruluk sırasına göre)', ['Parametre', 'Katsayı', 'Sabit', 'Kesim noktası', 'Wilks λ', 'Erkek %', 'Kadın %', 'Toplam %', 'EAA (%95 GA)', 'Youden kesimi'], rows,
+   'D = katsayı × ölçüm + sabit; D>0 erkek. Doğruluklar leave-one-out çapraz doğrulamayla hesaplanmıştır. Wilks λ: tek değişkenli diskriminant analizinde gruplar arası ayrımın ölçüsü (1’e yakın değer ayrımın zayıf olduğunu gösterir). EAA: eğri altında kalan alan; %95 güven aralığı 2000 bootstrap yinelemesiyle hesaplanmıştır. İki taraf ortalaması: sağ ve sol değerlerin ortalaması.', oran=[2.6, 1.05, 1.1, 1.1, 0.85, 0.9, 0.9, 1.1, 2.1, 1.1])
 
 Hd('4.8. ÇOK DEĞİŞKENLİ CİNSİYET TAHMİNİ')
 sec = ast.literal_eval(re.search(r"Seçilen: (\[.*?\])", md).group(1)); wl = float(re.search(r'Wilks lambda ([\d.]+)', md).group(1))

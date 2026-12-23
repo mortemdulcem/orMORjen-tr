@@ -2722,6 +2722,87 @@
 "oran": null
 },
 {
+"t": "p",
+"x": "Diskriminant fonksiyonunun özdeğeri 0,823, kanonik korelasyonu 0,672 bulunmuş; fonksiyonun ayırıcılığı Wilks lambda sınamasıyla anlamlıdır (λ=0,548, χ²=233,0, sd=6, p<0,001). Lojistik regresyon modeli sabit modele göre anlamlı bir iyileşme sağlamıştır (omnibus χ²=230,9, sd=7, p<0,001; −2 log olabilirlik 314,0). Model açıklayıcılığı Cox–Snell R² 0,444, Nagelkerke R² 0,592 olup Hosmer–Lemeshow sınamasında gözlenen ve beklenen değerler arasında anlamlı fark bulunmamıştır (χ²=8,79, sd=8, p=0,360), yani model veriye uyumludur."
+},
+{
+"t": "p",
+"x": "İki modelin leave-one-out tahminlerinden hesaplanan başarım ölçütleri Tablo 4.14’te verilmiştir. Erkek pozitif sınıf alındığında duyarlılık diskriminant fonksiyonunda %79,6, lojistik regresyonda %81,1; özgüllük sırasıyla %82,2 ve %81,7 olmuştur. Eğri altında kalan alan diskriminant fonksiyonunda 0,888 (%95 GA 0,856–0,917), lojistik regresyonda 0,887 (%95 GA 0,854–0,917) olup iki modelin güven aralıkları büyük ölçüde örtüşmektedir. Yeniden yerine koyma doğruluğu ile leave-one-out doğruluğu arasındaki fark diskriminant fonksiyonunda 1,0, lojistik regresyonda 1,0 puandır; bu küçük fark modellerin örnekleme aşırı uyum göstermediğini düşündürmektedir."
+},
+{
+"t": "tablo",
+"k": "basarim",
+"baslik": "Tablo 4.14. Çok değişkenli modellerin başarım ölçütleri (n=393)",
+"bas": [
+"Ölçüt",
+"Diskriminant fonksiyonu (6 değişken)",
+"Lojistik regresyon (7 değişken)"
+],
+"sat": [
+[
+"Doğruluk, yeniden yerine koyma (%)",
+"81,9",
+"82,4"
+],
+[
+"Doğruluk, leave-one-out (%)",
+"80,9",
+"81,4"
+],
+[
+"Duyarlılık (%)",
+"79,6",
+"81,1"
+],
+[
+"Özgüllük (%)",
+"82,2",
+"81,7"
+],
+[
+"Pozitif kestirim değeri (%)",
+"81,7",
+"81,5"
+],
+[
+"Negatif kestirim değeri (%)",
+"80,2",
+"81,3"
+],
+[
+"Cohen kappa",
+"0,618",
+"0,628"
+],
+[
+"EAA (%95 GA)",
+"0,888 (0,856–0,917)",
+"0,887 (0,854–0,917)"
+],
+[
+"Brier skoru",
+"0,136",
+"0,136"
+],
+[
+"Kesin karar verilen birey (%)",
+"24,9",
+"22,4"
+],
+[
+"Kesin kararda doğruluk (%)",
+"96,9",
+"98,9"
+]
+],
+"not": "Erkek pozitif sınıf alınmıştır. Yeniden yerine koyma dışındaki tüm ölçütler leave-one-out tahminlerinden hesaplanmıştır. EAA: eğri altında kalan alan (%95 GA 2000 bootstrap yinelemesiyle). Brier skoru: olasılık tahminlerinin ortalama kare hatası (küçük değer daha iyi). Kesin karar: erkek olma olasılığı ≥0,95 ya da ≤0,05 olan bireyler.",
+"oran": [
+3.0,
+2.0,
+2.0
+]
+},
+{
 "t": "sekil",
 "k": "skor",
 "dosya": "sekil_diskriminant_skor.png",
@@ -2739,7 +2820,7 @@
 "t": "sekil",
 "k": "roc",
 "dosya": "sekil_roc.png",
-"alt": "Şekil 4.10. Çok değişkenli diskriminant fonksiyonu (leave-one-out olasılığı) ve en ayırt edici üç tek parametre için ROC eğrileri. Koyu mavi çizgi türleri modelleri ayırır (düz: çok değişkenli; kesikli, kesik-noktalı ve noktalı: tek parametreler); açık mavi köşegen şans düzeyidir. EAA: eğri altında kalan alan.",
+"alt": "Şekil 4.10. Çok değişkenli modeller (leave-one-out olasılığı) ve en ayırt edici üç tek parametre için ROC eğrileri. Koyu mavi düz çizgi diskriminant fonksiyonunu, turuncu düz çizgi lojistik regresyonu; koyu mavi kesikli, kesik-noktalı ve noktalı çizgiler tek parametreleri gösterir; açık mavi köşegen şans düzeyidir. EAA: eğri altında kalan alan.",
 "gen": 9
 },
 {
@@ -2767,7 +2848,7 @@
 },
 {
 "t": "p",
-"x": "Erkek ve kadın ortalama biçimleri arasındaki Procrustes uzaklığı 0,0243 bulunmuş ve permütasyon testinde anlamlıdır (p<0,001; 10 000 permütasyon). Procrustes uzaklıklarına dayalı permütasyonlu varyans çözümlemesinde cinsiyetin açıkladığı biçim varyansı %5,6 olmuştur (Goodall F=23,39, permütasyon p<0,001; Tablo 4.14). Cinsiyetler en belirgin biçimde PC3 boyunca ayrışmaktadır (d=−1,18; Şekil 4.13). Cinsiyet ortalamaları arasında en çok yer değiştiren noktalar dacryon ve maksillofrontaledir; ektokonşiyon ve orbitale en az yer değiştirmiştir (Şekil 4.14). İlk on temel bileşen skoruyla kurulan diskriminant fonksiyonu leave-one-out çapraz doğrulamada %80,4 doğruluk (erkek %80,1, kadın %80,7) sağlamıştır."
+"x": "Erkek ve kadın ortalama biçimleri arasındaki Procrustes uzaklığı 0,0243 bulunmuş ve permütasyon testinde anlamlıdır (p<0,001; 10 000 permütasyon). Procrustes uzaklıklarına dayalı permütasyonlu varyans çözümlemesinde cinsiyetin açıkladığı biçim varyansı %5,6 olmuştur (Goodall F=23,39, permütasyon p<0,001; Tablo 4.15). Cinsiyetler en belirgin biçimde PC3 boyunca ayrışmaktadır (d=−1,18; Şekil 4.13). Cinsiyet ortalamaları arasında en çok yer değiştiren noktalar dacryon ve maksillofrontaledir; ektokonşiyon ve orbitale en az yer değiştirmiştir (Şekil 4.14). İlk on temel bileşen skoruyla kurulan diskriminant fonksiyonu leave-one-out çapraz doğrulamada %80,4 doğruluk (erkek %80,1, kadın %80,7) sağlamıştır."
 },
 {
 "t": "h",
@@ -2781,7 +2862,7 @@
 {
 "t": "tablo",
 "k": "gm",
-"baslik": "Tablo 4.14. Biçimde cinsiyet farkına ilişkin geometrik morfometrik bulgular",
+"baslik": "Tablo 4.15. Biçimde cinsiyet farkına ilişkin geometrik morfometrik bulgular",
 "bas": [
 "Ölçüt",
 "Değer",
@@ -2922,7 +3003,7 @@
 {
 "t": "tablo",
 "k": "pcyuk",
-"baslik": "Tablo 4.15. İlk beş temel bileşenin varyans payları, en çok yük taşıyan noktalar ve cinsiyet farkı",
+"baslik": "Tablo 4.16. İlk beş temel bileşenin varyans payları, en çok yük taşıyan noktalar ve cinsiyet farkı",
 "bas": [
 "Bileşen",
 "Varyans (%)",
@@ -2985,7 +3066,7 @@
 },
 {
 "t": "p",
-"x": "Cinsiyet farkı PC1 (d=−0,63) ve PC3 (d=−1,18) boyunca belirgin, PC2’de küçüktür; PC4 ve PC5’te anlamlı fark bulunmamıştır (Tablo 4.15)."
+"x": "Cinsiyet farkı PC1 (d=−0,63) ve PC3 (d=−1,18) boyunca belirgin, PC2’de küçüktür; PC4 ve PC5’te anlamlı fark bulunmamıştır (Tablo 4.16)."
 },
 {
 "t": "h",
@@ -2994,7 +3075,7 @@
 },
 {
 "t": "p",
-"x": "Ana sonuçların standart kraniyometri kılavuzlarında tanımlı olmayan iki noktaya (superior kenar orta noktası ve orbita apeksi) ve orbitaya özgü olarak doğrulanmamış kenar kalınlığı ölçümüne bağlı olup olmadığı, analizler bu noktalardan türetilen ölçümler çıkarılarak yinelenerek sınanmıştır (Tablo 4.16). Model S1’de orbital yükseklik, orbital indeks, orbital derinlik, kenar kalınlıkları ve 12 noktalı centroid büyüklüğü aday havuzundan çıkarılmış, centroid büyüklüğü 10 standart noktadan yeniden hesaplanmıştır; Model S2’de bunlara ek olarak orbital hacim çıkarılmıştır."
+"x": "Ana sonuçların standart kraniyometri kılavuzlarında tanımlı olmayan iki noktaya (superior kenar orta noktası ve orbita apeksi) ve orbitaya özgü olarak doğrulanmamış kenar kalınlığı ölçümüne bağlı olup olmadığı, analizler bu noktalardan türetilen ölçümler çıkarılarak yinelenerek sınanmıştır (Tablo 4.17). Model S1’de orbital yükseklik, orbital indeks, orbital derinlik, kenar kalınlıkları ve 12 noktalı centroid büyüklüğü aday havuzundan çıkarılmış, centroid büyüklüğü 10 standart noktadan yeniden hesaplanmıştır; Model S2’de bunlara ek olarak orbital hacim çıkarılmıştır."
 },
 {
 "t": "p",
@@ -3007,7 +3088,7 @@
 {
 "t": "tablo",
 "k": "duy",
-"baslik": "Tablo 4.16. Standart tanımlı noktalarla sınırlı modellerde cinsiyet tahmini (leave-one-out doğruluk, %)",
+"baslik": "Tablo 4.17. Standart tanımlı noktalarla sınırlı modellerde cinsiyet tahmini (leave-one-out doğruluk, %)",
 "bas": [
 "Model",
 "Yöntem",
@@ -3109,7 +3190,7 @@
 },
 {
 "t": "p",
-"x": "Orbita ölçümleri için Türk ve diğer popülasyonlarda yayımlanmış kadın ve erkek ortalamaları ile diskriminant fonksiyonları bu çalışmanın aynı adlı ölçümlerine uygulanmıştır (Tablo 4.17, Şekil 4.19). Yayımlanmış fonksiyonu olan çalışmada (89) kaynakta bildirilen katsayılar, diğerlerinde kadın ve erkek ortalamalarının orta noktası kesim noktası olarak kullanılmıştır. Uygulanan 27 ölçütün 21 tanesi Türk, 6 tanesi diğer popülasyonlardan alınmıştır."
+"x": "Orbita ölçümleri için Türk ve diğer popülasyonlarda yayımlanmış kadın ve erkek ortalamaları ile diskriminant fonksiyonları bu çalışmanın aynı adlı ölçümlerine uygulanmıştır (Tablo 4.18, Şekil 4.19). Yayımlanmış fonksiyonu olan çalışmada (89) kaynakta bildirilen katsayılar, diğerlerinde kadın ve erkek ortalamalarının orta noktası kesim noktası olarak kullanılmıştır. Uygulanan 27 ölçütün 21 tanesi Türk, 6 tanesi diğer popülasyonlardan alınmıştır."
 },
 {
 "t": "p",
@@ -3118,7 +3199,7 @@
 {
 "t": "tablo",
 "k": "lit",
-"baslik": "Tablo 4.17. Yayımlanmış ölçütlerin bu örneklemde doğruluğu (n=393)",
+"baslik": "Tablo 4.18. Yayımlanmış ölçütlerin bu örneklemde doğruluğu (n=393)",
 "bas": [
 "Kaynak",
 "Popülasyon",
@@ -3451,12 +3532,12 @@
 },
 {
 "t": "p",
-"x": "Farklı popülasyonlarda bilgisayarlı tomografiyle yapılan ve bu çalışmanın ölçüm tanımıyla uyumlu ya da kısmen uyumlu ölçüm bildiren yeni kaynaklardan türetilen 20 kesim noktası da bu örnekleme uygulanmıştır (Tablo 4.18). Doğruluk %42,5–%74,8 arasında kalmıştır. En yüksek doğruluk Çin örnekleminden türetilen orbital hacim (%74,8) ve biorbital genişlik kesimleriyle elde edilmiştir. Çin ve Güney Afrika ölçütleri bu örneklemde sınıflamayı tek bir cinsiyete kaydırmıştır: Çin örnekleminin orbital genişlik ve yükseklik kesimleri bireylerin büyük bölümünü erkek, Güney Afrika örneklemlerinin d–ek genişlik kesimleri büyük bölümünü kadın olarak sınıflamıştır."
+"x": "Farklı popülasyonlarda bilgisayarlı tomografiyle yapılan ve bu çalışmanın ölçüm tanımıyla uyumlu ya da kısmen uyumlu ölçüm bildiren yeni kaynaklardan türetilen 20 kesim noktası da bu örnekleme uygulanmıştır (Tablo 4.19). Doğruluk %42,5–%74,8 arasında kalmıştır. En yüksek doğruluk Çin örnekleminden türetilen orbital hacim (%74,8) ve biorbital genişlik kesimleriyle elde edilmiştir. Çin ve Güney Afrika ölçütleri bu örneklemde sınıflamayı tek bir cinsiyete kaydırmıştır: Çin örnekleminin orbital genişlik ve yükseklik kesimleri bireylerin büyük bölümünü erkek, Güney Afrika örneklemlerinin d–ek genişlik kesimleri büyük bölümünü kadın olarak sınıflamıştır."
 },
 {
 "t": "tablo",
 "k": "btyeni",
-"baslik": "Tablo 4.18. Farklı popülasyonlardan türetilen kesim noktalarının bu örneklemdeki doğruluğu (n=393)",
+"baslik": "Tablo 4.19. Farklı popülasyonlardan türetilen kesim noktalarının bu örneklemdeki doğruluğu (n=393)",
 "bas": [
 "Kaynak popülasyon",
 "Ölçüm",

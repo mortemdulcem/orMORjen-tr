@@ -121,13 +121,15 @@ SAVE(fig,'sekil_cinsiyet_kutu.png',W_IN)
 H=['hacimK_sol','OW_sol','kal_sup_sol','kal_inf_sol','APalan_sol','OH_sag']
 pl=cross_val_predict(LDA(),T[H].values,y,cv=LeaveOneOut(),method='predict_proba')[:,1]
 fig,ax=plt.subplots(figsize=(3.5,4.2))
-for (lab,s,st) in [('Çok değişkenli diskriminant (6 değişken)',pl,'-'),('Hacim sol',T.hacimK_sol.values,'--'),('Genişlik sol',T.OW_sol.values,'-.'),('Biorbital ek–ek',T.BOW_ek.values,':')]:
-    f_,t_,_=roc_curve(y,s); ax.plot(f_,t_,'#1F4E79',ls=st,lw=1.2,label=f'{lab}; EAA {roc_auc_score(y,s):.2f}'.replace('.',','))
+_lr=np.load(B+'loo_olasilik_LR.npy'); assert (_lr[:,0]==y).all()
+for (lab,s,st,cl) in [('Çok değişkenli diskriminant (6 değişken)',pl,'-','#1F4E79'),('Lojistik regresyon (7 değişken)',_lr[:,1],'-','#E07B39'),('Hacim sol',T.hacimK_sol.values,'--','#1F4E79'),('Genişlik sol',T.OW_sol.values,'-.','#1F4E79'),('Biorbital ek–ek',T.BOW_ek.values,':','#1F4E79')]:
+    f_,t_,_=roc_curve(y,s); ax.plot(f_,t_,cl,ls=st,lw=1.2,label=f'{lab}; EAA {roc_auc_score(y,s):.2f}'.replace('.',','))
 ax.plot([0,1],[0,1],color='#6FA1D2',lw=.8); ax.set_xlabel('1 − özgüllük'); ax.set_ylabel('Duyarlılık'); vf(ax); ax.margins(0.02); ax.legend(loc='upper center',bbox_to_anchor=(0.45,-0.2),fontsize=7,frameon=False)
-# Shows: ROC egrileri: 1-ozgulluk yatay, duyarlilik dikey; cok degiskenli diskriminant (LOO) EAA 0,89, hacim sol 0,86, genislik sol 0,81, biorbital 0,79.
+# Shows: ROC egrileri: 1-ozgulluk yatay, duyarlilik dikey; diskriminant (LOO) EAA 0,89, lojistik regresyon (LOO) 0,89, hacim sol 0,86, genislik sol 0,81, biorbital 0,79.
+# Changed: lojistik regresyon (LOO) egrisi turuncu eklendi.
 # Changed: mavi-turuncu palet (erkek mavi, kadin turuncu; arastirmaci istegi 2026-12-23); 800 dpi.
 # Methods:
-# 1. Tek olculerde ham deger, cok degiskenli modelde leave-one-out posterior olasilik.
+# 1. Tek olculerde ham deger, cok degiskenli modellerde (diskriminant ve lojistik regresyon) leave-one-out olasilik.
 SAVE(fig,'sekil_roc.png',3.5)
 sc=LDA().fit(T[H].values,y).transform(T[H].values).ravel()
 fig,ax=plt.subplots(figsize=(3.5,2.6)); bins=np.linspace(sc.min(),sc.max(),30)

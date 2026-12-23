@@ -350,7 +350,7 @@ P(f'Farklı popülasyonlarda bilgisayarlı tomografiyle yapılan ve bu çalışm
   'Çin ve Güney Afrika ölçütleri bu örneklemde sınıflamayı tek bir cinsiyete kaydırmıştır: Çin örnekleminin orbital genişlik ve yükseklik kesimleri bireylerin büyük bölümünü erkek, Güney Afrika örneklemlerinin d–ek genişlik kesimleri büyük bölümünü kadın olarak sınıflamıştır.')
 rows = [[r.ulke, r.olcum + (' †' if r.uyum == 'kısmen' else ''), v(r.kesim, 2 if r.kesim < 200 else 0), v(r.erkek, 1), v(r.kadin, 1), v(r.toplam, 1)] for r in BTU.itertuples()]
 TB('btyeni', 'Farklı popülasyonlardan türetilen kesim noktalarının bu örneklemdeki doğruluğu (n=393)', ['Kaynak popülasyon', 'Ölçüm', 'Kesim', 'Erkek %', 'Kadın %', 'Toplam %'], rows,
-   'Kesim noktası kaynaktaki kadın ve erkek ortalamalarının orta noktasıdır. Kaynaklar: Çin, Ji ve ark. 2010 ve J Ophthalmol 2019; Güney Afrika, Van der Walt ve Oettlé 2024. d–ek genişliği ve buna dayalı indeks bu çalışmanın landmarklarından aynı tanımla hesaplanmıştır. †: kısmen uyumlu tanım.', oran=[2.0, 3.0, 1.0, 1.0, 1.0, 1.0])
+   'Kesim noktası kaynaktaki kadın ve erkek ortalamalarının orta noktasıdır. Kaynaklar: Çin, Ji ve ark. (163) ve Du ve ark. (164); Güney Afrika, Van der Walt ve Oettlé (165). d–ek genişliği ve buna dayalı indeks bu çalışmanın landmarklarından aynı tanımla hesaplanmıştır. †: kısmen uyumlu tanım.', oran=[2.0, 3.0, 1.0, 1.0, 1.0, 1.0])
 
 tn, sn = {}, {}
 for b in K:

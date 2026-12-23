@@ -51,6 +51,13 @@ def od(c): r = D.loc[c]; return f'{v(r.ort)} ± {v(r.SS)}'
 def ar(c): r = D.loc[c]; return f'{v(r["min"])}–{v(r.maks)}'
 H1i = H1.set_index('degisken'); Ui = U.set_index('degisken'); YF = EK['yuzde_fark']
 
+
+YG = pd.read_csv(B + 'tez_yasgrubu_cinsiyet.csv'); YGA = pd.read_csv(B + 'tez_yasgrubu_anova.csv'); YGD = pd.read_csv(B + 'tez_yasgrubu_dfa.csv')
+LMF = pd.read_csv(B + 'tez_bicim_landmark_fark.csv'); EDM = pd.read_csv(B + 'tez_bicim_edma.csv'); PCY = pd.read_csv(B + 'tez_bicim_pca_yuk.csv'); ASB = pd.read_csv(B + 'tez_bicim_asimetri.csv').iloc[0]
+BTU = pd.read_csv(B + 'tez_populasyon_bt_uygulama.csv')
+NAD = {'d': 'dacryon', 'mf': 'maksillofrontale', 'fmo': 'frontomalare orbitale', 'ek': 'ektokonşiyon', 'mso': 'superior kenar orta noktası', 'o': 'orbitale'}
+def nad(a): b, t = a.split('-'); return f'{NAD[b]} ({"sağ" if t == "r" else "sol"})'
+
 Hd('4. BULGULAR', 1)
 Hd('4.1. ÖRNEKLEM ÖZELLİKLERİ')
 P(f'Çalışmaya {len(k400)} bireyin bilgisayarlı tomografi tetkiki alınmıştır. Tetkiklerin görüntü verisi voksel düzeyinde karşılaştırıldığında {len(muk)} tetkikin başka bir tetkikin yinelenmiş kaydı olduğu belirlenmiş; her çiftte yalnızca bir kayıt analize alınmıştır. '
@@ -132,6 +139,27 @@ TB('ankova', 'Yaşla ilişkili parametrelerde yaşa göre düzeltilmiş cinsiyet
    'Cinsiyet farkı erkek − kadın olarak verilmiştir.')
 SK('yas', 'sekil_yas.png', 'Yaş ile orbital hacim (a) ve lateral kenar kalınlığı (b) arasındaki ilişki. Boş daire ve kesikli doğru kadın, gri üçgen ve düz doğru erkek.')
 
+
+Hd('4.5.1. Yaş Gruplarında Cinsiyet Farkı', 3)
+nsig = YG[YG.q < 0.05].groupby('grup').size(); GR = ['18–24', '25–44', '45–65']; ny = YG.groupby('grup').size()
+emin = YGA.sort_values('p_etk').iloc[0]
+P(f'Örneklem 18–24 (n={int(YGD.set_index("grup").loc["18–24","n"])}), 25–44 (n={int(YGD.set_index("grup").loc["25–44","n"])}) ve 45–65 (n={int(YGD.set_index("grup").loc["45–65","n"])}) yaş gruplarına ayrılarak cinsiyet farkı her grupta ayrı sınanmıştır ({{T:yasgrup}}, {{S:yasgrup}}). '
+  f'İncelenen {int(ny.iloc[0])} parametreden cinsiyete göre anlamlı farklılık gösterenlerin sayısı 18–24 yaş grubunda {int(nsig.get("18–24",0))}, 25–44 yaş grubunda {int(nsig.get("25–44",0))} ve 45–65 yaş grubunda {int(nsig.get("45–65",0))} olmuştur (BH q<0,05). '
+  'Orbital hacim, orbital genişlik ve biorbital genişlik üç yaş grubunda da erkeklerde, superior kenar kalınlığı üç yaş grubunda da kadınlarda büyüktür. '
+  f'Cinsiyet ile yaş grubu arasındaki etkileşim iki yönlü varyans analizinde hiçbir parametrede düzeltme sonrası anlamlı bulunmamıştır (en küçük düzeltilmemiş p={pf(emin.p_etk)}, {kisa(emin.degisken)}; q={pf(emin.q_etk)}). '
+  'Buna göre orbitadaki cinsiyet farkının büyüklüğü incelenen yaş aralığında yaşa göre değişmemektedir.')
+dg = YGD.set_index('grup')
+P(f'Tüm örneklemde kurulan altı değişkenli diskriminant fonksiyonunun leave-one-out sınıflama doğruluğu 18–24 yaş grubunda %{v(dg.loc["18–24","dogru_top"],1)}, 25–44 yaş grubunda %{v(dg.loc["25–44","dogru_top"],1)} ve 45–65 yaş grubunda %{v(dg.loc["45–65","dogru_top"],1)} olmuş; yaş grupları arasındaki fark anlamlı bulunmamıştır (ki-kare p=0,808).')
+SEC = ['OW_sol', 'OH_sol', 'derinlik_sol', 'hacimK_sol', 'APalan_sol', 'APcevre_sol', 'kal_sup_sol', 'IOD_mf', 'BOW_ek']
+rows = []
+for c in SEC:
+    for g in GR:
+        r = YG[(YG.degisken == c) & (YG.grup == g)].iloc[0]
+        rows.append([ad(c) if g == '18–24' else '', g, f'{v(r.ortE)} ± {v(r.ssE)}', f'{v(r.ortK)} ± {v(r.ssK)}', v(r.d), pf(r.q)])
+TB('yasgrup', 'Seçilmiş parametrelerin yaş grubu ve cinsiyete göre ortalamaları ve cinsiyet farkı', ['Parametre', 'Yaş grubu', 'Erkek ort ± SS', 'Kadın ort ± SS', 'Cohen d', 'q'], rows,
+   'Cohen d pozitif değerde erkekte büyüktür. q: yaş grubu içinde Benjamini–Hochberg düzeltilmiş p. Tüm parametrelerin sonuçları tez veri dosyasında verilmiştir.', oran=[3.0, 1.2, 1.7, 1.7, 1.0, 1.0])
+SK('yasgrup', 'sekil_yasgrubu.png', 'Yaş gruplarında cinsiyete göre (a) sol orbital hacim, (b) sol orbital genişlik, (c) biorbital genişlik ve (d) sol superior kenar kalınlığı; ortalama ve %95 güven aralığı. Dolu daire ve düz çizgi erkek, boş daire ve kesikli çizgi kadın. *: q<0,05.')
+
 Hd('4.6. CİNSİYETE GÖRE KARŞILAŞTIRMA')
 ns = H1[H1.p_BH >= 0.05]; kb = H1[(H1.p_BH < 0.05) & (H1.cohen_d < 0) & ~H1.degisken.str.startswith(('PC', 'AI_'))]
 P(f'Erkek ({nE}) ve kadın ({nK}) bireylerin karşılaştırması {{T:cins}}’de, etki büyüklükleri {{S:etki}}’de, seçilmiş parametrelerin dağılımı {{S:kutu}}’de verilmiştir. Benjamini–Hochberg düzeltmesi sonrasında lineer, alansal ve hacimsel parametrelerden yalnızca ' +
@@ -165,6 +193,12 @@ SK('kutu', 'sekil_cinsiyet_kutu.png', 'Seçilmiş parametrelerin cinsiyete göre
 _nsH1 = sorted({c.rsplit('_', 1)[0] for c in ns.degisken if not c.startswith(('AI_', 'PC'))})
 assert _nsH1 == ['kal_inf', 'kal_lat', 'kal_med'], _nsH1
 P('Bu bulgularla H₁ hipotezi; doğrusal, alansal ve hacimsel parametrelerin tamamı ile superior kenar kalınlığı için desteklenmiş, inferior, medial ve lateral kenar kalınlığı için desteklenmemiştir.')
+
+
+Hd('4.6.6. Cinsiyete Göre Korelasyon Yapısı', 3)
+P('Parametreler arasındaki Pearson korelasyonları erkek ve kadınlarda ayrı hesaplanmıştır ({S:korcins}). Korelasyon yapısı iki cinsiyette benzerdir; aynı parametre çifti için iki cinsiyet arasındaki en büyük korelasyon farkı 0,27’dir. '
+  'Orbital genişlik, biorbital genişlik ve centroid büyüklüğü her iki cinsiyette birbiriyle güçlü korelasyon göstermiş, kenar kalınlıkları ise diğer parametrelerle zayıf ilişkili kalmıştır.')
+SK('korcins', 'sekil_korelasyon_cinsiyet.png', 'Orbital parametrelerin Pearson korelasyon matrisi: alt üçgen erkek (n=196), üst üçgen kadın (n=197). Gri tonu |r| değerini, hücredeki sayı işaretli r değerini gösterir. OW: orbital genişlik, OH: yükseklik, Der: derinlik, Hac: hacim, OI: orbital indeks, APa/APç: apertür alanı/çevresi, Ksup/Kinf/Kmed/Klat: kenar kalınlıkları, IOD: interorbital mesafe, BOW: biorbital genişlik, CS: centroid büyüklüğü.')
 
 Hd('4.7. TEK DEĞİŞKENLİ CİNSİYET TAHMİNİ')
 t3 = U.head(4)
@@ -242,6 +276,26 @@ SK('allo', 'sekil_allometri.png', 'Allometri: biçimin centroid büyüklüğüne
 SK('tps', 'sekil_ince_plaka_spline.png', 'PC1 ve PC2 boyunca ortalama biçimden ±3 standart sapmadaki uç biçimlere ince plaka spline deformasyon ızgarası (önden görünüm).')
 P(f'Kadın ve erkek orbitalarının biçimi Procrustes uzayında permütasyon testiyle anlamlı olarak farklı bulunduğundan (p<0,001) H₄ hipotezi desteklenmiştir.')
 
+
+Hd('4.9.4. Landmark Düzeyinde Cinsiyet Farkı', 3)
+lm = LMF.sort_values('uzaklik', ascending=False); ns = LMF[LMF.q >= 0.05]
+P(f'Erkek ve kadın ortalama biçimleri arasındaki fark landmarklara eşit dağılmamaktadır ({{S:lmfark}}). En büyük konum farkı {nad(lm.iloc[0].nokta)} ve {nad(lm.iloc[1].nokta)} noktalarında bulunmuş; bu iki noktanın toplam farka katkısı sırasıyla %{v(lm.iloc[0].yuzde_toplam,1)} ve %{v(lm.iloc[1].yuzde_toplam,1)} olmuştur. '
+  f'Medial kenardaki dacryon ve maksillofrontale noktalarının toplam farka birlikte katkısı %{v(LMF[LMF.nokta.str[:2].isin(["d-","mf"])].yuzde_toplam.sum(),1)} düzeyindedir. ' + cap(liste(nad(a) for a in ns.nokta)) + ' noktalarında cinsiyet farkı anlamlı değildir; diğer on noktada fark permütasyon testinde anlamlıdır (q<0,05).')
+SK('lmfark', 'sekil_landmark_fark.png', 'Landmark başına erkek ve kadın ortalama konumları arasındaki Procrustes uzaklığı. Siyah sütun q<0,05, gri sütun anlamlı değil (ö.d.); 10 000 permütasyon, Benjamini–Hochberg düzeltmesi.')
+Hd('4.9.5. Landmarklar Arası Mesafe Matrisi', 3)
+ok = EDM[EDM.oran_q < 0.05]; eb = EDM.sort_values('d', ascending=False).iloc[0]; kb = EDM.sort_values('oran_d').iloc[0]
+P(f'12 landmark arasındaki 66 doğrusal mesafeden {int((EDM.q < 0.05).sum())} tanesi erkeklerde anlamlı olarak büyüktür ({{S:edma}}). En büyük etki {nad(eb.a)} ile {nad(eb.b)} arasındaki mesafede bulunmuştur (d={v(eb.d)}). '
+  f'Mesafeler centroid büyüklüğüne bölünerek büyüklüğün etkisi giderildiğinde {len(ok)} mesafede fark sürmüştür; bu mesafelerden {int((ok.oran_d > 0).sum())} tanesi erkeklerde, {int((ok.oran_d < 0).sum())} tanesi kadınlarda oransal olarak büyüktür. '
+  f'Kadınlarda oransal olarak büyük mesafeler superior kenar orta noktasını medial kenara bağlayan mesafelerde yoğunlaşmıştır (en büyük: {nad(kb.a)}–{nad(kb.b)}, d={v(kb.oran_d)}). Bu bulgu, kadın orbitasının büyüklüğüne göre daha yüksek ve daha yuvarlak olduğunu göstermektedir.')
+SK('edma', 'sekil_edma_matris.png', 'Landmarklar arası 66 mesafede cinsiyet etkisi (Cohen d). Alt üçgen ham mesafe (mm), üst üçgen centroid büyüklüğüne oranlanmış mesafe. Pozitif değer erkekte büyük; ° işaretli hücreler Benjamini–Hochberg düzeltmesi sonrası anlamlı değil.')
+Hd('4.9.6. Sağ–Sol Biçim Asimetrisi ve Temel Bileşen Yükleri', 3)
+P(f'Sol orbita konfigürasyonu aynalanarak sağ orbitayla çakıştırıldığında ortalama sağ–sol farkı (yönlü asimetri) {v(ASB.yonlu_asimetri,4)} Procrustes birimi bulunmuş ve permütasyon testinde anlamlıdır (p<0,001). '
+  f'Yönlü asimetriye en çok frontomalare orbitale, dacryon ve orbitale noktaları katkıda bulunmuştur. Bireysel asimetri büyüklüğü erkeklerde (ortanca {v(ASB.bireysel_med_E,4)}) kadınlardan (ortanca {v(ASB.bireysel_med_K,4)}) büyüktür (Mann–Whitney U, p={pf(ASB.p_cins)}).')
+rows = [[r.PC, v(r.varyans, 1), v(r.birikimli, 1), ', '.join(nad(a) for a in r.en_cok_yuk.split(', ')), v(r.d), pf(r.q)] for r in PCY.itertuples()]
+TB('pcyuk', 'İlk beş temel bileşenin varyans payları, en çok yük taşıyan noktalar ve cinsiyet farkı', ['Bileşen', 'Varyans (%)', 'Birikimli (%)', 'En çok yük taşıyan üç nokta', 'Cohen d', 'q'], rows,
+   'Cohen d negatif değerde kadında büyüktür. q: Benjamini–Hochberg düzeltilmiş p.', oran=[1.0, 1.1, 1.2, 4.2, 1.0, 1.0])
+P(f'Cinsiyet farkı PC1 (d={v(PCY.iloc[0].d)}) ve PC3 (d={v(PCY.iloc[2].d)}) boyunca belirgin, PC2’de küçüktür; PC4 ve PC5’te anlamlı fark bulunmamıştır ({{T:pcyuk}}).')
+
 Hd('4.10. STANDART TANIMLI NOKTALARLA DUYARLILIK ANALİZİ')
 DA = pd.read_csv(B + 'tez_duyarlilik_0CM.csv'); DG = pd.read_csv(B + 'tez_duyarlilik_0CM_bicim.csv')
 def kd(c): return 'centroid büyüklüğü (10 nokta)' if c == 'centroid10' else kisa(c)
@@ -268,6 +322,13 @@ rows = [[r.kaynak, r['pop'], r.olcum, f'{v(r.K)} / {v(r.E)}', f'{v(r.bizim_K)} /
 TB('lit', f'Yayımlanmış ölçütlerin bu örneklemde doğruluğu (n={len(T)})', ['Kaynak', 'Popülasyon', 'Ölçüm', 'Kaynak K / E ort', 'Bu çalışma K / E ort', 'Kesim', 'Erkek %', 'Kadın %', 'Toplam %'], rows,
    'Can ve ark. (89) için yayımlanmış diskriminant fonksiyonları (D>0 erkek), diğerleri için kaynaktaki kadın ve erkek ortalamalarının orta noktası kullanılmıştır. Sigron ve ark. (100) iki orbitanın toplam hacmini bildirdiğinden değer ikiye bölünmüştür. K: kadın, E: erkek.', oran=[2.3, 1.5, 2.0, 1.5, 1.5, 1.1, 1.2, 1.2, 1.4])
 SK('lit', 'sekil_literatur_dogruluk.png', 'Yayımlanmış ölçütlerin bu örneklemde erkeklerde, kadınlarda ve toplamda doğruluğu. Noktalı çizgi şans düzeyi (%50), kesikli çizgi bu çalışmanın çok değişkenli diskriminant fonksiyonunun doğruluğudur.')
+
+P(f'Farklı popülasyonlarda bilgisayarlı tomografiyle yapılan ve bu çalışmanın ölçüm tanımıyla uyumlu ya da kısmen uyumlu ölçüm bildiren yeni kaynaklardan türetilen {len(BTU)} kesim noktası da bu örnekleme uygulanmıştır ({{T:btyeni}}). '
+  f'Doğruluk %{v(BTU.toplam.min(),1)}–%{v(BTU.toplam.max(),1)} arasında kalmıştır. En yüksek doğruluk Çin örnekleminden türetilen orbital hacim (%{v(BTU.sort_values("toplam").iloc[-1].toplam,1)}) ve biorbital genişlik kesimleriyle elde edilmiştir. '
+  'Çin ve Güney Afrika ölçütleri bu örneklemde sınıflamayı tek bir cinsiyete kaydırmıştır: Çin örnekleminin orbital genişlik ve yükseklik kesimleri bireylerin büyük bölümünü erkek, Güney Afrika örneklemlerinin d–ek genişlik kesimleri büyük bölümünü kadın olarak sınıflamıştır.')
+rows = [[r.ulke, r.olcum + (' †' if r.uyum == 'kısmen' else ''), v(r.kesim, 2 if r.kesim < 200 else 0), v(r.erkek, 1), v(r.kadin, 1), v(r.toplam, 1)] for r in BTU.itertuples()]
+TB('btyeni', 'Farklı popülasyonlardan türetilen kesim noktalarının bu örneklemdeki doğruluğu (n=393)', ['Kaynak popülasyon', 'Ölçüm', 'Kesim', 'Erkek %', 'Kadın %', 'Toplam %'], rows,
+   'Kesim noktası kaynaktaki kadın ve erkek ortalamalarının orta noktasıdır. Kaynaklar: Çin, Ji ve ark. 2010 ve J Ophthalmol 2019; Güney Afrika, Van der Walt ve Oettlé 2024. d–ek genişliği ve buna dayalı indeks bu çalışmanın landmarklarından aynı tanımla hesaplanmıştır. †: kısmen uyumlu tanım.', oran=[2.0, 3.0, 1.0, 1.0, 1.0, 1.0])
 
 tn, sn = {}, {}
 for b in K:

@@ -23,7 +23,7 @@ on = [
  'Türk popülasyonunda kimliği belirlenemeyen kafatası kalıntılarında, kafatasının diğer bölgeleri bulunmadığında ya da parçalı kalıntılarda, bu çalışmada geliştirilen orbita fonksiyonu tamamlayıcı bir yöntem olarak kullanılabilir. Fonksiyonun sonucu kesin cinsiyet olarak değil, erkek olma olasılığı ve olabilirlik oranıyla birlikte bildirilmelidir. Sınıflanan olgularda %95 doğruluk hedeflendiğinde 0,90, daha sıkı bir ölçüt istendiğinde 0,95 olasılık eşiği kullanılmalı; eşiğin altında kalan olgular belirsiz olarak raporlanmalıdır.',
  'Başka popülasyonlarda geliştirilmiş orbita kesim noktaları ve fonksiyonları Türk popülasyonunda kullanılmamalıdır.',
  'Orbital hacme dayalı tahminde, bu çalışmadaki ön sınır tanımı ve segmentasyon yöntemi kullanılmalıdır; farklı yöntemlerle elde edilen hacim değerleri bu fonksiyona uygulanmamalıdır.',
- 'Ölçüm protokolünün gözlemci içi ve gözlemciler arası güvenilirliği, Gereç ve Yöntem bölümünde (3.9) tanımlanan 30 olguluk tekrar ölçümle belirlenmelidir.',
+ 'Ölçüm protokolünün gözlemci içi güvenilirliği, Gereç ve Yöntem bölümünde (3.9) tanımlanan 30 olguluk tekrar ölçümle belirlenmelidir.',
  'Fonksiyonun Türkiye’nin farklı bölgelerinden ve farklı merkezlerden elde edilen bağımsız örneklemlerde sınanması, 18–24 yaş grubunda daha geniş örneklemlerle değerlendirilmesi ve orbitanın kafatasının diğer bölgeleriyle birlikte kullanıldığı modellerin geliştirilmesi önerilir.',
 ]
 for i, m in enumerate(on, 1): K.append({'t': 'p', 'x': f'{i}. {m}'})

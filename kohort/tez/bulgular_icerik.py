@@ -297,7 +297,7 @@ SK('pcacins', 'sekil_pca_cinsiyet.png', 'PC1 ve PC3 skorlarının cinsiyete gör
 SK('cinsbicim', 'sekil_cinsiyet_bicim.png', 'Kadın ve erkek ortalama biçimleri, önden görünüm. Turuncu daireler kadın, mavi üçgenler erkek ortalamasıdır; koyu mavi oklar kadın ortalamasından erkek ortalamasına yer değişimini, görünür olması için 3 kat büyütülmüş olarak gösterir.')
 SK('allo', 'sekil_allometri.png', 'Allometri: biçimin centroid büyüklüğüne regresyon skoru. Mavi üçgenler erkek, turuncu boş daireler kadın bireyleri gösterir.', 9)
 SK('tps', 'sekil_ince_plaka_spline.png', 'PC1 ve PC2 boyunca ortalama biçimden ±3 standart sapmadaki uç biçimlere ince plaka spline deformasyon ızgarası (önden görünüm). Açık mavi ızgara deformasyonu, mavi boş halkalar ortalama biçimi, koyu mavi noktalar uç biçimi gösterir.')
-P(f'Kadın ve erkek orbitalarının biçimi Procrustes uzayında permütasyon testiyle anlamlı olarak farklı bulunduğundan (p<0,001) H₄ hipotezi desteklenmiştir.')
+P(f'Kadın ve erkek orbitalarının biçimi Procrustes uzayında permütasyon testiyle anlamlı olarak farklı bulunduğundan (p<0,001) H₃ hipotezi desteklenmiştir.')
 
 
 Hd('4.9.4. Landmark Düzeyinde Cinsiyet Farkı', 3)

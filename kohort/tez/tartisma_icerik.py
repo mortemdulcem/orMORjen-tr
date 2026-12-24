@@ -602,15 +602,14 @@ P('Çalışmanın özgün katkıları şunlardır: Türk popülasyonunda orbita 
 
 H2('GELECEK ÇALIŞMALAR İÇİN ÖNERİLER')
 P('Bu çalışmanın fonksiyonlarının Türkiye’nin farklı bölgelerinden, farklı merkezlerden ve farklı tarayıcılarla elde edilen bağımsız örneklemlerde sınanması gerekmektedir; Hırvatistan’da aynı ülkenin iki bölgesi arasında bile orbita ölçümlerinde fark bulunmuştur ' + c('kresic') + '. '
-  'Ölçümlerin farklı gözlemciler tarafından yinelenerek gözlemciler arası uyumun belirlenmesi, yöntemin başka merkezlere aktarılmasını kolaylaştıracaktır; landmark tabanlı verilerde operatörler arası yanlılığın etkisi literatürde gösterilmiştir ' + c('daboul') + '. '
   'Orbitanın kafatasının daha ayırt edici bölgeleriyle birlikte kullanıldığı modellerin geliştirilmesi önerilir; tüm kafatasıyla elde edilen doğruluk yalnız orbitayla elde edilenden yüksektir ' + c('small', 'franklin') + '. '
   'Ölüm sonrası bilgisayarlı tomografi görüntülerinde ve parçalı kalıntılarda fonksiyonun uygulanabilirliğinin sınanması, 18–24 yaş grubunda daha geniş örneklemlerle değerlendirme yapılması ve kenar kalınlığının yüksek çözünürlüklü yöntemlerle doğrulanması da önerilmektedir.')
 H2('HİPOTEZLERİN DEĞERLENDİRİLMESİ')
 P(f'H₁ hipotezi (doğrusal ölçümler, hacim ve kenar kalınlığının cinsiyetler arasında farklılık gösterdiği) büyük ölçüde desteklenmiştir: karşılaştırılan {len(H1)} değişkenin {int((H1.p_BH<0.05).sum())} tanesinde Benjamini–Hochberg düzeltmesi sonrası anlamlı fark bulunmuştur. '
   'İnferior, medial ve lateral kenar kalınlıkları ile asimetri indekslerinin çoğunda fark bulunmamış; superior kenar kalınlığı ve orbital indeks ise kadınlarda büyük bulunmuştur.')
 P(f'H₂ hipotezi (orbital parametrelerin birleşiminin cinsiyeti şans düzeyinin anlamlı olarak üzerinde doğrulukla sınıflandırdığı) desteklenmiştir: diskriminant fonksiyonu %{v(bl.dogru_LOO)}, lojistik regresyon %{v(br.dogru_LOO)} doğruluk vermiş ve her iki model şans düzeyinin anlamlı olarak üzerinde bulunmuştur.')
-P('H₃ hipotezi (gözlemciler arası ölçüm farkının gözlemcinin kendi tekrarlanabilirlik sınırları içinde kaldığı) bu tezde sınanmamıştır; öngörülen tekrar ölçümler yapılmadığından gözlemci içi ve gözlemciler arası güvenilirlik verisi bulunmamaktadır (bkz. 3.9). Ölçüm hatasının etkisi duyarlılık analiziyle incelenmiş, ortalamanın %2,5’i büyüklüğündeki rastgele hata doğruluğu 2,4 puan azaltmıştır.')
-P(f'H₄ hipotezi (orbita biçiminin Procrustes uzayında cinsiyetler arasında farklılık gösterdiği) desteklenmiştir: ortalama biçimler arasındaki fark permütasyon testiyle anlamlı bulunmuş, büyüklük modelde tutulduğunda da anlamlı kalmış ve biçim skorlarıyla %{v(H4.LDA_PC10_LOO)} doğruluk elde edilmiştir.')
+P('Ölçüm hatasının etkisi duyarlılık analiziyle incelenmiş, ortalamanın %2,5’i büyüklüğündeki rastgele hata doğruluğu 2,4 puan azaltmıştır.')
+P(f'H₃ hipotezi (orbita biçiminin Procrustes uzayında cinsiyetler arasında farklılık gösterdiği) desteklenmiştir: ortalama biçimler arasındaki fark permütasyon testiyle anlamlı bulunmuş, büyüklük modelde tutulduğunda da anlamlı kalmış ve biçim skorlarıyla %{v(H4.LDA_PC10_LOO)} doğruluk elde edilmiştir.')
 
 # --- tablo ve şekil -----------------------------------------------------------
 yer_ad = {'Türkiye (Adana)': 'Türkiye', 'Çin': 'Çin', 'Gana': 'Gana', 'Güney Afrika (Siyah)': 'Güney Afrika, Sahra altı kökenli', 'Güney Afrika (Beyaz)': 'Güney Afrika, Avrupa kökenli'}

@@ -139,10 +139,10 @@ P('Son yıllarda orbita ölçümleriyle cinsiyet tahmininde makine öğrenmesi y
 '''
 EK['BICIM_EK'] = r'''
 P('Orbita biçiminin cinsiyet tahminindeki değerine ilişkin karşıt bulgular da bulunmaktadır. Hamann-Todd koleksiyonunda orbita apertürü üzerinde yapılan çalışmada ölçüm farklarının gözlemci içi hatadan küçük olduğu, geometrik morfometrik analizde biçim varyasyonunun yalnızca küçük bir yüzdesinin grup farklarına bağlı olduğu bulunmuş ve bu tekniklerin cinsiyet tahmininde kullanılmaması önerilmiştir ' + c('husmann') + '. '
-  f'Bu çalışmada da cinsiyet biçim varyansının yalnızca %{v(H4.R2_cinsiyet*100)}’ini açıklamıştır; ancak bu küçük pay, 393 bireyde permütasyon testiyle güçlü biçimde anlamlı bulunmuş ve biçim skorlarıyla %{v(H4.LDA_PC10_LOO)} doğruluk elde edilmiştir.')
+  f'Bu çalışmada da cinsiyet biçim varyansının yalnızca %{v(H4.R2_cinsiyet*100)} kadarını açıklamıştır; ancak bu küçük pay, 393 bireyde permütasyon testiyle güçlü biçimde anlamlı bulunmuş ve biçim skorlarıyla %{v(H4.LDA_PC10_LOO)} doğruluk elde edilmiştir.')
 P('Büyüklüğün orbital cinsiyet farkındaki payı hacim çalışmalarında da görülmektedir. Fransa’da 75 bireyde sağ, sol ve toplam orbital hacmin kafatası centroid büyüklüğüne oranlandığında da erkeklerde anlamlı olarak büyük kaldığı gösterilmiş ' + c('graillon') + ', Tayvan örnekleminde orbital hacmin boyla güçlü bir ilişki gösterdiği bildirilmiştir (r=0,718) ' + c('tseng') + '. '
   'Ukrayna örnekleminde ise hacimdeki cinsiyet farkının orbital derinlikle açıklandığı bulunmuştur ' + c('kontio') + '. '
-  f'Bu çalışmada da Öklid uzaklık matrisi analizinde ham mesafelerin {ed_ham}/66’sı, büyüklüğe oranlanmış mesafelerin ise {ed_oran}/66’sı cinsiyete göre farklıdır; bu bulgu orbital cinsiyet farkının büyük bölümünün genel büyüklükten kaynaklandığını desteklemektedir.')
+  f'Bu çalışmada da Öklid uzaklık matrisi analizinde ham mesafelerin {ed_ham}/66’sı, büyüklüğe oranlanmış mesafelerin ise {ed_oran}/66’sı cinsiyete göre farklıdır; bu bulgu ham mesafelerdeki cinsiyet farkının yaklaşık yarısının genel büyüklükle açıklandığını göstermektedir.')
 '''
 EK['ASIM_EK'] = r'''
 P('Orbita simetrisi klinik açıdan da önemlidir. Orbital hacimdeki 1 cm³’lük artışın ortalama 1 mm enoftalmusa yol açtığı ve 2 cm³’lük artışın klinik olarak anlamlı kabul edildiği belirtilmiştir ' + c('jansen') + '. '
@@ -150,7 +150,7 @@ P('Orbita simetrisi klinik açıdan da önemlidir. Orbital hacimdeki 1 cm³’l�
   'Segmentasyon yöntemlerinin aynı hastanın iki orbitası arasındaki hacim farkını aynı doğrulukla değerlendirdiği, ancak mutlak hacimlerde aynı doğruluğun sağlanamadığı bildirilmiştir ' + c('sigron') + '. '
   f'Bu çalışmada hacim asimetri indeksinin cinsiyete göre farklı olmaması ve tek başına ayırıcı değerinin bulunmaması (leave-one-out doğruluğu %{v(U.loc["AI_hacim","LOO_toplam"])}), iki orbita arasındaki hacim farkının her iki cinsiyette benzer olduğunu göstermektedir.')
 P('İzmir’de 315 bireyde orbito-zigomatik bölgede yaşa ve cinsiyete bağlı değişiklikler ile asimetri incelenmiş ve ölçümlerin çoğu tüm yaş gruplarında erkeklerde büyük bulunmuştur ' + c('erdogan') + '. '
-  'Bu çalışmada yönlü asimetri en çok frontomalare orbitale, dakriyon ve orbitale noktalarında belirgin bulunmuştur; bu noktalar sırasıyla orbitanın lateral, medial ve inferior kenarında yer almaktadır.')
+  'Bu çalışmada yönlü asimetri en çok frontomalare orbitale, dacryon ve orbitale noktalarında belirgin bulunmuştur; bu noktalar sırasıyla orbitanın lateral, medial ve inferior kenarında yer almaktadır.')
 '''
 EK['YAS_EK'] = r'''
 P('Yaşın orbita ölçümleri üzerindeki etkisi diğer popülasyonlarda da gösterilmiştir. İstanbul’da 150 erişkinde kemik orbita hacmi tüm yaş gruplarında erkeklerde büyük bulunmuş, yaşın hacim üzerindeki doğrudan etkisi ise yalnızca kadınlarda anlamlı olmuştur ' + c('otu') + '. '

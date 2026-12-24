@@ -9,7 +9,7 @@ num = A1[pd.to_numeric(A1.esik, errors='coerce').notna()].copy(); num['esik'] = 
 aral = A1[A1.esik.astype(str).str.startswith('[')]; jk = A1[A1.esik.astype(str).str.startswith('jerkovic')]
 def e(m, t, c): return num[(num.model == m) & (np.isclose(num.esik, t))][c].iloc[0]
 def ar_(m, i, c): return aral[aral.model == m].iloc[i][c]
-def jj(m): r = jk[jk.model == m].iloc[0]; return r.esik.split('=')[1].replace('.', ','), r.siniflanan, r.dogruluk
+def jj(m): r = jk[jk.model == m].iloc[0]; return f"{float(r.esik.split('=')[1]):.2f}".replace('.', ','), r.siniflanan, r.dogruluk
 
 Hd('4.12. ADLİ RAPORLAMAYA YÖNELİK EK ANALİZLER')
 P('Bu bölümdeki analizler, çok değişkenli modellerin adli raporlamada nasıl kullanılabileceğini göstermek amacıyla, hesaplamadan önce ayrı bir ön kayıtla tanımlanmıştır. '
@@ -96,7 +96,7 @@ P(f'Yalnız büyüklükle (log centroid büyüklüğü) kurulan diskriminant fon
   f'Biçimden cinsiyet içi havuzlanmış regresyonla büyüklüğe bağlı bileşen çıkarıldıktan sonra doğruluk %{v(A8.loc["allometri_duzeltilmis_bicim_PC10","LOO"],1)} olmuş; biçim ve büyüklük birlikte (form) kullanıldığında doğruluk yükselerek %{v(A8.loc["form_PC10+logCS","LOO"],1)} (EAA {v(A8.loc["form_PC10+logCS","AUC"],3)}) olmuştur. '
   f'Allometrik eğim iki cinsiyette farklı değildir (cinsiyet × log centroid büyüklüğü etkileşimi R²={v(A8.iloc[0].etkilesim_R2,4)}, p={pf(A8.iloc[0].etkilesim_p)}; 999 kalıntı permütasyonu).')
 ha = A9[A9.hipotez.str.startswith('Ha')].set_index('grup'); hb = A9[A9.hipotez.str.startswith('Hb')].set_index('grup')
-P(f'Kovaryans oranıyla yapılan modülerlik analizinde, medial noktalar (dakriyon ve maksillofrontale) ile lateral ve dikey noktalar (frontomalare orbitale, ektokonkiyon, superior ve inferior kenar orta noktaları) arasında anlamlı modülerlik bulunmuştur '
+P(f'Kovaryans oranıyla yapılan modülerlik analizinde, medial noktalar (dacryon ve maxillofrontale) ile lateral ve dikey noktalar (frontomalare orbitale, ektokonşiyon, superior kenar orta noktası ve orbitale) arasında anlamlı modülerlik bulunmuştur '
   f'(CR={v(ha.loc["tum","CR"],3)}, p={pf(ha.loc["tum","p"])}; erkeklerde CR={v(ha.loc["erkek","CR"],3)}, p={pf(ha.loc["erkek","p"])}; kadınlarda CR={v(ha.loc["kadin","CR"],3)}, p={pf(ha.loc["kadin","p"])}). '
   f'Üst ve alt noktalar arasında modülerlik bulunmamıştır (CR={v(hb.loc["tum","CR"],3)}, p={pf(hb.loc["tum","p"])}). '
   'Bu bulgu, orbita girişinin medial bölümünün lateral ve dikey bölümünden görece bağımsız değiştiğini göstermektedir.')

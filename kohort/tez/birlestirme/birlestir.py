@@ -26,4 +26,11 @@ sayfa_sonu(master); C.append(Document('ek_baslik.docx'))
 for f in bolum[:3]:
     n=kes(f,'not')
     if n is not None: C.append(n)
+on=[]
+for f in ['00a_Ozet','00b_Abstract']:
+    d=Document(T+f+'.docx'); sayfa_sonu(d); on.append(d)
+idx=0
+for d in on:
+    n=len([e for e in d.element.body if e.tag!=W+'sectPr'])
+    C.insert(idx,d); idx+=n
 C.save(sys.argv[1]); print('kaydedildi')

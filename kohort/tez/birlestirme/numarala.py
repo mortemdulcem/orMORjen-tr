@@ -2,7 +2,7 @@ import re, json, html, sys
 sys.path.insert(0,'/home/claude/tamb'); from atif import *
 E={int(k):v for k,v in json.load(open('/home/claude/tamb/esle.json')).items()}
 F='h/word/document.xml'; x=open(F,encoding='utf-8').read()
-k1=x.find('>KAYNAKLAR</w:t>'); k2=x.find('EK. YAZIM NOTLARI')
+k1=x.find('>KAYNAKLAR</w:t>'); k2=x.find('EK. AÇIK KALAN')
 assert 0<k1<k2
 def fmt(ns):
     ns=sorted(set(ns)); out=[]; i=0

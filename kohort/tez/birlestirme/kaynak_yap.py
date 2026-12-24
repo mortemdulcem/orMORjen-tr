@@ -31,5 +31,5 @@ def yaz(f, girdiler):
     x=x[:bas]+yeni+x[son:]; open(X,'w',encoding='utf-8').write(x)
     os.remove(f); subprocess.run(f'cd {d} && zip -qXrD {f} .',shell=True,check=True)
 yaz(B+'kaynaklar.docx',[f'{i+1}. {M[o]}' for i,o in enumerate(S)])
-yaz(B+'ek_baslik.docx',[f'[eski no {o}] {M[o]}' for o in atifsiz] or ['(Atıf almayan kaynak yoktur.)'])
+#yaz(B+'ek_baslik.docx',[f'[eski no {o}] {M[o]}' for o in atifsiz] or ['(Atıf almayan kaynak yoktur.)'])
 print('yazildi')

@@ -27,7 +27,7 @@ for f in bolum[:3]:
     n=kes(f,'not')
     if n is not None: C.append(n)
 on=[]
-for f in ['00a_Ozet','00b_Abstract']:
+for f in ['00_Tesekkur','00a_Ozet','00b_Abstract']:
     d=Document(T+f+'.docx'); sayfa_sonu(d); on.append(d)
 idx=0
 for d in on:

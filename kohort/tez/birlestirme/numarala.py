@@ -21,12 +21,11 @@ def isle_para(p):
     parcalar=[html.unescape(m.group(2)) for m in ts]
     t=''.join(parcalar)
     yeni=[]
-    for c in RX.finditer(t):
-        n=atif_mi(t,c)
-        if not n: continue
-        if any(k not in E for k in n): esz.append((c.group(0),t[max(0,c.start()-30):c.start()])); continue
-        r=fmt([E[k] for k in n])
-        if r!=c.group(0): yeni.append((c.start(),c.end(),r))
+    for a,b,n,tur in atiflar(t):
+        g=t[a:b]
+        if any(k not in E for k in n): esz.append((g,t[max(0,a-30):a])); continue
+        r=fmt([E[k] for k in n]) if tur=='p' else str(E[n[0]])
+        if r!=g: yeni.append((a,b,r))
     if not yeni: return p
     # karakter -> parca eslemesi
     sinir=[]; pos=0

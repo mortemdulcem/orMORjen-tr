@@ -48,7 +48,7 @@ P(f'Eşit önsel olasılık altında her birey için olabilirlik oranı (erkek o
   f'Log-olabilirlik oranı maliyeti (Cllr) diskriminant fonksiyonunda {v(l3.Cllr,3)}, lojistik regresyonda {v(r3.Cllr,3)} bulunmuştur; bu ölçüt bilgi vermeyen bir sistemde 1’dir ve sıfıra yaklaştıkça kanıtın gücü artar.')
 t10 = A3t.sort_values('DOR', ascending=False).head(10)
 P(f'Tek değişkenli fonksiyonların Youden kesim noktalarında hesaplanan tanısal olabilirlik oranları {v(A3t.DOR.min(),2)} ile {v(A3t.DOR.max(),2)} arasında değişmiştir ({{T:tekLR}}). '
-  f'En yüksek değerler hacim ölçümlerinde elde edilmiştir; örneğin sol kemik sınırlı hacimde pozitif olabilirlik oranı {v(A3t.set_index("degisken").loc["hacimK_sol","LRarti"],2)}, negatif olabilirlik oranı {v(A3t.set_index("degisken").loc["hacimK_sol","LReksi"],2)} olarak hesaplanmıştır.')
+  f'En yüksek değerler hacim ölçümlerinde elde edilmiştir; örneğin sol orbital hacimde pozitif olabilirlik oranı {v(A3t.set_index("degisken").loc["hacimK_sol","LRarti"],2)}, negatif olabilirlik oranı {v(A3t.set_index("degisken").loc["hacimK_sol","LReksi"],2)} olarak hesaplanmıştır.')
 TB('tekLR', 'Tanısal olabilirlik oranı en yüksek on tek değişkenli ölçüm (Youden kesim noktası, n=393)', ['Ölçüm', 'Duyarlılık %', 'Özgüllük %', 'LR+', 'LR−', 'TOO'],
    [[ad(r.degisken), v(r.duyarlilik, 1), v(r.ozgulluk, 1), v(r.LRarti, 2), v(r.LReksi, 2), v(r.DOR, 2)] for r in t10.itertuples()],
    'Erkek pozitif sınıf olarak alınmıştır. LR+: pozitif olabilirlik oranı; LR−: negatif olabilirlik oranı; TOO: tanısal olasılık oranı (LR+ / LR−). Duyarlılık ve özgüllük Bölüm 4.7’deki kesim noktalarındandır.',
@@ -74,14 +74,14 @@ P(f'Kafatasının yalnızca bir bölümünün bulunduğu durumlar için, belirli
   'Kenar kalınlıklarıyla kurulan fonksiyon hiçbir bireyde 0,95 eşiğine ulaşmamıştır.')
 TB('altmodel', 'Ölçüm gruplarına göre diskriminant fonksiyonlarının başarımı (leave-one-out, n=393)', ['Ölçüm grubu', 'Doğruluk %', 'Erkek %', 'Kadın %', 'EAA', '0,95 eşiğinde sınıflanan %', '0,95 eşiğinde doğruluk %'],
    [[nm[k], v(r.LOO, 1), v(r.E, 1), v(r.K, 1), v(r.AUC, 3), v(r.kapsam95, 1), v(r.dogr95, 1)] for k, r in A5.iterrows()],
-   'Her gruptaki tüm ölçümler (değişken seçimi yapılmadan) kullanılmıştır. Sağ ve sol gruplar genişlik, yükseklik, derinlik, kemik sınırlı hacim, apertür alanı ve çevresi ile dört kenar kalınlığını içerir; diğer gruplarda iki tarafın ortalaması kullanılmıştır.',
+   'Her gruptaki tüm ölçümler (değişken seçimi yapılmadan) kullanılmıştır. Sağ ve sol gruplar genişlik, yükseklik, derinlik, orbital hacim, apertür alanı ve çevresi ile dört kenar kalınlığını içerir; diğer gruplarda iki tarafın ortalaması kullanılmıştır.',
    [2.6, 0.9, 0.9, 0.9, 0.8, 1.2, 1.2])
 
 Hd('4.12.5. Tekrarlı Eğitim–Test Doğrulaması', 3)
 f6, ns = A6.loc['sabit_LDA6'], A6.loc['ic_ice_secim']
 P(f'Örneklem 200 kez rastgele, cinsiyete göre tabakalanarak %70 eğitim ve %30 test kümesine ayrılmıştır. Altı değişkenli fonksiyon eğitim kümesinde yeniden kurulup test kümesine uygulandığında ortalama test doğruluğu %{v(f6.ort,1)} (2,5–97,5. yüzdelik %{v(f6.lo,1)}–{v(f6.hi,1)}) bulunmuştur. '
   f'Değişken seçimi her eğitim kümesinde aşamalı yöntemle 40 aday ölçüm arasından baştan yapıldığında ortalama test doğruluğu %{v(ns.ort,1)} (%{v(ns.lo,1)}–{v(ns.hi,1)}) olmuş; her eğitim kümesinde ortalama {v(ns.sec_ort,1)} değişken (en az {int(ns.sec_min)}, en çok {int(ns.sec_max)}) seçilmiştir. '
-  'En sık seçilen değişkenler sol orbital genişlik, sol inferior ve superior kenar kalınlıkları ile hacim ölçümleridir. Bu değerlerin leave-one-out doğruluğuna (%80,9) yakın olması, modelin örnekleme özgü bir uyumdan kaynaklanmadığını göstermektedir.')
+  'En sık seçilen değişkenler sol orbital genişlik, sol inferior ve superior kenar kalınlıkları ile hacim ölçümleridir. Bu değerlerin leave-one-out doğruluğuna (%80,9) yakın olması, modelin başarımının örnekleme özgü bir uyumdan kaynaklanmadığını göstermektedir.')
 
 Hd('4.12.6. Yaş ve Önsel Olasılığın Etkisi', 3)
 P(f'Lojistik regresyona yaş eklenmesi modeli anlamlı olarak iyileştirmiş (olabilirlik oranı testi χ²={v(A7.loc["toplam","LRtest_yas_chi2"],2)}, sd=1, p={pf(A7.loc["toplam","p_yas"])}), ancak leave-one-out doğruluğunu değiştirmemiştir (her iki modelde %{v(A7.loc["toplam","yassiz"],1)}). '

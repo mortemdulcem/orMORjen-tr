@@ -56,7 +56,7 @@ H1i = H1.set_index('degisken'); Ui = U.set_index('degisken'); YF = EK['yuzde_far
 YG = pd.read_csv(B + 'tez_yasgrubu_cinsiyet.csv'); YGA = pd.read_csv(B + 'tez_yasgrubu_anova.csv'); YGD = pd.read_csv(B + 'tez_yasgrubu_dfa.csv')
 LMF = pd.read_csv(B + 'tez_bicim_landmark_fark.csv'); EDM = pd.read_csv(B + 'tez_bicim_edma.csv'); PCY = pd.read_csv(B + 'tez_bicim_pca_yuk.csv'); ASB = pd.read_csv(B + 'tez_bicim_asimetri.csv').iloc[0]
 BTU = pd.read_csv(B + 'tez_populasyon_bt_uygulama.csv')
-NAD = {'d': 'dacryon', 'mf': 'maksillofrontale', 'fmo': 'frontomalare orbitale', 'ek': 'ektokonşiyon', 'mso': 'superior kenar orta noktası', 'o': 'orbitale'}
+NAD = {'d': 'dacryon', 'mf': 'maxillofrontale', 'fmo': 'frontomalare orbitale', 'ek': 'ektokonşiyon', 'mso': 'superior kenar orta noktası', 'o': 'orbitale'}
 def nad(a): b, t = a.split('-'); return f'{NAD[b]} ({"sağ" if t == "r" else "sol"})'
 
 Hd('4. BULGULAR', 1)
@@ -69,7 +69,8 @@ rows = []
 for g, (a, b) in {'18–29': (18, 29), '30–39': (30, 39), '40–49': (40, 49), '50–59': (50, 59), '60–65': (60, 65)}.items():
     m = (T.yas >= a) & (T.yas <= b); rows.append([g, str(int((m & (T.E == 1)).sum())), str(int((m & (T.E == 0)).sum())), str(int(m.sum())), v(100 * m.mean(), 1)])
 rows.append(['Toplam', str(nE), str(nK), str(len(T)), '100,0'])
-TB('orneklem', 'Örneklemin yaş gruplarına ve cinsiyete göre dağılımı', ['Yaş grubu (yıl)', 'Erkek', 'Kadın', 'Toplam', '%'], rows)
+TB('orneklem', 'Örneklemin on yıllık yaş gruplarına ve cinsiyete göre dağılımı', ['Yaş grubu (yıl)', 'Erkek', 'Kadın', 'Toplam', '%'], rows,
+   'On yıllık gruplar yalnızca örneklemi betimlemek için verilmiştir; yaşa göre analizlerde 18–24, 25–44 ve 45–65 yaş grupları kullanılmıştır.')
 
 Hd('4.2. TANIMLAYICI İSTATİSTİKLER')
 P(f'Tüm örneklemde ({len(T)} birey) lineer parametrelerin, hacmin, apertür ölçülerinin ve kenar kalınlıklarının tanımlayıcı istatistikleri {{T:tanim}}’de verilmiştir. Parametreler arasındaki ilişkiler {{T:kor}}’de gösterilmiştir.')
@@ -92,7 +93,7 @@ P(f'Kenar kalınlığının bölgesel ortancaları superior kenarda sağ {v(D.lo
   f'medial kenarda sağ {v(D.loc["kal_med_sag","ortanca"])} mm, sol {v(D.loc["kal_med_sol","ortanca"])} mm; lateral kenarda sağ {v(D.loc["kal_lat_sag","ortanca"])} mm, sol {v(D.loc["kal_lat_sol","ortanca"])} mm bulunmuştur. '
   'En kalın bölge superior kenar, en ince bölge medial kenardır. Kalınlık değerleri ışın örnekleme adımına bağlı olarak belirli değerlerde kümelendiğinden dağılımları normal değildir ({T:tanim}).')
 Hd('4.2.5. İnterorbital ve Biorbital Mesafeler, Centroid Büyüklüğü', 3)
-P(f'İnterorbital mesafe maksillofrontale noktaları arasında {od("IOD_mf")} mm, dacryon noktaları arasında {od("IOD_d")} mm; biorbital genişlik ektokonşiyon noktaları arasında {od("BOW_ek")} mm, frontomalare orbitale noktaları arasında {od("BOW_fmo")} mm bulunmuştur. '
+P(f'İnterorbital mesafe maxillofrontale noktaları arasında {od("IOD_mf")} mm, dacryon noktaları arasında {od("IOD_d")} mm; biorbital genişlik ektokonşiyon noktaları arasında {od("BOW_ek")} mm, frontomalare orbitale noktaları arasında {od("BOW_fmo")} mm bulunmuştur. '
   f'12 landmarktan hesaplanan centroid büyüklüğü {od("centroid")} olarak hesaplanmıştır. Centroid büyüklüğü biorbital genişlikle çok yüksek (r={v(COR.loc["centroid","BOW_ek"])}), interorbital mesafeyle orta düzeyde (r={v(COR.loc["centroid","IOD_mf"])}) korelasyon göstermiştir; interorbital mesafe ise orbital genişlik ve yükseklikle ilişkili değildir (r={v(COR.loc["IOD_mf","OW_ort"])} ve {v(COR.loc["IOD_mf","OH_ort"])}).')
 kv = ['OW_ort', 'OH_ort', 'derinlik_ort', 'hacimK_ort', 'APalan_ort', 'APcevre_ort', 'BOW_ek', 'IOD_mf', 'centroid']
 kk = {'OW_ort': 'Genişlik', 'OH_ort': 'Yükseklik', 'derinlik_ort': 'Derinlik', 'hacimK_ort': 'Hacim', 'APalan_ort': 'Apertür alanı', 'APcevre_ort': 'Apertür çevresi', 'BOW_ek': 'Biorbital', 'IOD_mf': 'İnterorbital', 'centroid': 'Centroid'}
@@ -166,7 +167,7 @@ ns = H1[H1.p_BH >= 0.05]; kb = H1[(H1.p_BH < 0.05) & (H1.cohen_d < 0) & ~H1.degi
 P(f'Erkek ({nE}) ve kadın ({nK}) bireylerin karşılaştırması {{T:cins}}’de, etki büyüklükleri {{S:etki}}’de, seçilmiş parametrelerin dağılımı {{S:kutu}}’de verilmiştir. Benjamini–Hochberg düzeltmesi sonrasında lineer, alansal ve hacimsel parametrelerden yalnızca ' +
   liste(kisa(c) for c in ns.degisken if not c.startswith('AI_')) + ' cinsiyetler arasında farklı bulunmamış; diğer tüm parametrelerde anlamlı fark saptanmıştır. Kadınlarda anlamlı olarak daha büyük bulunan parametreler şunlardır: ' + liste(kisa(c) for c in kb.degisken) + '. '
   + (f'Kalite uyarılı {nis} birey çıkarıldığında anlamlılık örüntüsü değişmemiştir.' if ((H1.p_BH < 0.05) == (H1.p_BH_duyarlilik_n383 < 0.05)).all() else f'Kalite uyarılı {nis} birey çıkarıldığında ' + liste(kisa(c) for c in H1.degisken[(H1.p_BH < 0.05) != (H1.p_BH_duyarlilik_n383 < 0.05)]) + ' için anlamlılık değişmiştir.'))
-def cs(c): r = H1i.loc[c]; return f'erkeklerde {r.erkek.replace(".",",")}, kadınlarda {r.kadin.replace(".",",")}'
+def cs(c): r = H1i.loc[c]; return f'erkeklerde {r.erkek.replace(".",",").replace("-","−")}, kadınlarda {r.kadin.replace(".",",").replace("-","−")}'
 Hd('4.6.1. Orbital Genişlik, Yükseklik, Derinlik ve İndeks', 3)
 P(f'Orbital genişlik sağda {cs("OW_sag")} mm, solda {cs("OW_sol")} mm bulunmuştur; erkeklerin genişliği sağda %{v(YF["OW_sag"],1)}, solda %{v(YF["OW_sol"],1)} daha büyüktür (d={v(H1i.loc["OW_sag","cohen_d"])} ve {v(H1i.loc["OW_sol","cohen_d"])}). '
   f'Orbital yükseklik sağda {cs("OH_sag")} mm, solda {cs("OH_sol")} mm olup fark genişliğe göre küçüktür (%{v(YF["OH_sag"],1)} ve %{v(YF["OH_sol"],1)}; d={v(H1i.loc["OH_sag","cohen_d"])} ve {v(H1i.loc["OH_sol","cohen_d"])}). '
@@ -183,9 +184,9 @@ P(f'Kenar kalınlığında cinsiyet farkı yalnızca superior bölgede bulunmuş
   f'(d={v(H1i.loc["kal_sup_sag","cohen_d"])} ve {v(H1i.loc["kal_sup_sol","cohen_d"])}). İnferior, medial ve lateral kenar kalınlıklarında cinsiyetler arasında anlamlı fark bulunmamıştır (en küçük q={v(H1[H1.degisken.str.match("kal_(inf|med|lat)")].p_BH.min(),2)}).')
 Hd('4.6.5. İnterorbital ve Biorbital Mesafeler, Centroid Büyüklüğü', 3)
 P(f'Biorbital genişlik ektokonşiyon noktaları arasında {cs("BOW_ek")} mm, frontomalare orbitale noktaları arasında {cs("BOW_fmo")} mm bulunmuştur (erkeklerde %{v(YF["BOW_ek"],1)} büyük; d={v(H1i.loc["BOW_ek","cohen_d"])} ve {v(H1i.loc["BOW_fmo","cohen_d"])}). '
-  f'İnterorbital mesafede fark daha küçüktür: maksillofrontale noktaları arasında {cs("IOD_mf")} mm (d={v(H1i.loc["IOD_mf","cohen_d"])}), dacryon noktaları arasında {cs("IOD_d")} mm (d={v(H1i.loc["IOD_d","cohen_d"])}). '
+  f'İnterorbital mesafede fark daha küçüktür: maxillofrontale noktaları arasında {cs("IOD_mf")} mm (d={v(H1i.loc["IOD_mf","cohen_d"])}), dacryon noktaları arasında {cs("IOD_d")} mm (d={v(H1i.loc["IOD_d","cohen_d"])}). '
   f'Centroid büyüklüğü {cs("centroid")} olup erkeklerde %{v(YF["centroid"],1)} büyüktür (d={v(H1i.loc["centroid","cohen_d"])}).')
-rows = [[ad(r.degisken), r.erkek.replace('.', ','), r.kadin.replace('.', ','), r.test.replace('Mann-Whitney U', 'Mann–Whitney U'), pf(r.p), pf(r.p_BH),
+rows = [[ad(r.degisken), r.erkek.replace('.', ',').replace('-', '−'), r.kadin.replace('.', ',').replace('-', '−'), r.test.replace('Mann-Whitney U', 'Mann–Whitney U'), pf(r.p), pf(r.p_BH),
          f'{v(r.cohen_d)} ({v(r.d_GA_alt)}; {v(r.d_GA_ust)})', pf(r.p_BH_duyarlilik_n383)] for _, r in H1.iterrows()]
 TB('cins', f'Orbital parametrelerin cinsiyete göre karşılaştırılması (erkek n={nE}, kadın n={nK})', ['Parametre', 'Erkek', 'Kadın', 'Sınama', 'p', 'BH q', 'Cohen d (%95 GA)', 'BH q (n=383)'], rows,
    'Normal dağılan değişkenler ort ± SS, diğerleri ortanca (en küçük–en büyük). Pozitif d erkekte büyük değeri gösterir. Son sütun kalite uyarılı bireyler çıkarıldığında elde edilen düzeltilmiş p değeridir.')
@@ -277,10 +278,10 @@ pv = G['PC_varyans_yuzde']; kr = G['PC_skor_CS_korelasyon']
 Hd('4.9.1. Ortalama Biçim ve Temel Bileşenler', 3)
 P(f'12 landmarkın genelleştirilmiş Procrustes analizi {G["gpa_tur"]} yinelemede yakınsamıştır. Ortalama biçim {{S:ortbicim}}’te gösterilmiştir. Temel bileşen analizinde ilk üç bileşenin açıkladığı biçim varyansı sırasıyla %{v(pv[0],1)}, %{v(pv[1],1)} ve %{v(pv[2],1)}, toplamda %{v(G["PC1_3_toplam_yuzde"],1)} olmuştur ({{S:pca}}). '
   f'Varyans tek bir bileşende toplanmamıştır. Bileşen skorlarının centroid büyüklüğüyle korelasyonu PC1 için {v(kr[0],3)}, PC2 için {v(kr[1],3)}, PC3 için {v(kr[2],3)} bulunmuştur. '
-  'PC1’de en çok yer değiştiren noktalar dacryon ve maksillofrontale, PC2’de sağ dacryon ile sağ frontomalare orbitale, PC3’te superior kenar orta noktasıdır.')
+  'PC1’de en çok yer değiştiren noktalar dacryon ve maxillofrontale, PC2’de sağ dacryon ile sağ frontomalare orbitale, PC3’te superior kenar orta noktasıdır.')
 Hd('4.9.2. Biçimde Cinsiyet Farkı', 3)
 P(f'Erkek ve kadın ortalama biçimleri arasındaki Procrustes uzaklığı {v(H4.procrustes_uzakligi,4)} bulunmuş ve permütasyon testinde anlamlıdır (p<0,001; 10 000 permütasyon). Procrustes uzaklıklarına dayalı permütasyonlu varyans çözümlemesinde cinsiyetin açıkladığı biçim varyansı %{v(100*H4.R2_cinsiyet,1)} olmuştur (Goodall F={v(H4.Goodall_F,2)}, permütasyon p<0,001; {{T:gm}}). '
-  f'Cinsiyetler en belirgin biçimde PC3 boyunca ayrışmaktadır (d={v(H1i.loc["PC3","cohen_d"])}; {{S:pcacins}}). Cinsiyet ortalamaları arasında en çok yer değiştiren noktalar dacryon ve maksillofrontaledir; ektokonşiyon ve orbitale en az yer değiştirmiştir ({{S:cinsbicim}}). '
+  f'Cinsiyetler en belirgin biçimde PC3 boyunca ayrışmaktadır (d={v(H1i.loc["PC3","cohen_d"])}; {{S:pcacins}}). Cinsiyet ortalamaları arasında en çok yer değiştiren noktalar dacryon ve maxillofrontaledir; ektokonşiyon ve orbitale en az yer değiştirmiştir ({{S:cinsbicim}}). '
   f'İlk on temel bileşen skoruyla kurulan diskriminant fonksiyonu leave-one-out çapraz doğrulamada %{v(H4.LDA_PC10_LOO,1)} doğruluk (erkek %{v(H4.LDA_E,1)}, kadın %{v(H4.LDA_K,1)}) sağlamıştır.')
 Hd('4.9.3. Allometri', 3)
 P(f'Büyüklüğün (log centroid büyüklüğü) açıkladığı biçim varyansı %{v(100*H4.allometri_R2,1)} bulunmuştur ({{S:allo}}). Büyüklük etkisi çıkarıldıktan sonra da cinsiyet biçimin anlamlı bir yordayıcısıdır (büyüklük düzeltilmiş cinsiyet etkisi biçim varyansının %{v(100*H4.buyukluk_duzeltilmis_cinsiyet_SS_orani,1)} kadarı, p<0,001). '
@@ -302,7 +303,7 @@ P(f'Kadın ve erkek orbitalarının biçimi Procrustes uzayında permütasyon te
 Hd('4.9.4. Landmark Düzeyinde Cinsiyet Farkı', 3)
 lm = LMF.sort_values('uzaklik', ascending=False); ns = LMF[LMF.q >= 0.05]
 P(f'Erkek ve kadın ortalama biçimleri arasındaki fark landmarklara eşit dağılmamaktadır ({{S:lmfark}}). En büyük konum farkı {nad(lm.iloc[0].nokta)} ve {nad(lm.iloc[1].nokta)} noktalarında bulunmuş; bu iki noktanın toplam farka katkısı sırasıyla %{v(lm.iloc[0].yuzde_toplam,1)} ve %{v(lm.iloc[1].yuzde_toplam,1)} olmuştur. '
-  f'Medial kenardaki dacryon ve maksillofrontale noktalarının toplam farka birlikte katkısı %{v(LMF[LMF.nokta.str[:2].isin(["d-","mf"])].yuzde_toplam.sum(),1)} düzeyindedir. ' + cap(liste(nad(a) for a in ns.nokta)) + ' noktalarında cinsiyet farkı anlamlı değildir; diğer on noktada fark permütasyon testinde anlamlıdır (q<0,05).')
+  f'Medial kenardaki dacryon ve maxillofrontale noktalarının toplam farka birlikte katkısı %{v(LMF[LMF.nokta.str[:2].isin(["d-","mf"])].yuzde_toplam.sum(),1)} düzeyindedir. ' + cap(liste(nad(a) for a in ns.nokta)) + ' noktalarında cinsiyet farkı anlamlı değildir; diğer on noktada fark permütasyon testinde anlamlıdır (q<0,05).')
 SK('lmfark', 'sekil_landmark_fark.png', 'Landmark başına erkek ve kadın ortalama konumları arasındaki Procrustes uzaklığı. Koyu mavi sütunlarda fark anlamlı (q<0,05), açık turuncu sütunlarda anlamlı değildir (ö.d.); 10 000 permütasyon, Benjamini–Hochberg düzeltmesi.')
 Hd('4.9.5. Landmarklar Arası Mesafe Matrisi', 3)
 ok = EDM[EDM.oran_q < 0.05]; eb = EDM.sort_values('d', ascending=False).iloc[0]; kb = EDM.sort_values('oran_d').iloc[0]

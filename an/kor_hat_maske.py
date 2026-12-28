@@ -12,7 +12,7 @@ from sinav_0BV import ac, SP
 from ali_kos import sil, disk_mb
 
 AN = '/home/claude/an'; OUT = '/home/claude/kor_hat_maske'; os.makedirs(OUT, exist_ok=True)
-KOR = '/home/claude/kor_elle'; KT = '/home/claude/ormorjen-tr/kohort/kor_test'
+KOR = os.environ.get('KOR_ELLE', '/home/claude/kor_elle'); KT = '/home/claude/ormorjen-tr/kohort/kor_test'
 
 
 def hat_kos(d):

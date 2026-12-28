@@ -13,8 +13,8 @@ import bul
 from sinav_0BV import ac, SP
 from ali_kos import sil, disk_mb
 
-KOR = '/home/claude/kor_elle'
-OUT = '/home/claude/segml_kor'
+KOR = os.environ.get('KOR_ELLE', '/home/claude/kor_elle')
+OUT = os.environ.get('KOR_OUT', '/home/claude/segml_kor')
 for k in ('imagesTs', 'labelsRef'):
     os.makedirs(OUT + '/' + k, exist_ok=True)
 KUTU = np.array([150., 110., 90.])
@@ -25,6 +25,8 @@ M = json.load(open(MF)) if os.path.exists(MF) else {}
 
 def ali(d):
     fa = '/home/claude/an/out/ali/%s.json' % d
+    if not os.path.exists(fa) and os.environ.get('ALI_COKTU_YEDEK') == '1':
+        return {'altyapi': 'ALI kosamadi (bellek; iki denemede coktu)'}
     if not os.path.exists(fa):
         subprocess.run([sys.executable, '/home/claude/an/ali_kos.py', d], capture_output=True, timeout=1800)
     if not os.path.exists(fa):

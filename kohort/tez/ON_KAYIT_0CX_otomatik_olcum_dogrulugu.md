@@ -60,3 +60,44 @@ Referans, otomatik pakete çapalı araştırmacı düzeltmesidir (0CF §5, 0CW).
 
 ## 7. Yapılmayan
 Sonuç görüldükten sonra parametre, eşik, model ya da denek seçimi değiştirilmez. Değiştirilirse keşifsel diye ayrı raporlanır.
+
+## 8. Sonuç (kilitten sonra; kural değiştirilmedi) — 2026-12-28
+Kilit SHA-256 (§1–7): 9859f895efc3eed0805f6a803d2b132456f19f9b948a243a7e6ed0bb9b2ffefa.
+
+**Kapsam (194 kör denek):**
+- (a) tamam: 167.
+- (b) altyapı: 14 (13'ü 101–200'de).
+- (c) hat durdu: 1 (denek113).
+- (d) RED: 12.
+- Otomatik sayı üretilen denek: 179 (%92,3).
+
+**Parametre doğruluğu (birlikte, n=179):** tam tablo `oto_olcum_dogrulugu_0CX.csv`.
+- **Derinlik:** otomatik yöntem ölçmez (apeks atlas kestirimi; `derinlik_*_not`), n=0.
+- **OH:** sağda ICC 0,947, medyan mutlak fark 0.
+- **Hacim:** yanlılık +0,69 / +0,19 cm³; ortalama mutlak fark 0,88 / 0,68 cm³, medyan 0,23 / 0,24 cm³; ICC 0,60 / 0,74.
+- **OW:** ortalama mutlak fark 1,4 mm (%3,4); ICC 0,50 / 0,54.
+- **Duvar kalınlıkları:** otomatik sistematik olarak +0,15–0,21 mm kalın; göreli fark %9–16.
+- **IOD_mf / IOD_d:** ortalama mutlak fark 2,0 / 1,7 mm; ICC 0,31 / 0,41.
+- **Genel örüntü:** medyan farklar küçük; ICC'leri birkaç büyük hata düşürüyor (geniş BA sınırları).
+
+**Nokta doğruluğu (175 denek; çerçeve uyuşmayan 4 denek listelendi: 123, 162, 335, 357):**
+- Bütün noktalar: ortalama 1,32 mm, medyan 0,41 mm, %90'lık 3,49 mm.
+- ≤2 mm oranı %74,1; ≤4 mm oranı %92,2.
+- En zayıf noktalar d ve mf: medyan 1,9–2,5 mm, ≤2 mm oranı %35–54.
+
+**Cinsiyet (0CJ modelleri otomatik girdiyle; sadakat: araştırmacı girdisiyle tüm test AUC 0,845 / 0,822 / 0,922, 0CJ ile birebir):**
+
+| Set | Girdi (n=179) | Doğruluk | Erkekte | Kadında | AUC (%95 GA) | Kesin karar oranı / doğruluğu |
+|---|---|---|---|---|---|---|
+| A-LDA | araştırmacı | %76,5 | %65,9 | %85,6 | 0,834 (0,772–0,890) | %31,3 / %85,7 |
+| A-LDA | otomatik | %74,3 | %82,9 | %67,0 | 0,852 (0,791–0,906) | %30,2 / %96,3 |
+| B-RF | araştırmacı | %74,3 | %67,1 | %80,4 | 0,808 (0,740–0,868) | %3,4 / %83,3 |
+| B-RF | otomatik | %53,6 | %9,8 | %90,7 | 0,559 (0,475–0,645) | %0,6 / – |
+| C-SVM | araştırmacı | %83,2 | %74,4 | %90,7 | 0,912 (0,866–0,953) | %36,9 / %95,5 |
+| C-SVM | otomatik | %78,2 | %67,1 | %87,6 | 0,827 (0,768–0,886) | %22,3 / %90,0 |
+
+- Otomatik sonucu olmayan 15 denek "karar yok" sayılınca (n=194) doğruluk: A %68,6, B %49,5, C %72,2.
+- **Okuma:**
+  - Ölçü modeli (A) otomatik girdiyle aynı ayırma gücünü koruyor (AUC 0,852 / 0,834). Ancak karar eşiği erkek yönüne kayıyor.
+  - Biçim modeli (B) otomatik noktalarla çöküyor: AUC 0,559, erkeklerin %90'ı kadın deniyor. Otomatik d ve mf noktalarının yanlılığı biçimi kaydırıyor.
+  - C'de düşüş bu yüzden.
